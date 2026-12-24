@@ -21,13 +21,13 @@
 <text x="192" y="34" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#8B949E">Yearly · Monthly (12m) · Weekly (12w) · Daily (30d) in Asia/Kolkata</text>
 <rect x="24.0" y="52.0" width="168.0" height="194.0" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <text x="36.0" y="73.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing="0.8" fill="#C9D1D9">YEARLY</text>
-<text x="180.0" y="73.0" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" font-weight="600" fill="#38BDF8">420 · pk 420</text>
+<text x="180.0" y="73.0" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" font-weight="600" fill="#38BDF8">421 · pk 421</text>
 <line x1="36.0" y1="218.0" x2="180.0" y2="218.0" stroke="#1F2937" stroke-width="1"/>
-<rect x="89.00" y="88.00" width="38.00" height="130.00" rx="2.2" fill="url(#tl_vbar)"><title>2026: 420 commits</title></rect>
+<rect x="89.00" y="88.00" width="38.00" height="130.00" rx="2.2" fill="url(#tl_vbar)"><title>2026: 421 commits</title></rect>
 <text x="108.0" y="233.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#8B949E">2026</text>
 <rect x="204.0" y="52.0" width="256.0" height="194.0" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <text x="216.0" y="73.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing="0.8" fill="#C9D1D9">MONTHLY (12M)</text>
-<text x="448.0" y="73.0" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" font-weight="600" fill="#A78BFA">420 · pk 91</text>
+<text x="448.0" y="73.0" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" font-weight="600" fill="#A78BFA">421 · pk 91</text>
 <line x1="216.0" y1="218.0" x2="448.0" y2="218.0" stroke="#1F2937" stroke-width="1"/>
 <rect x="219.48" y="216.50" width="12.37" height="1.50" rx="2.2" fill="#161B22"><title>2026-01: 0 commits</title></rect>
 <text x="225.7" y="233.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#8B949E">Jan</text>
@@ -44,14 +44,14 @@
 <rect x="393.48" y="128.00" width="12.37" height="90.00" rx="2.2" fill="#A78BFA"><title>2026-10: 63 commits</title></rect>
 <text x="399.7" y="233.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#8B949E">Oct</text>
 <rect x="412.81" y="140.86" width="12.37" height="77.14" rx="2.2" fill="#A78BFA"><title>2026-11: 54 commits</title></rect>
-<rect x="432.15" y="209.43" width="12.37" height="8.57" rx="2.2" fill="#A78BFA"><title>2026-12: 6 commits</title></rect>
+<rect x="432.15" y="208.00" width="12.37" height="10.00" rx="2.2" fill="#A78BFA"><title>2026-12: 7 commits</title></rect>
 <text x="438.3" y="233.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#8B949E">Dec</text>
 <rect x="472.0" y="52.0" width="240.0" height="194.0" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <text x="484.0" y="73.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing="0.8" fill="#C9D1D9">WEEKLY (12W)</text>
-<text x="700.0" y="73.0" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" font-weight="600" fill="#22D3EE">118 · pk 42</text>
+<text x="700.0" y="73.0" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" font-weight="600" fill="#22D3EE">119 · pk 42</text>
 <line x1="484.0" y1="218.0" x2="700.0" y2="218.0" stroke="#1F2937" stroke-width="1"/>
-<path d="M484.00,196.33 L503.64,88.00 L523.27,190.14 L542.91,180.86 L562.55,168.48 L582.18,187.05 L601.82,190.14 L621.45,196.33 L641.09,218.00 L660.73,214.90 L680.36,218.00 L700.00,202.52 L700.00,218.00 L484.00,218.00 Z" fill="url(#tl_area)"/>
-<path d="M484.00,196.33 L503.64,88.00 L523.27,190.14 L542.91,180.86 L562.55,168.48 L582.18,187.05 L601.82,190.14 L621.45,196.33 L641.09,218.00 L660.73,214.90 L680.36,218.00 L700.00,202.52" fill="none" stroke="#22D3EE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484.00,196.33 L503.64,88.00 L523.27,190.14 L542.91,180.86 L562.55,168.48 L582.18,187.05 L601.82,190.14 L621.45,196.33 L641.09,218.00 L660.73,214.90 L680.36,218.00 L700.00,199.43 L700.00,218.00 L484.00,218.00 Z" fill="url(#tl_area)"/>
+<path d="M484.00,196.33 L503.64,88.00 L523.27,190.14 L542.91,180.86 L562.55,168.48 L582.18,187.05 L601.82,190.14 L621.45,196.33 L641.09,218.00 L660.73,214.90 L680.36,218.00 L700.00,199.43" fill="none" stroke="#22D3EE" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="484.00" cy="196.33" r="2.8" fill="#22D3EE" stroke="#131926" stroke-width="1"><title>2026-W41: 7 commits</title></circle>
 <text x="484.0" y="233.0" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#8B949E">Oct 5</text>
 <circle cx="503.64" cy="88.00" r="2.8" fill="#F472B6" stroke="#131926" stroke-width="1"><title>2026-W42: 42 commits</title></circle>
@@ -64,11 +64,11 @@
 <circle cx="641.09" cy="218.00" r="2.8" fill="#22D3EE" stroke="#131926" stroke-width="1"><title>2026-W49: 0 commits</title></circle>
 <circle cx="660.73" cy="214.90" r="2.8" fill="#22D3EE" stroke="#131926" stroke-width="1"><title>2026-W50: 1 commits</title></circle>
 <circle cx="680.36" cy="218.00" r="2.8" fill="#22D3EE" stroke="#131926" stroke-width="1"><title>2026-W51: 0 commits</title></circle>
-<circle cx="700.00" cy="202.52" r="2.8" fill="#22D3EE" stroke="#131926" stroke-width="1"><title>2026-W52: 5 commits</title></circle>
+<circle cx="700.00" cy="199.43" r="2.8" fill="#22D3EE" stroke="#131926" stroke-width="1"><title>2026-W52: 6 commits</title></circle>
 <text x="700.0" y="233.0" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#8B949E">Dec 21</text>
 <rect x="724.0" y="52.0" width="212.0" height="194.0" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <text x="736.0" y="73.0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.6" font-weight="700" letter-spacing="0.8" fill="#C9D1D9">DAILY (30D)</text>
-<text x="924.0" y="73.0" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" font-weight="600" fill="#F472B6">12 · pk 5</text>
+<text x="924.0" y="73.0" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" font-weight="600" fill="#F472B6">13 · pk 5</text>
 <line x1="736.0" y1="218.0" x2="924.0" y2="218.0" stroke="#1F2937" stroke-width="1"/>
 <rect x="737.13" y="216.50" width="4.01" height="1.50" rx="2.2" fill="#161B22"><title>2026-11-25: 0 commits</title></rect>
 <text x="739.1" y="233.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#8B949E">Nov 25</text>
@@ -101,7 +101,7 @@
 <rect x="900.06" y="216.50" width="4.01" height="1.50" rx="2.2" fill="#161B22"><title>2026-12-21: 0 commits</title></rect>
 <rect x="906.33" y="192.00" width="4.01" height="26.00" rx="2.2" fill="#F472B6"><title>2026-12-22: 1 commits</title></rect>
 <rect x="912.59" y="216.50" width="4.01" height="1.50" rx="2.2" fill="#161B22"><title>2026-12-23: 0 commits</title></rect>
-<rect x="918.86" y="114.00" width="4.01" height="104.00" rx="2.2" fill="#F472B6"><title>2026-12-24: 4 commits</title></rect>
+<rect x="918.86" y="88.00" width="4.01" height="130.00" rx="2.2" fill="#F472B6"><title>2026-12-24: 5 commits</title></rect>
 <text x="920.9" y="233.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#8B949E">Dec 24</text>
 <text x="24" y="262" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#6E7681">Commit timestamps bucketed to authored date in Asia/Kolkata · Repos created by year: 2026: 24</text>
 </svg>
