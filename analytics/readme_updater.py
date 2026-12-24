@@ -1,4 +1,4 @@
-"""Idempotent marker-based README updater for the unified analytics section."""
+"""Idempotent marker-based README updater (touches ONLY the analytics section)."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ END_MARKER = "<!-- UNIFIED-ANALYTICS:END -->"
 
 
 def build_readme_block(analytics: UnifiedAnalytics) -> str:
-    """Build the unified analytics section adapted to the original README layout."""
+    """Build the clean 4-card Bento analytics block inside the original README."""
     status_note = ""
     if analytics.overall_status == "partial":
         status_note = (
             f"\n> **Status:** Partial snapshot ({analytics.accounts_ok}/{analytics.accounts_total} "
-            "accounts healthy). Unavailable accounts are labeled `N/A`, never `0`.\n"
+            "accounts healthy). Unavailable accounts show `N/A`.\n"
         )
     elif analytics.overall_status == "unavailable":
         status_note = (
@@ -28,34 +28,19 @@ def build_readme_block(analytics: UnifiedAnalytics) -> str:
         "",
         '<div align="center">',
         "",
-        '<img width="100%" src="./assets/analytics/stats-overview.svg" alt="Unified Developer Intelligence Overview" />',
+        '<img width="100%" src="./assets/analytics/dashboard-overview.svg" alt="Unified GitHub Analytics Overview" />',
         "",
         "<br/>",
         "",
-        '<img width="100%" src="./assets/analytics/heatmap.svg" alt="Combined Commit Activity Heatmap" />',
+        '<img width="100%" src="./assets/analytics/dashboard-activity.svg" alt="Contribution Heatmap and Activity Trends" />',
         "",
         "<br/>",
         "",
-        '<img width="100%" src="./assets/analytics/activity-timeline.svg" alt="Yearly, Monthly, Weekly and Daily Activity Timeline" />',
-        "",
-        "<br/>",
-        "",
-        '<img width="49.2%" src="./assets/analytics/account-breakdown.svg" alt="Account-Wise Breakdown" />',
-        '<img width="49.2%" src="./assets/analytics/repo-insights.svg" alt="Repository Insights and Language Distribution" />',
-        "",
-        "<br/>",
-        "",
-        '<img width="100%" src="./assets/analytics/consistency.svg" alt="Engineering Consistency and Commit Authorship Scope" />',
+        '<img width="49.1%" src="./assets/analytics/dashboard-accounts.svg" alt="Account-Wise Breakdown" />',
+        '<img width="49.1%" src="./assets/analytics/dashboard-languages.svg" alt="Language Distribution" />',
         "",
         "</div>",
         status_note,
-        "",
-        f"<sub>Unified across <b>{analytics.accounts_total} GitHub accounts</b> · "
-        f"All branches of owned non-fork repositories, deduplicated by commit SHA · "
-        f"Bot PRs excluded · Native GitHub contributions reported separately from commits · "
-        f"Private repository identities &amp; messages never published · "
-        f"Timezone: <code>{analytics.timezone_name}</code> · "
-        f"Last updated: <code>{analytics.updated_at_display}</code>.</sub>",
         "",
         END_MARKER,
     ]
@@ -67,7 +52,7 @@ def update_readme_content(
     analytics: UnifiedAnalytics,
     legacy_section_heading: str = '<h2 align="center">📊 GITHUB ANALYTICS</h2>',
 ) -> str:
-    """Update ONLY the analytics block between START/END markers idempotently."""
+    """Replace ONLY content between START/END markers, preserving everything else verbatim."""
     block = build_readme_block(analytics)
 
     if START_MARKER in existing_readme and END_MARKER in existing_readme:
@@ -83,7 +68,7 @@ def update_readme_content(
             return existing_readme[:after_h] + "\n\n" + block + "\n" + existing_readme[next_hr:]
 
     sep = "\n\n" if existing_readme.strip() else ""
-    return existing_readme.rstrip() + sep + "<h2>Unified GitHub Analytics</h2>\n\n" + block + "\n"
+    return existing_readme.rstrip() + sep + '<h2 align="center">📊 GITHUB ANALYTICS</h2>\n\n' + block + "\n"
 
 
 def update_readme_file(readme_path: Path, analytics: UnifiedAnalytics) -> bool:

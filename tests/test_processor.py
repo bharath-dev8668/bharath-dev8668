@@ -120,6 +120,7 @@ class TestProcessorV2(unittest.TestCase):
                     is_empty=False,
                     stars=9999,
                     forks=5000,
+                    upstream_history_count=90000,
                     commits=[CommitRecord("up_1", "2026-12-24T01:00:00Z", "2026-12-24T01:00:00Z", False)],
                 ),
             ],

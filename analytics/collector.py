@@ -64,7 +64,14 @@ query($cursor: String) {
         discussions { totalCount }
         pullRequests { totalCount }
         issues { totalCount }
-        defaultBranchRef { name }
+        defaultBranchRef {
+          name
+          target {
+            ... on Commit {
+              history(first: 1) { totalCount }
+            }
+          }
+        }
         refs(refPrefix: "refs/heads/") { totalCount }
         languages(first: 100, orderBy: { field: SIZE, direction: DESC }) {
           pageInfo { hasNextPage endCursor }
@@ -259,6 +266,7 @@ class CommitRecord:
     is_default_branch: bool = True
     author_kind: str = "unlinked"  # self | other_owned_account | bot | external_human | unlinked
     committer_kind: str = "unlinked"  # self | other_owned_account | github_web_flow | bot | external_human | unlinked
+    from_fork: bool = False
 
 
 @dataclass(frozen=True)
@@ -299,6 +307,7 @@ class RepoRecord:
     pushed_at: str = ""
     languages: List[LanguageByteEntry] = field(default_factory=list)
     default_branch_commit_count: int = 0
+    upstream_history_count: int = 0
     commits: List[CommitRecord] = field(default_factory=list)
     pull_requests: List[WorkItemRecord] = field(default_factory=list)
     issues: List[WorkItemRecord] = field(default_factory=list)
@@ -842,6 +851,73 @@ def _authenticate_account(
     return client, viewer, snap
 
 
+def _fetch_fork_authored_commits(
+    client: GitHubClient,
+    owner_login: str,
+    repo_name: str,
+    is_private: bool,
+    owner_login_lower: str,
+    owned_logins: Set[str],
+    blocklist: PrivacyBlocklist,
+) -> List[CommitRecord]:
+    """Collect ONLY commits authored by the authenticated accounts inside a fork.
+
+    Inherited upstream commits are intentionally NOT fetched or counted as personal work.
+    """
+    seen_oids: Set[str] = set()
+    records: List[CommitRecord] = []
+
+    for author_login in sorted(owned_logins):
+        page = 1
+        while True:
+            path = f"repos/{owner_login}/{repo_name}/commits?author={author_login}&per_page=100&page={page}"
+            try:
+                batch = client.rest_get(path)
+            except GitHubAPIError:
+                break
+            if not isinstance(batch, list) or not batch:
+                break
+            for item in batch:
+                oid = str(item.get("sha") or "")
+                if not oid or oid in seen_oids:
+                    continue
+                seen_oids.add(oid)
+                if is_private:
+                    blocklist.add_commit_sha(oid)
+                c_meta = item.get("commit") or {}
+                authored = str((c_meta.get("author") or {}).get("date") or "")
+                committed = str((c_meta.get("committer") or {}).get("date") or authored)
+                a_kind = "self" if author_login == owner_login_lower else "other_owned_account"
+                comm_obj = item.get("committer") or {}
+                comm_login = str(comm_obj.get("login") or "").lower()
+                if comm_login == "web-flow":
+                    cm_kind = "github_web_flow"
+                elif comm_login == owner_login_lower:
+                    cm_kind = "self"
+                elif comm_login in owned_logins:
+                    cm_kind = "other_owned_account"
+                elif not comm_login:
+                    cm_kind = "unlinked"
+                else:
+                    cm_kind = "external_human"
+                records.append(
+                    CommitRecord(
+                        oid=oid,
+                        committed_date=committed,
+                        authored_date=authored,
+                        is_private_repo=is_private,
+                        is_default_branch=True,
+                        author_kind=a_kind,
+                        committer_kind=cm_kind,
+                        from_fork=True,
+                    )
+                )
+            if len(batch) < 100:
+                break
+            page += 1
+    return records
+
+
 def _collect_account_data(
     account: AccountConfig,
     client: GitHubClient,
@@ -853,6 +929,7 @@ def _collect_account_data(
     include_repo_work_items: bool,
     collect_all_branches: bool,
     now_utc: datetime,
+    owned_logins: Optional[Set[str]] = None,
 ) -> AccountSnapshot:
     had_partial_error = False
     login_lower = login.lower()
@@ -880,6 +957,11 @@ def _collect_account_data(
                 node_id = str(raw_repo["id"])
                 branch_ref = raw_repo.get("defaultBranchRef")
                 default_branch_name = str(branch_ref["name"]) if (branch_ref and branch_ref.get("name")) else None
+                raw_def_count = 0
+                if branch_ref and branch_ref.get("target"):
+                    raw_def_count = _safe_int(
+                        (branch_ref["target"].get("history") or {}).get("totalCount"), 0
+                    )
 
                 langs: List[LanguageByteEntry] = []
                 if not is_fork:
@@ -905,7 +987,21 @@ def _collect_account_data(
                     languages=langs,
                 )
 
-                if not is_fork and not is_empty and default_branch_name is not None:
+                if is_fork and not is_empty and default_branch_name is not None:
+                    # Keep inherited upstream history separate, while still capturing genuine own commits in forks
+                    fork_own = _fetch_fork_authored_commits(
+                        client=client,
+                        owner_login=owner_login,
+                        repo_name=repo_name,
+                        is_private=is_private,
+                        owner_login_lower=login_lower,
+                        owned_logins=(owned_logins or {login_lower}),
+                        blocklist=blocklist,
+                    )
+                    record.commits = fork_own
+                    record.upstream_history_count = max(0, raw_def_count - len(fork_own))
+
+                elif not is_fork and not is_empty and default_branch_name is not None:
                     try:
                         commits, def_cnt, incomplete, branch_warns = _fetch_repo_commits_all_branches(
                             client=client,
@@ -1041,12 +1137,14 @@ def collect_all_accounts(
 
     authed: List[Tuple[AccountConfig, Optional[GitHubClient], Optional[str], AccountSnapshot]] = []
     owned_login_hashes: Set[str] = set()
+    owned_logins: Set[str] = set()
 
     for acc in accounts:
         client, viewer, snap = _authenticate_account(acc, blocklist, auth_mode)
         login = str(viewer.get("login") or "") if viewer else None
         if login:
             owned_login_hashes.add(_hash_login(login, salt))
+            owned_logins.add(login.lower())
         authed.append((acc, client, login, snap))
 
     results: List[AccountSnapshot] = []
@@ -1066,6 +1164,7 @@ def collect_all_accounts(
                 include_repo_work_items=include_repo_work_items,
                 collect_all_branches=collect_all_branches,
                 now_utc=now,
+                owned_logins=owned_logins,
             )
         )
     return results

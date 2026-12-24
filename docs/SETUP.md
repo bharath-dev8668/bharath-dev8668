@@ -47,16 +47,14 @@ Every run executes both an **in-memory** and **post-write** privacy scan (`analy
 
 ---
 
-## 4. Dashboard Assets (`960px` Grid, `#0D1117` Theme)
+## 4. Dashboard Assets (`920px` Bento Grid, `#0D1117` Theme)
 
 | File | Size | Purpose |
 |---|---|---|
-| `assets/analytics/stats-overview.svg` | `960 × 228` | 7 KPI overview tiles + telemetry ribbon + timestamp |
-| `assets/analytics/heatmap.svg` | `960 × 214` | 53-week commit heatmap |
-| `assets/analytics/activity-timeline.svg` | `960 × 276` | Yearly, monthly (12m), weekly (12w), and daily (30d) |
-| `assets/analytics/account-breakdown.svg` | `472 × 326` | Masked 3-account breakdown + combined row |
-| `assets/analytics/repo-insights.svg` | `472 × 326` | Public/private split, chips, and language distribution |
-| `assets/analytics/consistency.svg` | `960 × 186` | Streaks, peak year/month, authorship & committer bar |
+| `assets/analytics/dashboard-overview.svg` | `920 × 274` | Hero metrics (My Unique Commits vs Native Contributions), 6 KPI tiles & upstream fork scope bar |
+| `assets/analytics/dashboard-activity.svg` | `920 × 286` | 53-week commit heatmap + monthly (12m) & weekly (12w) / yearly trends |
+| `assets/analytics/dashboard-accounts.svg` | `452 × 268` | Masked 3-account comparison + Combined row |
+| `assets/analytics/dashboard-languages.svg` | `452 × 268` | Pure-SVG donut ring + ranked language bars + repo summary |
 | `assets/analytics/.state.json` | JSON | Non-sensitive metrics snapshot & deterministic SHA-256 hash |
 
 ---

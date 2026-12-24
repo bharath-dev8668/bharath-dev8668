@@ -16,8 +16,20 @@ from .processor import process_snapshots, to_public_state_dict
 from .readme_updater import build_readme_block, update_readme_file
 from .svg_generator import generate_all_svgs, write_svgs_if_changed
 
-# Legacy SVG filenames no longer referenced by the current dashboard
-LEGACY_SVGS = ("languages.svg", "streak-accounts.svg", "activity.svg", "hero.svg", "divider.svg")
+# Legacy SVG filenames replaced by the 4-card Bento analytics section
+LEGACY_SVGS = (
+    "languages.svg",
+    "streak-accounts.svg",
+    "activity.svg",
+    "hero.svg",
+    "divider.svg",
+    "stats-overview.svg",
+    "heatmap.svg",
+    "activity-timeline.svg",
+    "account-breakdown.svg",
+    "repo-insights.svg",
+    "consistency.svg",
+)
 
 
 def _print_safe(msg: str, blocklist: PrivacyBlocklist) -> None:
@@ -138,7 +150,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     _print_safe(
         f"Totals: unique_commits={analytics.total_commits} (def={analytics.total_default_branch_commits}, "
-        f"non_def={analytics.non_default_branch_commits}, dups_rm={analytics.duplicate_commits_removed}) | "
+        f"non_def={analytics.non_default_branch_commits}, fork_own={analytics.fork_self_authored_commits}, "
+        f"upstream_excl={analytics.upstream_fork_commits_excluded}, dups_rm={analytics.duplicate_commits_removed}) | "
         f"self_authored={analytics.commits_self_authored} | ext={analytics.commits_external_human} | "
         f"bot={analytics.commits_bot} | unlinked={analytics.commits_unlinked} | "
         f"web_flow={analytics.commits_web_flow_committed} | "

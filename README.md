@@ -330,29 +330,19 @@ Completed a Python Full Stack Development Internship with practical exposure to:
 
 <div align="center">
 
-<img width="100%" src="./assets/analytics/stats-overview.svg" alt="Unified Developer Intelligence Overview" />
+<img width="100%" src="./assets/analytics/dashboard-overview.svg" alt="Unified GitHub Analytics Overview" />
 
 <br/>
 
-<img width="100%" src="./assets/analytics/heatmap.svg" alt="Combined Commit Activity Heatmap" />
+<img width="100%" src="./assets/analytics/dashboard-activity.svg" alt="Contribution Heatmap and Activity Trends" />
 
 <br/>
 
-<img width="100%" src="./assets/analytics/activity-timeline.svg" alt="Yearly, Monthly, Weekly and Daily Activity Timeline" />
-
-<br/>
-
-<img width="49.2%" src="./assets/analytics/account-breakdown.svg" alt="Account-Wise Breakdown" />
-<img width="49.2%" src="./assets/analytics/repo-insights.svg" alt="Repository Insights and Language Distribution" />
-
-<br/>
-
-<img width="100%" src="./assets/analytics/consistency.svg" alt="Engineering Consistency and Commit Authorship Scope" />
+<img width="49.1%" src="./assets/analytics/dashboard-accounts.svg" alt="Account-Wise Breakdown" />
+<img width="49.1%" src="./assets/analytics/dashboard-languages.svg" alt="Language Distribution" />
 
 </div>
 
-
-<sub>Unified across <b>3 GitHub accounts</b> · All branches of owned non-fork repositories, deduplicated by commit SHA · Bot PRs excluded · Native GitHub contributions reported separately from commits · Private repository identities &amp; messages never published · Timezone: <code>Asia/Kolkata</code> · Last updated: <code>2026-12-24 12:17 IST</code>.</sub>
 
 <!-- UNIFIED-ANALYTICS:END -->
 

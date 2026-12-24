@@ -1,4 +1,4 @@
-"""Unit tests for the 6 analytics SVG cards validity, completeness, and self-containment."""
+"""Unit tests for the 4-card Bento analytics SVG suite validity & completeness."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from analytics.svg_generator import generate_all_svgs
 
 
 class TestSVGGenerator(unittest.TestCase):
-    def test_all_six_svgs_valid_xml(self) -> None:
+    def test_all_four_bento_svgs_valid_xml(self) -> None:
         cfg = EngineConfig(
             accounts=[
                 AccountConfig("main", "Main Account", "T1", is_primary=True, hide_handle=False),
@@ -20,7 +20,7 @@ class TestSVGGenerator(unittest.TestCase):
                 AccountConfig("secondary_b", "Secondary B", "T3"),
             ],
             reference_date="2026-12-24",
-            updated_at_override="2026-12-24 12:00 IST",
+            updated_at_override="2026-12-24 12:25 IST",
         )
         snaps = [
             AccountSnapshot(
@@ -77,7 +77,19 @@ class TestSVGGenerator(unittest.TestCase):
                         commits=[
                             CommitRecord("sha3", "2026-12-22T05:00:00Z", "2026-12-22T05:00:00Z", True, True, "self", "self"),
                         ],
-                    )
+                    ),
+                    RepoRecord(
+                        node_id="R_FORK",
+                        is_private=False,
+                        is_fork=True,
+                        is_empty=False,
+                        stars=9999,
+                        forks=5000,
+                        upstream_history_count=90629,
+                        commits=[
+                            CommitRecord("fork_own_1", "2026-09-10T05:00:00Z", "2026-09-10T05:00:00Z", False, True, "self", "github_web_flow", from_fork=True),
+                        ],
+                    ),
                 ],
                 calendar_total_contributions=0,
                 contribution_indexed=False,
@@ -92,15 +104,16 @@ class TestSVGGenerator(unittest.TestCase):
             ),
         ]
         analytics = process_snapshots(snaps, cfg)
-        svgs = generate_all_svgs(analytics)
+        self.assertEqual(analytics.fork_self_authored_commits, 1)
+        self.assertEqual(analytics.upstream_fork_commits_excluded, 90629)
+        self.assertEqual(analytics.commits_self_authored, 3)
 
+        svgs = generate_all_svgs(analytics)
         expected = {
-            "stats-overview.svg",
-            "heatmap.svg",
-            "activity-timeline.svg",
-            "account-breakdown.svg",
-            "repo-insights.svg",
-            "consistency.svg",
+            "dashboard-overview.svg",
+            "dashboard-activity.svg",
+            "dashboard-accounts.svg",
+            "dashboard-languages.svg",
         }
         self.assertEqual(set(svgs.keys()), expected)
 
@@ -111,16 +124,14 @@ class TestSVGGenerator(unittest.TestCase):
             self.assertNotIn("<script", content.lower(), msg=f"{name} contains script")
             self.assertNotIn("https://", content.lower(), msg=f"{name} contains external URL")
 
-        self.assertIn("PARTIAL", svgs["stats-overview.svg"])
-        self.assertIn("CONTRIBUTIONS", svgs["stats-overview.svg"])
-        self.assertIn("UNIQUE COMMITS", svgs["stats-overview.svg"])
-        self.assertIn("N/A", svgs["account-breakdown.svg"])
-        self.assertIn("0*", svgs["account-breakdown.svg"])
-        self.assertIn("Combined", svgs["account-breakdown.svg"])
-        self.assertIn("Python", svgs["repo-insights.svg"])
-        self.assertIn("TypeScript", svgs["repo-insights.svg"])
-        self.assertIn("PEAK YEAR", svgs["consistency.svg"])
-        self.assertIn("Self-authored", svgs["consistency.svg"])
+        self.assertIn("PARTIAL", svgs["dashboard-overview.svg"])
+        self.assertIn("90,629", svgs["dashboard-overview.svg"])
+        self.assertIn("+1 in forks", svgs["dashboard-overview.svg"])
+        self.assertIn("GITHUB CONTRIBUTIONS", svgs["dashboard-overview.svg"])
+        self.assertIn("N/A", svgs["dashboard-accounts.svg"])
+        self.assertIn("0*", svgs["dashboard-accounts.svg"])
+        self.assertIn("Python", svgs["dashboard-languages.svg"])
+        self.assertIn("TypeScript", svgs["dashboard-languages.svg"])
 
 
 if __name__ == "__main__":

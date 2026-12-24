@@ -103,7 +103,7 @@ class UnifiedAnalytics:
     accounts_ok: int
     accounts_total: int
 
-    # Commits (strictly deduplicated by SHA across ALL branches of owned non-fork repos)
+    # Commits (strictly deduplicated by SHA across ALL branches of owned non-fork repos + own authored in forks)
     total_commits: int
     total_default_branch_commits: int
     non_default_branch_commits: int
@@ -126,6 +126,9 @@ class UnifiedAnalytics:
     contributions_by_year: List[ActivityPoint] = field(default_factory=list)
     contributions_by_month: List[ActivityPoint] = field(default_factory=list)
     contributions_note: str = ""
+    fork_self_authored_commits: int = 0
+    upstream_fork_commits_excluded: int = 0
+    combined_repo_history_incl_upstream: int = 0
 
     # Repositories
     total_repos_non_fork: int = 0
@@ -364,6 +367,8 @@ def _compute_state_hash(analytics: UnifiedAnalytics) -> str:
         "accounts_ok": analytics.accounts_ok,
         "total_commits": analytics.total_commits,
         "total_default_branch_commits": analytics.total_default_branch_commits,
+        "fork_self_authored_commits": analytics.fork_self_authored_commits,
+        "upstream_fork_commits_excluded": analytics.upstream_fork_commits_excluded,
         "commits_self_authored": analytics.commits_self_authored,
         "commits_external_human": analytics.commits_external_human,
         "commits_bot": analytics.commits_bot,
@@ -449,6 +454,8 @@ def process_snapshots(
     total_branches = 0
     total_discussions = 0
     duplicate_commits_removed = 0
+    upstream_fork_commits_excluded = 0
+    fork_self_authored_commits = 0
     bot_prs_excluded = 0
     bot_issues_excluded = 0
     pr_reviews_from_prs = 0
@@ -546,6 +553,27 @@ def process_snapshots(
             if repo.is_fork:
                 total_repos_forks_excluded += 1
                 acc_forks_excl += 1
+                upstream_fork_commits_excluded += repo.upstream_history_count
+                # Defense-in-depth: include ONLY genuine commits authored by our accounts inside the fork
+                for c in repo.commits:
+                    if not c.from_fork or c.author_kind not in ("self", "other_owned_account"):
+                        continue
+                    if c.oid in seen_commit_oids:
+                        duplicate_commits_removed += 1
+                        continue
+                    seen_commit_oids[c.oid] = c
+                    fork_self_authored_commits += 1
+                    acc_commits += 1
+                    acc_def_commits += 1
+                    if c.author_kind == "self":
+                        acc_self += 1
+                    elif c.author_kind == "other_owned_account":
+                        acc_other_owned += 1
+                    local_day = _parse_iso_to_local_date(c.authored_date or c.committed_date, tz)
+                    if local_day is not None:
+                        key = local_day.isoformat()
+                        global_daily_commits[key] = global_daily_commits.get(key, 0) + 1
+                        acc_active_dates.add(key)
                 continue
 
             total_repos_non_fork += 1
@@ -854,6 +882,9 @@ def process_snapshots(
         commits_unlinked=commits_unlinked,
         commits_web_flow_committed=commits_web_flow,
         commits_direct_committed=commits_direct,
+        fork_self_authored_commits=fork_self_authored_commits,
+        upstream_fork_commits_excluded=upstream_fork_commits_excluded,
+        combined_repo_history_incl_upstream=total_unique_commits + upstream_fork_commits_excluded,
         contributions_total=contrib_total_sum if contrib_available_any else None,
         contributions_indexed_accounts=contrib_indexed_accounts,
         contributions_suppressed_accounts=contrib_suppressed_accounts,
@@ -922,6 +953,9 @@ def to_public_state_dict(analytics: UnifiedAnalytics) -> Dict:
             "non_default_branch": analytics.non_default_branch_commits,
             "duplicates_removed": analytics.duplicate_commits_removed,
             "self_authored_3_accounts": analytics.commits_self_authored,
+            "self_authored_in_forks": analytics.fork_self_authored_commits,
+            "upstream_fork_history_excluded": analytics.upstream_fork_commits_excluded,
+            "combined_repo_history_incl_upstream": analytics.combined_repo_history_incl_upstream,
             "external_human": analytics.commits_external_human,
             "bot": analytics.commits_bot,
             "unlinked_email": analytics.commits_unlinked,
