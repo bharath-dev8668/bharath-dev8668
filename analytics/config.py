@@ -18,37 +18,37 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 DEFAULT_TIMEZONE = "Asia/Kolkata"
 DEFAULT_TIMEZONE_FALLBACK_OFFSET_MINUTES = 330  # UTC+05:30
 
-# Midnight Aurora theme palette
+# Theme palette matched to the original main profile README (#0D1117 dark theme)
 THEME: Dict[str, str] = {
-    "bg": "#070A12",
-    "bg_elevated": "#0E1422",
-    "bg_subtle": "#131B2E",
-    "border": "#1E293B",
+    "bg": "#0D1117",
+    "bg_elevated": "#131926",
+    "bg_subtle": "#161B22",
+    "border": "#1F2937",
     "border_glow": "#312E81",
     "title": "#A78BFA",
-    "accent_violet": "#8B5CF6",
-    "accent_indigo": "#6366F1",
+    "accent_violet": "#7C3AED",
+    "accent_indigo": "#818CF8",
     "accent_cyan": "#22D3EE",
-    "accent_blue": "#60A5FA",
-    "accent_pink": "#E879F9",
+    "accent_blue": "#38BDF8",
+    "accent_pink": "#F472B6",
     "accent_green": "#34D399",
     "accent_amber": "#FBBF24",
-    "text": "#F8FAFC",
-    "text_secondary": "#CBD5E1",
-    "muted": "#94A3B8",
-    "subtle": "#64748B",
-    "track": "#111827",
-    "heat_0": "#111827",
+    "text": "#E6EDF3",
+    "text_secondary": "#C9D1D9",
+    "muted": "#8B949E",
+    "subtle": "#6E7681",
+    "track": "#161B22",
+    "heat_0": "#161B22",
     "heat_1": "#2E1065",
-    "heat_2": "#6D28D9",
-    "heat_3": "#0284C7",
+    "heat_2": "#5B21B6",
+    "heat_3": "#0891B2",
     "heat_4": "#22D3EE",
     "error": "#F87171",
     "warning": "#FBBF24",
     "ok": "#34D399",
 }
 
-DEFAULT_LANGUAGE_COLOR = "#94A3B8"
+DEFAULT_LANGUAGE_COLOR = "#8B949E"
 
 
 @dataclass(frozen=True)

@@ -16,8 +16,8 @@ from .processor import process_snapshots, to_public_state_dict
 from .readme_updater import build_readme_block, update_readme_file
 from .svg_generator import generate_all_svgs, write_svgs_if_changed
 
-# Legacy SVG filenames replaced by the Midnight Aurora v2 dashboard
-LEGACY_SVGS = ("languages.svg", "streak-accounts.svg", "activity.svg")
+# Legacy SVG filenames no longer referenced by the current dashboard
+LEGACY_SVGS = ("languages.svg", "streak-accounts.svg", "activity.svg", "hero.svg", "divider.svg")
 
 
 def _print_safe(msg: str, blocklist: PrivacyBlocklist) -> None:

@@ -1,4 +1,4 @@
-"""Unit tests for Midnight Aurora SVG suite validity, completeness, and self-containment."""
+"""Unit tests for the 6 analytics SVG cards validity, completeness, and self-containment."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from analytics.svg_generator import generate_all_svgs
 
 
 class TestSVGGenerator(unittest.TestCase):
-    def test_all_eight_midnight_aurora_svgs_valid_xml(self) -> None:
+    def test_all_six_svgs_valid_xml(self) -> None:
         cfg = EngineConfig(
             accounts=[
                 AccountConfig("main", "Main Account", "T1", is_primary=True, hide_handle=False),
@@ -95,8 +95,6 @@ class TestSVGGenerator(unittest.TestCase):
         svgs = generate_all_svgs(analytics)
 
         expected = {
-            "hero.svg",
-            "divider.svg",
             "stats-overview.svg",
             "heatmap.svg",
             "activity-timeline.svg",

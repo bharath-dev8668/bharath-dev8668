@@ -1,6 +1,6 @@
-# Unified GitHub Analytics Engine — Setup & Methodology (v2 Midnight Aurora)
+# Unified GitHub Analytics Engine — Setup & Methodology (v2)
 
-Aggregates development activity across **three GitHub accounts** (1 public main + 2 private secondary accounts) into privacy-safe, pure-vector **Midnight Aurora** SVG cards embedded in `README.md`.
+Aggregates development activity across **three GitHub accounts** (1 public main + 2 private secondary accounts) into privacy-safe, pure-vector SVG cards styled in the original `#0D1117` dark theme and embedded in `README.md`.
 
 Zero external servers, databases, or third-party stats proxies are required — runs entirely on Python's standard library inside GitHub Actions.
 
@@ -47,14 +47,12 @@ Every run executes both an **in-memory** and **post-write** privacy scan (`analy
 
 ---
 
-## 4. Dashboard Assets (`960px` Midnight Aurora Grid)
+## 4. Dashboard Assets (`960px` Grid, `#0D1117` Theme)
 
 | File | Size | Purpose |
 |---|---|---|
-| `assets/analytics/hero.svg` | `960 × 196` | Minimal Midnight Aurora profile hero |
-| `assets/analytics/divider.svg` | `960 × 4` | Subtle aurora hairline section divider |
 | `assets/analytics/stats-overview.svg` | `960 × 228` | 7 KPI overview tiles + telemetry ribbon + timestamp |
-| `assets/analytics/heatmap.svg` | `960 × 214` | 53-week commit heatmap (Midnight Aurora ramp) |
+| `assets/analytics/heatmap.svg` | `960 × 214` | 53-week commit heatmap |
 | `assets/analytics/activity-timeline.svg` | `960 × 276` | Yearly, monthly (12m), weekly (12w), and daily (30d) |
 | `assets/analytics/account-breakdown.svg` | `472 × 326` | Masked 3-account breakdown + combined row |
 | `assets/analytics/repo-insights.svg` | `472 × 326` | Public/private split, chips, and language distribution |

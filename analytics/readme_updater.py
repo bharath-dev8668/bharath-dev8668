@@ -1,4 +1,4 @@
-"""Idempotent marker-based README updater for the Midnight Aurora dashboard."""
+"""Idempotent marker-based README updater for the unified analytics section."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ END_MARKER = "<!-- UNIFIED-ANALYTICS:END -->"
 
 
 def build_readme_block(analytics: UnifiedAnalytics) -> str:
-    """Build the cohesive Midnight Aurora analytics section for README.md."""
+    """Build the unified analytics section adapted to the original README layout."""
     status_note = ""
     if analytics.overall_status == "partial":
         status_note = (

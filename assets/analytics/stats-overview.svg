@@ -2,67 +2,63 @@
 <title>Unified Developer Intelligence Overview</title>
 <defs>
   <linearGradient id="ov_bar" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#8B5CF6"/>
+    <stop offset="0%" stop-color="#7C3AED"/>
     <stop offset="50%" stop-color="#22D3EE"/>
-    <stop offset="100%" stop-color="#60A5FA"/>
-  </linearGradient>
-  <linearGradient id="ov_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-    <stop offset="0%" stop-color="#090D18"/>
-    <stop offset="100%" stop-color="#070A12"/>
+    <stop offset="100%" stop-color="#F472B6"/>
   </linearGradient>
   <linearGradient id="ov_area" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.32"/>
-    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.01"/>
+    <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.02"/>
   </linearGradient>
   <linearGradient id="ov_vbar" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="#22D3EE"/>
-    <stop offset="100%" stop-color="#8B5CF6"/>
+    <stop offset="100%" stop-color="#7C3AED"/>
   </linearGradient>
 </defs>
-<rect x="0.75" y="0.75" width="958.5" height="226.5" rx="14" fill="url(#ov_bg)" stroke="#1E293B" stroke-width="1.2"/>
-<rect x="16" y="0.75" width="928" height="2" rx="1" fill="url(#ov_bar)" fill-opacity="0.85"/>
+<rect x="0.75" y="0.75" width="958.5" height="226.5" rx="12" fill="#0D1117" stroke="#1F2937" stroke-width="1.5"/>
+<rect x="0.75" y="0.75" width="958.5" height="3" rx="1.5" fill="url(#ov_bar)"/>
 <text x="24" y="34" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="#A78BFA">DEVELOPER INTELLIGENCE OVERVIEW</text>
-<text x="328" y="34" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#94A3B8">Unified across 3 GitHub accounts</text>
+<text x="328" y="34" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#8B949E">Unified across 3 GitHub accounts</text>
 <rect x="814" y="17" width="122" height="24" rx="12" fill="#06211B" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
 <circle cx="826" cy="29" r="3.2" fill="#34D399"/>
 <text x="836" y="33" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" font-weight="700" fill="#34D399">3/3 SYNCED</text>
-<rect x="24.0" y="54" width="121.7" height="108" rx="10" fill="#0E1422" stroke="#1E293B" stroke-width="1"/>
+<rect x="24.0" y="54" width="121.7" height="108" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <rect x="36.0" y="67" width="22" height="3" rx="1.5" fill="#22D3EE"/>
-<text x="36.0" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#94A3B8">UNIQUE COMMITS</text>
-<text x="36.0" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#F8FAFC">419</text>
-<text x="36.0" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#CBD5E1" fill-opacity="0.82">8 non-default</text>
-<rect x="155.7" y="54" width="121.7" height="108" rx="10" fill="#0E1422" stroke="#1E293B" stroke-width="1"/>
-<rect x="167.7" y="67" width="22" height="3" rx="1.5" fill="#6366F1"/>
-<text x="167.7" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#94A3B8">CONTRIBUTIONS</text>
-<text x="167.7" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#F8FAFC">95</text>
-<text x="167.7" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#CBD5E1" fill-opacity="0.82">1/3 indexed*</text>
-<rect x="287.4" y="54" width="121.7" height="108" rx="10" fill="#0E1422" stroke="#1E293B" stroke-width="1"/>
+<text x="36.0" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#8B949E">UNIQUE COMMITS</text>
+<text x="36.0" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#E6EDF3">420</text>
+<text x="36.0" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.82">8 non-default</text>
+<rect x="155.7" y="54" width="121.7" height="108" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
+<rect x="167.7" y="67" width="22" height="3" rx="1.5" fill="#818CF8"/>
+<text x="167.7" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#8B949E">CONTRIBUTIONS</text>
+<text x="167.7" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#E6EDF3">95</text>
+<text x="167.7" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.82">1/3 indexed*</text>
+<rect x="287.4" y="54" width="121.7" height="108" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <rect x="299.4" y="67" width="22" height="3" rx="1.5" fill="#A78BFA"/>
-<text x="299.4" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#94A3B8">REPOSITORIES</text>
-<text x="299.4" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#F8FAFC">24</text>
-<text x="299.4" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#CBD5E1" fill-opacity="0.82">12 pub · 12 priv</text>
-<rect x="419.1" y="54" width="121.7" height="108" rx="10" fill="#0E1422" stroke="#1E293B" stroke-width="1"/>
+<text x="299.4" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#8B949E">REPOSITORIES</text>
+<text x="299.4" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#E6EDF3">24</text>
+<text x="299.4" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.82">12 pub · 12 priv</text>
+<rect x="419.1" y="54" width="121.7" height="108" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <rect x="431.1" y="67" width="22" height="3" rx="1.5" fill="#FBBF24"/>
-<text x="431.1" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#94A3B8">STARS</text>
-<text x="431.1" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#F8FAFC">4</text>
-<text x="431.1" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#CBD5E1" fill-opacity="0.82">owned repos</text>
-<rect x="550.9" y="54" width="121.7" height="108" rx="10" fill="#0E1422" stroke="#1E293B" stroke-width="1"/>
-<rect x="562.9" y="67" width="22" height="3" rx="1.5" fill="#60A5FA"/>
-<text x="562.9" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#94A3B8">FORKS</text>
-<text x="562.9" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#F8FAFC">0</text>
-<text x="562.9" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#CBD5E1" fill-opacity="0.82">2 forks excl.</text>
-<rect x="682.6" y="54" width="121.7" height="108" rx="10" fill="#0E1422" stroke="#1E293B" stroke-width="1"/>
-<rect x="694.6" y="67" width="22" height="3" rx="1.5" fill="#E879F9"/>
-<text x="694.6" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#94A3B8">MERGED PRs</text>
-<text x="694.6" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#F8FAFC">1</text>
-<text x="694.6" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#CBD5E1" fill-opacity="0.82">4 total · 0 open</text>
-<rect x="814.3" y="54" width="121.7" height="108" rx="10" fill="#0E1422" stroke="#1E293B" stroke-width="1"/>
+<text x="431.1" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#8B949E">STARS</text>
+<text x="431.1" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#E6EDF3">4</text>
+<text x="431.1" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.82">owned repos</text>
+<rect x="550.9" y="54" width="121.7" height="108" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
+<rect x="562.9" y="67" width="22" height="3" rx="1.5" fill="#38BDF8"/>
+<text x="562.9" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#8B949E">FORKS</text>
+<text x="562.9" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#E6EDF3">0</text>
+<text x="562.9" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.82">2 forks excl.</text>
+<rect x="682.6" y="54" width="121.7" height="108" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
+<rect x="694.6" y="67" width="22" height="3" rx="1.5" fill="#F472B6"/>
+<text x="694.6" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#8B949E">MERGED PRs</text>
+<text x="694.6" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#E6EDF3">1</text>
+<text x="694.6" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.82">4 total · 0 open</text>
+<rect x="814.3" y="54" width="121.7" height="108" rx="10" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <rect x="826.3" y="67" width="22" height="3" rx="1.5" fill="#34D399"/>
-<text x="826.3" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#94A3B8">ISSUES</text>
-<text x="826.3" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#F8FAFC">1</text>
-<text x="826.3" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#CBD5E1" fill-opacity="0.82">1 open · 0 closed</text>
-<rect x="24" y="175" width="912" height="28" rx="7" fill="#131B2E" stroke="#1E293B" stroke-width="1"/>
-<text x="36" y="193" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.3" fill="#CBD5E1">Self-authored: 359  ·  Branches: 30  ·  Releases: 4  ·  Watchers: 0  ·  PR reviews: 1  ·  Bot PRs excl: 9</text>
-<text x="924" y="193" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.2" fill="#22D3EE">Updated 2026-12-24 12:09 IST</text>
-<text x="24" y="218" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#64748B">*Contributions reflect GitHub&#x27;s native graph only (never substituted with raw commits). SHA-deduplicated across all branches.</text>
+<text x="826.3" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.7" fill="#8B949E">ISSUES</text>
+<text x="826.3" y="126" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="22.5" font-weight="700" fill="#E6EDF3">1</text>
+<text x="826.3" y="146" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.82">1 open · 0 closed</text>
+<rect x="24" y="175" width="912" height="28" rx="7" fill="#161B22" stroke="#1F2937" stroke-width="1"/>
+<text x="36" y="193" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.3" fill="#C9D1D9">Self-authored: 359  ·  Branches: 30  ·  Releases: 4  ·  Watchers: 0  ·  PR reviews: 1  ·  Bot PRs excl: 9</text>
+<text x="924" y="193" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.2" fill="#22D3EE">Updated 2026-12-24 12:16 IST</text>
+<text x="24" y="218" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.9" fill="#6E7681">*Contributions reflect GitHub&#x27;s native graph only (never substituted with raw commits). SHA-deduplicated across all branches.</text>
 </svg>

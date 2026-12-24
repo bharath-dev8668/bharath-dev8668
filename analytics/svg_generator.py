@@ -1,4 +1,4 @@
-"""Midnight Aurora SVG dashboard generator (pure vector, zero external deps).
+"""Pure-vector SVG analytics cards matched to the original #0D1117 README theme.
 
 All cards lock cleanly onto a 960px grid (960px full-width, 472px half-width).
 Every text node is XML-escaped and cards contain zero scripts or remote URLs.
@@ -52,100 +52,21 @@ def _shell(width: int, height: int, title: str, body: str, gid: str) -> str:
         f'  <linearGradient id="{gid}_bar" x1="0%" y1="0%" x2="100%" y2="0%">\n'
         f'    <stop offset="0%" stop-color="{THEME["accent_violet"]}"/>\n'
         f'    <stop offset="50%" stop-color="{THEME["accent_cyan"]}"/>\n'
-        f'    <stop offset="100%" stop-color="{THEME["accent_blue"]}"/>\n'
-        "  </linearGradient>\n"
-        f'  <linearGradient id="{gid}_bg" x1="0%" y1="0%" x2="100%" y2="100%">\n'
-        f'    <stop offset="0%" stop-color="#090D18"/>\n'
-        f'    <stop offset="100%" stop-color="{THEME["bg"]}"/>\n'
+        f'    <stop offset="100%" stop-color="{THEME["accent_pink"]}"/>\n'
         "  </linearGradient>\n"
         f'  <linearGradient id="{gid}_area" x1="0%" y1="0%" x2="0%" y2="100%">\n'
         f'    <stop offset="0%" stop-color="{THEME["accent_cyan"]}" stop-opacity="0.32"/>\n'
-        f'    <stop offset="100%" stop-color="{THEME["accent_violet"]}" stop-opacity="0.01"/>\n'
+        f'    <stop offset="100%" stop-color="{THEME["accent_violet"]}" stop-opacity="0.02"/>\n'
         "  </linearGradient>\n"
         f'  <linearGradient id="{gid}_vbar" x1="0%" y1="0%" x2="0%" y2="100%">\n'
         f'    <stop offset="0%" stop-color="{THEME["accent_cyan"]}"/>\n'
         f'    <stop offset="100%" stop-color="{THEME["accent_violet"]}"/>\n'
         "  </linearGradient>\n"
         "</defs>\n"
-        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="14" '
-        f'fill="url(#{gid}_bg)" stroke="{THEME["border"]}" stroke-width="1.2"/>\n'
-        f'<rect x="16" y="0.75" width="{width - 32}" height="2" rx="1" fill="url(#{gid}_bar)" fill-opacity="0.85"/>\n'
+        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="12" '
+        f'fill="{THEME["bg"]}" stroke="{THEME["border"]}" stroke-width="1.5"/>\n'
+        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="3" rx="1.5" fill="url(#{gid}_bar)"/>\n'
         f"{body}\n"
-        "</svg>\n"
-    )
-
-
-def render_hero(analytics: UnifiedAnalytics) -> str:
-    """Minimal, premium Midnight Aurora developer hero banner."""
-    w, h = 960, 196
-    pill_txt = f"{analytics.accounts_ok}/{analytics.accounts_total} ACCOUNTS · UNIFIED ENGINE"
-    pw = max(210, int(len(pill_txt) * 6.4) + 30)
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-        'role="img" aria-label="Bharath Thommandru — Midnight Aurora Header">\n'
-        "<title>Bharath Thommandru — Founder, Full-Stack Developer</title>\n"
-        "<defs>\n"
-        '  <linearGradient id="hero_bg" x1="0%" y1="0%" x2="100%" y2="100%">\n'
-        '    <stop offset="0%" stop-color="#060812"/>\n'
-        '    <stop offset="55%" stop-color="#0B1020"/>\n'
-        '    <stop offset="100%" stop-color="#070B16"/>\n'
-        "  </linearGradient>\n"
-        '  <radialGradient id="aurora_left" cx="18%" cy="15%" r="55%">\n'
-        '    <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.34"/>\n'
-        '    <stop offset="55%" stop-color="#4338CA" stop-opacity="0.10"/>\n'
-        '    <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>\n'
-        "  </radialGradient>\n"
-        '  <radialGradient id="aurora_right" cx="84%" cy="30%" r="50%">\n'
-        '    <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>\n'
-        '    <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.09"/>\n'
-        '    <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>\n'
-        "  </radialGradient>\n"
-        '  <linearGradient id="name_grad" x1="0%" y1="0%" x2="100%" y2="0%">\n'
-        '    <stop offset="0%" stop-color="#F8FAFC"/>\n'
-        '    <stop offset="62%" stop-color="#E2E8F0"/>\n'
-        '    <stop offset="100%" stop-color="#7DD3FC"/>\n'
-        "  </linearGradient>\n"
-        '  <linearGradient id="horizon" x1="0%" y1="0%" x2="100%" y2="0%">\n'
-        '    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>\n'
-        '    <stop offset="28%" stop-color="#8B5CF6" stop-opacity="0.85"/>\n'
-        '    <stop offset="55%" stop-color="#22D3EE" stop-opacity="0.95"/>\n'
-        '    <stop offset="78%" stop-color="#60A5FA" stop-opacity="0.7"/>\n'
-        '    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>\n'
-        "  </linearGradient>\n"
-        '  <pattern id="grid_mesh" width="32" height="32" patternUnits="userSpaceOnUse">\n'
-        '    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.045" stroke-width="1"/>\n'
-        "  </pattern>\n"
-        "</defs>\n"
-        f'<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="url(#hero_bg)" stroke="{THEME["border"]}" stroke-width="1.2"/>\n'
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="url(#grid_mesh)"/>\n'
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="url(#aurora_left)"/>\n'
-        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="url(#aurora_right)"/>\n'
-        f'<rect x="{(w - pw) / 2:.1f}" y="30" width="{pw}" height="24" rx="12" fill="#0F172A" fill-opacity="0.8" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>\n'
-        f'<circle cx="{(w - pw) / 2 + 13:.1f}" cy="42" r="3" fill="{THEME["ok"]}"/>\n'
-        f'<text x="{w / 2 + 6:.1f}" y="45.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.9" fill="{THEME["accent_cyan"]}">{_esc(pill_txt)}</text>\n'
-        f'<text x="{w / 2}" y="106" text-anchor="middle" font-family="{FONT_SANS}" font-size="40" font-weight="800" letter-spacing="1.4" fill="url(#name_grad)">BHARATH THOMMANDRU</text>\n'
-        f'<text x="{w / 2}" y="138" text-anchor="middle" font-family="{FONT_SANS}" font-size="14.5" font-weight="500" letter-spacing="0.5" fill="{THEME["text_secondary"]}">Founder  ·  Full-Stack Developer  ·  AI &amp; Automation</text>\n'
-        f'<text x="{w / 2}" y="160" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" fill="{THEME["muted"]}">Building practical SaaS platforms, desktop tools &amp; intelligent workflows from India</text>\n'
-        f'<rect x="80" y="{h - 3}" width="{w - 160}" height="2" rx="1" fill="url(#horizon)"/>\n'
-        "</svg>\n"
-    )
-
-
-def render_divider() -> str:
-    """Thin Midnight Aurora gradient section divider."""
-    w, h = 960, 4
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="presentation">\n'
-        "<defs>\n"
-        '  <linearGradient id="div_g" x1="0%" y1="0%" x2="100%" y2="0%">\n'
-        '    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>\n'
-        '    <stop offset="30%" stop-color="#8B5CF6" stop-opacity="0.7"/>\n'
-        '    <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>\n'
-        '    <stop offset="70%" stop-color="#60A5FA" stop-opacity="0.7"/>\n'
-        '    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>\n'
-        "  </linearGradient>\n"
-        "</defs>\n"
-        f'<rect x="0" y="1" width="{w}" height="1.8" rx="1" fill="url(#div_g)"/>\n'
         "</svg>\n"
     )
 
@@ -650,10 +571,8 @@ def render_consistency(analytics: UnifiedAnalytics) -> str:
 
 
 def generate_all_svgs(analytics: UnifiedAnalytics) -> Dict[str, str]:
-    """Generate the complete cohesive Midnight Aurora SVG asset suite."""
+    """Generate the 6 analytics SVG cards matched to the original #0D1117 README theme."""
     return {
-        "hero.svg": render_hero(analytics),
-        "divider.svg": render_divider(),
         "stats-overview.svg": render_stats_overview(analytics),
         "heatmap.svg": render_heatmap(analytics),
         "activity-timeline.svg": render_activity_timeline(analytics),
