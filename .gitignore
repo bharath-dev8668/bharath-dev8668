@@ -1,0 +1,20 @@
+# Local secrets and private account mappings (NEVER commit)
+accounts.local.json
+.env
+.env.*
+*.local.json
+*.pem
+*.key
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+scratch/

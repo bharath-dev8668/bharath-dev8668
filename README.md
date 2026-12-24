@@ -326,21 +326,31 @@ Completed a Python Full Stack Development Internship with practical exposure to:
 
 <h2 align="center">📊 GITHUB ANALYTICS</h2>
 
+<!-- UNIFIED-ANALYTICS:START -->
+
 <div align="center">
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=bharath-dev8668&show_icons=true&hide_border=true&bg_color=0D1117&title_color=A78BFA&text_color=C9D1D9&icon_color=38BDF8&rank_icon=github" />
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=bharath-dev8668&layout=compact&hide_border=true&bg_color=0D1117&title_color=22D3EE&text_color=C9D1D9&langs_count=8" />
+<img width="100%" src="./assets/analytics/stats-overview.svg" alt="Unified GitHub Analytics Overview" />
 
 <br/>
 
-<img width="70%" src="https://streak-stats.demolab.com?user=bharath-dev8668&theme=tokyonight&hide_border=true&background=0D1117&ring=A78BFA&fire=F472B6&currStreakLabel=22D3EE" />
+<img width="100%" src="./assets/analytics/heatmap.svg" alt="Combined Contribution Heatmap" />
 
 <br/>
 
-<img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=bharath-dev8668&bg_color=0D1117&color=C4B5FD&line=22D3EE&point=F472B6&area=true&area_color=312E81&hide_border=true&custom_title=Contribution%20Activity" />
+<img width="49%" src="./assets/analytics/languages.svg" alt="Combined Programming Languages" />
+<img width="49%" src="./assets/analytics/streak-accounts.svg" alt="Combined Streak and Account Breakdown" />
+
+<br/>
+
+<img width="100%" src="./assets/analytics/activity.svg" alt="Daily, Weekly and Yearly Activity" />
 
 </div>
+
+
+<sub>Unified across <b>3 GitHub accounts</b> (owned non-fork repositories, deduplicated by commit SHA; bot PRs excluded; private repository names, URLs &amp; messages never exposed). Timezone: <code>Asia/Kolkata</code> · Updated automatically via GitHub Actions.</sub>
+
+<!-- UNIFIED-ANALYTICS:END -->
 
 ---
 

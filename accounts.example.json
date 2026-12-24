@@ -1,0 +1,38 @@
+{
+  "timezone": "Asia/Kolkata",
+  "include_bot_prs": false,
+  "include_repo_prs_in_owned_repos": true,
+  "max_languages": 8,
+  "daily_window_days": 30,
+  "weekly_window_weeks": 12,
+  "heatmap_weeks": 53,
+  "accounts": [
+    {
+      "slot": "main",
+      "display_label": "Main Account",
+      "token_env": "GH_TOKEN_MAIN",
+      "fallback_token_envs": ["ANALYTICS_TOKEN_MAIN", "GITHUB_TOKEN_MAIN"],
+      "is_primary": true,
+      "hide_handle": false,
+      "gh_user": "YOUR_MAIN_GITHUB_USERNAME"
+    },
+    {
+      "slot": "secondary_a",
+      "display_label": "Secondary Account A",
+      "token_env": "GH_TOKEN_SECONDARY_A",
+      "fallback_token_envs": ["ANALYTICS_TOKEN_SECONDARY_A", "GITHUB_TOKEN_SECONDARY_A"],
+      "is_primary": false,
+      "hide_handle": true,
+      "gh_user": "YOUR_SECONDARY_A_USERNAME"
+    },
+    {
+      "slot": "secondary_b",
+      "display_label": "Secondary Account B",
+      "token_env": "GH_TOKEN_SECONDARY_B",
+      "fallback_token_envs": ["ANALYTICS_TOKEN_SECONDARY_B", "GITHUB_TOKEN_SECONDARY_B"],
+      "is_primary": false,
+      "hide_handle": true,
+      "gh_user": "YOUR_SECONDARY_B_USERNAME"
+    }
+  ]
+}

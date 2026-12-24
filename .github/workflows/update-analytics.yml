@@ -1,0 +1,88 @@
+name: Update Unified GitHub Analytics
+
+on:
+  schedule:
+    # Runs daily at 00:30 UTC (06:00 IST)
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenerate SVGs even if metrics hash is unchanged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unified-github-analytics
+  cancel-in-progress: true
+
+jobs:
+  update-analytics:
+    name: Collect, Audit & Update Profile Analytics
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate required secrets are configured
+        env:
+          GH_TOKEN_MAIN: ${{ secrets.ANALYTICS_TOKEN_MAIN }}
+          GH_TOKEN_SECONDARY_A: ${{ secrets.ANALYTICS_TOKEN_SECONDARY_A }}
+          GH_TOKEN_SECONDARY_B: ${{ secrets.ANALYTICS_TOKEN_SECONDARY_B }}
+        run: |
+          missing=0
+          for name in GH_TOKEN_MAIN GH_TOKEN_SECONDARY_A GH_TOKEN_SECONDARY_B; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing repository secret corresponding to $name"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::Configure ANALYTICS_TOKEN_MAIN, ANALYTICS_TOKEN_SECONDARY_A, and ANALYTICS_TOKEN_SECONDARY_B in Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+      - name: Validate authentication for all three accounts
+        env:
+          GH_TOKEN_MAIN: ${{ secrets.ANALYTICS_TOKEN_MAIN }}
+          GH_TOKEN_SECONDARY_A: ${{ secrets.ANALYTICS_TOKEN_SECONDARY_A }}
+          GH_TOKEN_SECONDARY_B: ${{ secrets.ANALYTICS_TOKEN_SECONDARY_B }}
+        run: |
+          python -m analytics.main --auth-mode env --validate-only
+
+      - name: Generate unified analytics SVGs & update README
+        env:
+          GH_TOKEN_MAIN: ${{ secrets.ANALYTICS_TOKEN_MAIN }}
+          GH_TOKEN_SECONDARY_A: ${{ secrets.ANALYTICS_TOKEN_SECONDARY_A }}
+          GH_TOKEN_SECONDARY_B: ${{ secrets.ANALYTICS_TOKEN_SECONDARY_B }}
+          ANALYTICS_TIMEZONE: "Asia/Kolkata"
+        run: |
+          extra=""
+          if [ "${{ inputs.force }}" = "true" ]; then
+            extra="--force"
+          fi
+          python -m analytics.main --auth-mode env $extra
+
+      - name: Commit and push only if generated content changed
+        run: |
+          if [ -z "$(git status --porcelain assets/analytics README.md)" ]; then
+            echo "No analytics changes detected — skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/analytics README.md
+          git commit -m "chore(analytics): update unified GitHub analytics"
+          git push
