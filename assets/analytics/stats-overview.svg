@@ -22,8 +22,8 @@
 <rect x="36.0" y="68" width="24" height="24" rx="6" fill="#22D3EE" fill-opacity="0.14"/>
 <g transform="translate(40.0,72) scale(0.67)"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" fill="none" stroke="#22D3EE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
 <text x="36.0" y="110" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.7" fill="#8B949E">TOTAL COMMITS</text>
-<text x="36.0" y="140" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="23" font-weight="700" fill="#E6EDF3">408</text>
-<text x="36.0" y="158" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.78">87 active days</text>
+<text x="36.0" y="140" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="23" font-weight="700" fill="#E6EDF3">409</text>
+<text x="36.0" y="158" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.78">88 active days</text>
 <rect x="168.0" y="56" width="132.0" height="114" rx="9" fill="#131926" stroke="#1F2937" stroke-width="1"/>
 <rect x="180.0" y="68" width="24" height="24" rx="6" fill="#A78BFA" fill-opacity="0.14"/>
 <g transform="translate(184.0,72) scale(0.67)"><path d="M4 4h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
@@ -54,6 +54,6 @@
 <text x="756.0" y="110" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" font-weight="600" letter-spacing="0.7" fill="#8B949E">ISSUES</text>
 <text x="756.0" y="140" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="23" font-weight="700" fill="#E6EDF3">1</text>
 <text x="756.0" y="158" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#C9D1D9" fill-opacity="0.78">1 open · 0 closed</text>
-<text x="24" y="193" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#484F58">Owned non-fork repos (26 owned · 30 accessible) · SHA-deduplicated</text>
+<text x="24" y="193" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#484F58">Owned non-fork repos (26 owned · 29 accessible) · SHA-deduplicated</text>
 <text x="876" y="193" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#484F58">Bot PRs excl: 9 · Private details masked · Asia/Kolkata</text>
 </svg>
