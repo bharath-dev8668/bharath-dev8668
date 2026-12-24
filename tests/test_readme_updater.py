@@ -32,6 +32,7 @@ class TestReadmeUpdater(unittest.TestCase):
         self.assertIn("# Footer", once)
         self.assertNotIn("OLD CONTENT", once)
         self.assertIn("./assets/analytics/dashboard-overview.svg", once)
+        self.assertIn("./assets/analytics/dashboard-forks.svg", once)
         self.assertIn("./assets/analytics/dashboard-activity.svg", once)
         self.assertIn("./assets/analytics/dashboard-accounts.svg", once)
         self.assertIn("./assets/analytics/dashboard-languages.svg", once)

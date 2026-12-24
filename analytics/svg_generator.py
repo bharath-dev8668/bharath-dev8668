@@ -97,8 +97,8 @@ def _shell(w: int, h: int, title: str, body: str, gid: str) -> str:
 
 
 def render_overview(analytics: UnifiedAnalytics) -> str:
-    """Card 1 (920×274): Prominent hero metrics + 6 crisp KPI tiles + fork scope bar."""
-    w, h = 920, 274
+    """Card 1 (920×248): Prominent hero metrics + 6 crisp KPI tiles (no tiny fork footer)."""
+    w, h = 920, 248
     gid = "bento_ov"
 
     if analytics.overall_status == "ok":
@@ -191,17 +191,63 @@ def render_overview(analytics: UnifiedAnalytics) -> str:
         parts.append(f'<text x="{tx + 12:.1f}" y="{ty + 46}" font-family="{FONT_MONO}" font-size="17.5" font-weight="800" fill="{PAL["text"]}">{_esc(val)}</text>')
         parts.append(f'<text x="{tx + 12:.1f}" y="{ty + 62}" font-family="{FONT_SANS}" font-size="8.2" fill="{PAL["muted"]}">{_esc(sub)}</text>')
 
-    # Clean 1-line Fork Transparency Footer
-    parts.append(f'<rect x="24" y="241" width="{w - 48}" height="21" rx="6" fill="{PAL["card_alt"]}"/>')
-    fork_note = (
-        f"Upstream fork history kept separate: {analytics.upstream_fork_commits_excluded:,} commits excluded "
-        f"({analytics.fork_self_authored_commits} self-authored in forks included)  ·  "
-        f"{analytics.total_branches} branches  ·  {analytics.total_releases} releases  ·  "
-        f"Total repo history: {analytics.combined_repo_history_incl_upstream:,}"
-    )
-    parts.append(f'<text x="34" y="254.5" font-family="{FONT_MONO}" font-size="8.5" fill="{PAL["muted"]}">{_esc(fork_note)}</text>')
-
     return _shell(w, h, "Unified GitHub Analytics Overview", "\n".join(parts), gid)
+
+
+def render_forks(analytics: UnifiedAnalytics) -> str:
+    """Card 5 (920×174): Dedicated Fork History & Contributions card.
+
+    Visually distinguishes inherited upstream history (amber/muted, excluded)
+    from genuine authored work (iris/cyan, included in personal total).
+    """
+    w, h = 920, 174
+    gid = "bento_fk"
+    parts: List[str] = [
+        f'<text x="24" y="30" font-family="{FONT_SANS}" font-size="12" font-weight="800" letter-spacing="1.2" fill="{PAL["amber"]}">FORK HISTORY &amp; CONTRIBUTIONS</text>',
+        f'<text x="{w - 24}" y="30" text-anchor="end" font-family="{FONT_MONO}" font-size="9" fill="{PAL["subtle"]}">{analytics.total_repos_forks_excluded} forked repos · {analytics.total_branches} branches · {analytics.total_releases} releases</text>',
+    ]
+
+    # Left Card: Inherited Upstream History (prominent amber-accented block)
+    by, bh, bw = 46, 108, 428
+    parts.append(f'<rect x="24" y="{by}" width="{bw}" height="{bh}" rx="12" fill="{PAL["card"]}" stroke="{PAL["amber"]}" stroke-opacity="0.38" stroke-width="1"/>')
+    parts.append(f'<text x="42" y="{by + 23}" font-family="{FONT_SANS}" font-size="8.8" font-weight="700" letter-spacing="0.9" fill="{PAL["amber"]}">INHERITED UPSTREAM COMMITS</text>')
+    parts.append(f'<rect x="{24 + bw - 148}" y="{by + 11}" width="132" height="18" rx="9" fill="#261B06" stroke="{PAL["amber"]}" stroke-opacity="0.35" stroke-width="0.9"/>')
+    parts.append(f'<text x="{24 + bw - 82}" y="{by + 23}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.4" font-weight="700" fill="{PAL["amber"]}">NOT PERSONAL WORK</text>')
+
+    parts.append(f'<text x="42" y="{by + 67}" font-family="{FONT_MONO}" font-size="34" font-weight="800" fill="{PAL["text"]}">{analytics.upstream_fork_commits_excluded:,}</text>')
+
+    # Per-fork upstream breakdown (dynamic, privacy-safe — never shows repo names)
+    up_list = analytics.fork_upstream_breakdown or [analytics.upstream_fork_commits_excluded]
+    labels = ["Main upstream fork", "Other upstream fork", "Additional fork"]
+    for idx, cnt in enumerate(up_list[:2]):
+        ry = by + 48 + idx * 20
+        lbl = labels[idx] if idx < len(labels) else f"Fork #{idx + 1}"
+        parts.append(f'<text x="210" y="{ry}" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="{PAL["amber"]}">{cnt:,}</text>')
+        parts.append(f'<text x="274" y="{ry}" font-family="{FONT_SANS}" font-size="9.2" fill="{PAL["muted"]}">{lbl}</text>')
+
+    parts.append(
+        f'<text x="42" y="{by + 93}" font-family="{FONT_SANS}" font-size="8.6" fill="{PAL["subtle"]}">'
+        "Inherited from parent repos — excluded from personal commit totals.</text>"
+    )
+
+    # Right Card: Genuine Personal Work (iris/cyan-accented block)
+    rx = 24 + bw + 16
+    parts.append(f'<rect x="{rx}" y="{by}" width="{bw}" height="{bh}" rx="12" fill="{PAL["card"]}" stroke="{PAL["border_hi"]}" stroke-width="1"/>')
+    parts.append(f'<text x="{rx + 18}" y="{by + 23}" font-family="{FONT_SANS}" font-size="8.8" font-weight="700" letter-spacing="0.9" fill="{PAL["cyan"]}">PERSONAL WORK &amp; COLLECTION TOTALS</text>')
+
+    rows = [
+        (f"{analytics.fork_self_authored_commits:,}", "My genuine commits inside the fork", f"already in {analytics.commits_self_authored:,}", PAL["mint"]),
+        (f"{analytics.commits_self_authored:,}", "My unique authored commits", "all 3 accounts", PAL["cyan"]),
+        (f"{analytics.total_commits:,}", "All-branch unique commit SHAs", "collected total", PAL["iris"]),
+    ]
+    for idx, (num, label, tag, col) in enumerate(rows):
+        ry = by + 48 + idx * 24
+        parts.append(f'<circle cx="{rx + 22}" cy="{ry - 3.5}" r="3" fill="{col}"/>')
+        parts.append(f'<text x="{rx + 33}" y="{ry}" font-family="{FONT_MONO}" font-size="12.5" font-weight="800" fill="{col}">{_esc(num)}</text>')
+        parts.append(f'<text x="{rx + 82}" y="{ry}" font-family="{FONT_SANS}" font-size="9.5" fill="{PAL["text_2"]}">{_esc(label)}</text>')
+        parts.append(f'<text x="{rx + bw - 18}" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="8.3" fill="{PAL["muted"]}">{_esc(tag)}</text>')
+
+    return _shell(w, h, "Fork History and Contributions", "\n".join(parts), gid)
 
 
 def render_activity(analytics: UnifiedAnalytics) -> str:
@@ -393,16 +439,17 @@ def render_languages(analytics: UnifiedAnalytics) -> str:
         fw = max(2.0, (lang.percentage / 100.0) * 215)
         parts.append(f'<rect x="{lx + 15}" y="{ly + 4}" width="{fw:.1f}" height="3.2" rx="1.6" fill="{_esc(lang.color)}"/>')
 
-    # Clean 1-line footer
-    foot = f"Public {analytics.total_repos_public}  ·  Private {analytics.total_repos_private} (names hidden)  ·  {analytics.total_repos_forks_excluded} forks ({analytics.upstream_fork_commits_excluded:,} upstream)"
-    parts.append(f'<text x="20" y="254" font-family="{FONT_SANS}" font-size="8.2" fill="{PAL["subtle"]}">{_esc(foot)}</text>')
+    # Clean 1-line footer (no duplicate upstream count)
+    foot = f"Owned non-fork repos: {analytics.total_repos_public} public  ·  {analytics.total_repos_private} private (names hidden)"
+    parts.append(f'<text x="20" y="254" font-family="{FONT_SANS}" font-size="8.3" fill="{PAL["subtle"]}">{_esc(foot)}</text>')
     return _shell(w, h, "Programming Language Distribution", "\n".join(parts), "bento_lang")
 
 
 def generate_all_svgs(analytics: UnifiedAnalytics) -> Dict[str, str]:
-    """Generate the 4 cohesive Bento analytics SVG cards."""
+    """Generate the 5 cohesive Bento analytics SVG cards."""
     return {
         "dashboard-overview.svg": render_overview(analytics),
+        "dashboard-forks.svg": render_forks(analytics),
         "dashboard-activity.svg": render_activity(analytics),
         "dashboard-accounts.svg": render_accounts(analytics),
         "dashboard-languages.svg": render_languages(analytics),

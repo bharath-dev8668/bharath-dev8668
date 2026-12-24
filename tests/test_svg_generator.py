@@ -111,6 +111,7 @@ class TestSVGGenerator(unittest.TestCase):
         svgs = generate_all_svgs(analytics)
         expected = {
             "dashboard-overview.svg",
+            "dashboard-forks.svg",
             "dashboard-activity.svg",
             "dashboard-accounts.svg",
             "dashboard-languages.svg",
@@ -125,7 +126,10 @@ class TestSVGGenerator(unittest.TestCase):
             self.assertNotIn("https://", content.lower(), msg=f"{name} contains external URL")
 
         self.assertIn("PARTIAL", svgs["dashboard-overview.svg"])
-        self.assertIn("90,629", svgs["dashboard-overview.svg"])
+        self.assertNotIn("90,629", svgs["dashboard-overview.svg"])
+        self.assertIn("90,629", svgs["dashboard-forks.svg"])
+        self.assertIn("NOT PERSONAL WORK", svgs["dashboard-forks.svg"])
+        self.assertIn("already in 3", svgs["dashboard-forks.svg"])
         self.assertIn("+1 in forks", svgs["dashboard-overview.svg"])
         self.assertIn("GITHUB CONTRIBUTIONS", svgs["dashboard-overview.svg"])
         self.assertIn("N/A", svgs["dashboard-accounts.svg"])

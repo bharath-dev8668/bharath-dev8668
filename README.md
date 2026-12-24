@@ -334,6 +334,10 @@ Completed a Python Full Stack Development Internship with practical exposure to:
 
 <br/>
 
+<img width="100%" src="./assets/analytics/dashboard-forks.svg" alt="Fork History and Contributions" />
+
+<br/>
+
 <img width="100%" src="./assets/analytics/dashboard-activity.svg" alt="Contribution Heatmap and Activity Trends" />
 
 <br/>

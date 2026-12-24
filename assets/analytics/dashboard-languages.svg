@@ -75,5 +75,5 @@
 <text x="430" y="223" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">1.3%</text>
 <rect x="211" y="227" width="215" height="3.2" rx="1.6" fill="#161E2C"/>
 <rect x="211" y="227" width="2.7" height="3.2" rx="1.6" fill="#64748B"/>
-<text x="20" y="254" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#5B6878">Public 12  ·  Private 12 (names hidden)  ·  2 forks (90,632 upstream)</text>
+<text x="20" y="254" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.3" fill="#5B6878">Owned non-fork repos: 12 public  ·  12 private (names hidden)</text>
 </svg>

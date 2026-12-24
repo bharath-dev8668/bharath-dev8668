@@ -51,7 +51,8 @@ Every run executes both an **in-memory** and **post-write** privacy scan (`analy
 
 | File | Size | Purpose |
 |---|---|---|
-| `assets/analytics/dashboard-overview.svg` | `920 × 274` | Hero metrics (My Unique Commits vs Native Contributions), 6 KPI tiles & upstream fork scope bar |
+| `assets/analytics/dashboard-overview.svg` | `920 × 248` | Hero metrics (My Unique Commits vs Native Contributions) & 6 KPI tiles |
+| `assets/analytics/dashboard-forks.svg` | `920 × 174` | Dedicated Fork History & Contributions (inherited upstream vs personal work) |
 | `assets/analytics/dashboard-activity.svg` | `920 × 286` | 53-week commit heatmap + monthly (12m) & weekly (12w) / yearly trends |
 | `assets/analytics/dashboard-accounts.svg` | `452 × 268` | Masked 3-account comparison + Combined row |
 | `assets/analytics/dashboard-languages.svg` | `452 × 268` | Pure-SVG donut ring + ranked language bars + repo summary |

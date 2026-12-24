@@ -129,6 +129,7 @@ class UnifiedAnalytics:
     fork_self_authored_commits: int = 0
     upstream_fork_commits_excluded: int = 0
     combined_repo_history_incl_upstream: int = 0
+    fork_upstream_breakdown: List[int] = field(default_factory=list)
 
     # Repositories
     total_repos_non_fork: int = 0
@@ -456,6 +457,7 @@ def process_snapshots(
     duplicate_commits_removed = 0
     upstream_fork_commits_excluded = 0
     fork_self_authored_commits = 0
+    fork_upstream_breakdown: List[int] = []
     bot_prs_excluded = 0
     bot_issues_excluded = 0
     pr_reviews_from_prs = 0
@@ -554,6 +556,7 @@ def process_snapshots(
                 total_repos_forks_excluded += 1
                 acc_forks_excl += 1
                 upstream_fork_commits_excluded += repo.upstream_history_count
+                fork_upstream_breakdown.append(repo.upstream_history_count)
                 # Defense-in-depth: include ONLY genuine commits authored by our accounts inside the fork
                 for c in repo.commits:
                     if not c.from_fork or c.author_kind not in ("self", "other_owned_account"):
@@ -885,6 +888,7 @@ def process_snapshots(
         fork_self_authored_commits=fork_self_authored_commits,
         upstream_fork_commits_excluded=upstream_fork_commits_excluded,
         combined_repo_history_incl_upstream=total_unique_commits + upstream_fork_commits_excluded,
+        fork_upstream_breakdown=sorted(fork_upstream_breakdown, reverse=True),
         contributions_total=contrib_total_sum if contrib_available_any else None,
         contributions_indexed_accounts=contrib_indexed_accounts,
         contributions_suppressed_accounts=contrib_suppressed_accounts,
@@ -955,6 +959,7 @@ def to_public_state_dict(analytics: UnifiedAnalytics) -> Dict:
             "self_authored_3_accounts": analytics.commits_self_authored,
             "self_authored_in_forks": analytics.fork_self_authored_commits,
             "upstream_fork_history_excluded": analytics.upstream_fork_commits_excluded,
+            "upstream_fork_breakdown": analytics.fork_upstream_breakdown,
             "combined_repo_history_incl_upstream": analytics.combined_repo_history_incl_upstream,
             "external_human": analytics.commits_external_human,
             "bot": analytics.commits_bot,
