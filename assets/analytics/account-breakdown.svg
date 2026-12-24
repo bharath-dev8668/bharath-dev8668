@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="326" viewBox="0 0 472 326" role="img" aria-label="Account-Wise Breakdown">
+<title>Account-Wise Breakdown</title>
+<defs>
+  <linearGradient id="ab_bar" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#8B5CF6"/>
+    <stop offset="50%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#60A5FA"/>
+  </linearGradient>
+  <linearGradient id="ab_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#090D18"/>
+    <stop offset="100%" stop-color="#070A12"/>
+  </linearGradient>
+  <linearGradient id="ab_area" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.01"/>
+  </linearGradient>
+  <linearGradient id="ab_vbar" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#8B5CF6"/>
+  </linearGradient>
+</defs>
+<rect x="0.75" y="0.75" width="470.5" height="324.5" rx="14" fill="url(#ab_bg)" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="16" y="0.75" width="440" height="2" rx="1" fill="url(#ab_bar)" fill-opacity="0.85"/>
+<text x="22" y="34" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.1" fill="#A78BFA">ACCOUNT BREAKDOWN</text>
+<text x="450" y="34" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#94A3B8">PRIVACY-MASKED</text>
+<text x="28" y="64" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">Account</text>
+<text x="128" y="64" text-anchor="start" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">Status</text>
+<text x="196" y="64" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">Repos</text>
+<text x="258" y="64" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">Commits</text>
+<text x="324" y="64" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">Self</text>
+<text x="388" y="64" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">PR/Iss</text>
+<text x="448" y="64" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9" font-weight="700" fill="#94A3B8">Contrib*</text>
+<line x1="20" y1="72" x2="452" y2="72" stroke="#1E293B" stroke-width="1"/>
+<rect x="20" y="83" width="432" height="36" rx="8" fill="#0E1422" stroke="#1E293B" stroke-width="0.9"/>
+<text x="28" y="105" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#F8FAFC">Main</text>
+<circle cx="132" cy="101" r="2.8" fill="#34D399"/>
+<text x="140" y="105" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.8" font-weight="700" fill="#34D399">OK</text>
+<text x="196" y="105" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#CBD5E1">11</text>
+<text x="258" y="105" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="700" fill="#22D3EE">116</text>
+<text x="324" y="105" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#60A5FA">103</text>
+<text x="388" y="105" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.6" fill="#E879F9">0/1</text>
+<text x="448" y="105" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#6366F1">95</text>
+<rect x="20" y="127" width="432" height="36" rx="8" fill="#0E1422" stroke="#1E293B" stroke-width="0.9"/>
+<text x="28" y="149" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#F8FAFC">Secondary A</text>
+<circle cx="132" cy="145" r="2.8" fill="#34D399"/>
+<text x="140" y="149" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.8" font-weight="700" fill="#34D399">OK</text>
+<text x="196" y="149" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#CBD5E1">10</text>
+<text x="258" y="149" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="700" fill="#22D3EE">189</text>
+<text x="324" y="149" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#60A5FA">189</text>
+<text x="388" y="149" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.6" fill="#E879F9">4/0</text>
+<text x="448" y="149" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#94A3B8">0*</text>
+<rect x="20" y="171" width="432" height="36" rx="8" fill="#0E1422" stroke="#1E293B" stroke-width="0.9"/>
+<text x="28" y="193" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="700" fill="#F8FAFC">Secondary B</text>
+<circle cx="132" cy="189" r="2.8" fill="#34D399"/>
+<text x="140" y="193" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.8" font-weight="700" fill="#34D399">OK</text>
+<text x="196" y="193" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#CBD5E1">3</text>
+<text x="258" y="193" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="700" fill="#22D3EE">113</text>
+<text x="324" y="193" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#60A5FA">13</text>
+<text x="388" y="193" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.6" fill="#E879F9">0/0</text>
+<text x="448" y="193" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#94A3B8">0*</text>
+<rect x="20" y="221" width="432" height="38" rx="8" fill="#131B2E" stroke="#312E81" stroke-width="1"/>
+<text x="28" y="244" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.8" font-weight="800" fill="#A78BFA">Combined</text>
+<text x="128" y="244" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.6" font-weight="600" fill="#94A3B8">3/3 OK</text>
+<text x="196" y="244" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="700" fill="#F8FAFC">24</text>
+<text x="258" y="244" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" font-weight="800" fill="#22D3EE">418</text>
+<text x="324" y="244" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="700" fill="#60A5FA">358</text>
+<text x="388" y="244" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.8" font-weight="700" fill="#E879F9">4/1</text>
+<text x="448" y="244" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="700" fill="#6366F1">95</text>
+<text x="22" y="284" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#94A3B8">Self = commits authored by that account (combined includes cross-account authored).</text>
+<text x="22" y="300" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" fill="#64748B">*0* = GitHub native graph returned 0 (unindexed/suppressed) despite linked commits.</text>
+</svg>

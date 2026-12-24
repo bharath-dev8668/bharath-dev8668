@@ -16,7 +16,7 @@ from .privacy import sanitize_message
 
 GITHUB_GRAPHQL_URL = "https://api.github.com/graphql"
 GITHUB_REST_BASE = "https://api.github.com"
-USER_AGENT = "Unified-GitHub-Analytics-Engine/1.0"
+USER_AGENT = "Unified-GitHub-Analytics-Engine/2.0"
 
 
 class GitHubAPIError(RuntimeError):
@@ -42,18 +42,12 @@ class TokenResolution:
     """Outcome of locating a token for an account slot."""
 
     token: Optional[str]
-    source: str  # env:<NAME>, gh:<user>, or missing
+    source: str  # env:<NAME>, gh:keyring, or missing
     error: Optional[str] = None
 
 
 def resolve_token(account: AccountConfig, mode: str = "auto") -> TokenResolution:
-    """Resolve an access token without ever printing or persisting it.
-
-    Modes:
-      - "env": read only from environment variables
-      - "gh": read only via GitHub CLI (`gh auth token --user ...`)
-      - "auto": prefer env vars, then fall back to `gh` CLI when `gh_user` is configured
-    """
+    """Resolve an access token without ever printing or persisting it."""
     if mode in ("env", "auto"):
         for var_name in (account.token_env, *account.fallback_token_envs):
             val = os.environ.get(var_name, "").strip()
@@ -90,7 +84,6 @@ def resolve_token(account: AccountConfig, mode: str = "auto") -> TokenResolution
                 error=f"gh auth token timed out for slot '{account.slot}'",
             )
 
-    hint = account.token_env
     if account.gh_user is None and mode == "gh":
         return TokenResolution(
             token=None,
@@ -100,7 +93,7 @@ def resolve_token(account: AccountConfig, mode: str = "auto") -> TokenResolution
     return TokenResolution(
         token=None,
         source="missing",
-        error=f"Missing token environment variable {hint} for slot '{account.slot}'",
+        error=f"Missing token environment variable {account.token_env} for slot '{account.slot}'",
     )
 
 
@@ -111,7 +104,8 @@ class GitHubClient:
     token: str
     slot: str
     timeout_seconds: int = 30
-    max_retries: int = 3
+    max_retries: int = 4
+    rate_limit_floor: int = 25
     rate_limit: RateLimitState = field(default_factory=RateLimitState)
     _scopes: List[str] = field(default_factory=list)
 
@@ -140,14 +134,24 @@ class GitHubClient:
         if scopes_raw is not None:
             self._scopes = [s.strip() for s in str(scopes_raw).split(",") if s.strip()]
 
+    def _wait_if_rate_limit_low(self) -> None:
+        """Pause gracefully if remaining quota drops below threshold."""
+        if (
+            self.rate_limit.remaining is not None
+            and self.rate_limit.remaining <= self.rate_limit_floor
+            and self.rate_limit.reset_at is not None
+        ):
+            delay = max(1, min(self.rate_limit.reset_at - int(time.time()) + 2, 120))
+            time.sleep(delay)
+
     def _sleep_for_rate_limit(self, headers: Any, attempt: int) -> None:
         retry_after = headers.get("Retry-After") if headers else None
         if retry_after and str(retry_after).isdigit():
-            delay = min(int(retry_after), 60)
+            delay = min(int(retry_after), 90)
         elif self.rate_limit.remaining == 0 and self.rate_limit.reset_at:
-            delay = max(1, min(self.rate_limit.reset_at - int(time.time()) + 1, 60))
+            delay = max(1, min(self.rate_limit.reset_at - int(time.time()) + 2, 120))
         else:
-            delay = min(2 ** attempt, 16)
+            delay = min(2 ** attempt, 24)
         time.sleep(delay)
 
     def _request_json(
@@ -156,6 +160,7 @@ class GitHubClient:
         method: str = "GET",
         payload: Optional[Dict[str, Any]] = None,
     ) -> Tuple[Any, Any]:
+        self._wait_if_rate_limit_low()
         body = json.dumps(payload).encode("utf-8") if payload is not None else None
 
         for attempt in range(1, self.max_retries + 2):
@@ -173,7 +178,7 @@ class GitHubClient:
                 except Exception:
                     err_body = ""
 
-                if exc.code in (401,):
+                if exc.code == 401:
                     raise GitHubAPIError(
                         sanitize_message(f"[{self.slot}] HTTP 401 unauthorized token", (self.token,)),
                         status_code=401,
@@ -181,6 +186,10 @@ class GitHubClient:
                     ) from None
 
                 if exc.code == 403 and self.rate_limit.remaining == 0 and attempt <= self.max_retries:
+                    self._sleep_for_rate_limit(exc.headers, attempt)
+                    continue
+
+                if exc.code == 403 and "secondary rate limit" in err_body.lower() and attempt <= self.max_retries:
                     self._sleep_for_rate_limit(exc.headers, attempt)
                     continue
 
@@ -196,11 +205,11 @@ class GitHubClient:
                 raise GitHubAPIError(
                     sanitize_message(msg, (self.token,)),
                     status_code=exc.code,
-                    is_auth_error=(exc.code == 401),
+                    is_auth_error=False,
                 ) from None
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 if attempt <= self.max_retries:
-                    time.sleep(min(2 ** attempt, 10))
+                    time.sleep(min(2 ** attempt, 12))
                     continue
                 raise GitHubAPIError(
                     sanitize_message(
@@ -228,7 +237,6 @@ class GitHubClient:
 
         if errors and not allow_partial_errors:
             first_msg = sanitize_message(str(errors[0].get("message", "GraphQL error")), (self.token,))
-            # Keep message compact and free of repository names if possible
             is_auth = "bad credentials" in first_msg.lower() or "unauthorized" in first_msg.lower()
             raise GitHubAPIError(
                 f"[{self.slot}] GraphQL error: {first_msg[:180]}",

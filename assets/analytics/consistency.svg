@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="186" viewBox="0 0 960 186" role="img" aria-label="Engineering Consistency and Authorship Scope">
+<title>Engineering Consistency and Authorship Scope</title>
+<defs>
+  <linearGradient id="co_bar" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#8B5CF6"/>
+    <stop offset="50%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#60A5FA"/>
+  </linearGradient>
+  <linearGradient id="co_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#090D18"/>
+    <stop offset="100%" stop-color="#070A12"/>
+  </linearGradient>
+  <linearGradient id="co_area" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.01"/>
+  </linearGradient>
+  <linearGradient id="co_vbar" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" stop-color="#22D3EE"/>
+    <stop offset="100%" stop-color="#8B5CF6"/>
+  </linearGradient>
+</defs>
+<rect x="0.75" y="0.75" width="958.5" height="184.5" rx="14" fill="url(#co_bg)" stroke="#1E293B" stroke-width="1.2"/>
+<rect x="16" y="0.75" width="928" height="2" rx="1" fill="url(#co_bar)" fill-opacity="0.85"/>
+<text x="24" y="33" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.2" font-weight="700" letter-spacing="1.1" fill="#A78BFA">ENGINEERING CONSISTENCY</text>
+<text x="516" y="33" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="#CBD5E1">COMMIT AUTHORSHIP &amp; SCOPE</text>
+<rect x="24.0" y="48" width="88.0" height="88" rx="9" fill="#0E1422" stroke="#E879F9" stroke-opacity="0.3" stroke-width="1"/>
+<text x="68.0" y="66" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#94A3B8">CURRENT</text>
+<text x="68.0" y="100" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="20" font-weight="700" fill="#E879F9">1d</text>
+<text x="68.0" y="120" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#CBD5E1">streak</text>
+<rect x="120.0" y="48" width="88.0" height="88" rx="9" fill="#0E1422" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1"/>
+<text x="164.0" y="66" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#94A3B8">LONGEST</text>
+<text x="164.0" y="100" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="20" font-weight="700" fill="#22D3EE">7d</text>
+<text x="164.0" y="120" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#CBD5E1">08-15→08-21</text>
+<rect x="216.0" y="48" width="88.0" height="88" rx="9" fill="#0E1422" stroke="#34D399" stroke-opacity="0.3" stroke-width="1"/>
+<text x="260.0" y="66" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#94A3B8">ACTIVE DAYS</text>
+<text x="260.0" y="100" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="20" font-weight="700" fill="#34D399">90</text>
+<text x="260.0" y="120" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#CBD5E1">commit days</text>
+<rect x="312.0" y="48" width="88.0" height="88" rx="9" fill="#0E1422" stroke="#60A5FA" stroke-opacity="0.3" stroke-width="1"/>
+<text x="356.0" y="66" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#94A3B8">PEAK YEAR</text>
+<text x="356.0" y="100" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="16.5" font-weight="700" fill="#60A5FA">2026</text>
+<text x="356.0" y="120" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#CBD5E1">418 commits</text>
+<rect x="408.0" y="48" width="88.0" height="88" rx="9" fill="#0E1422" stroke="#A78BFA" stroke-opacity="0.3" stroke-width="1"/>
+<text x="452.0" y="66" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="#94A3B8">PEAK MONTH</text>
+<text x="452.0" y="100" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.6" font-weight="700" fill="#A78BFA">Sep 2026</text>
+<text x="452.0" y="120" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8" fill="#CBD5E1">91 commits</text>
+<line x1="504" y1="22" x2="504" y2="144" stroke="#1E293B" stroke-width="1"/>
+<clipPath id="auth_clip"><rect x="516" y="52" width="420" height="12" rx="6"/></clipPath>
+<rect x="516" y="52" width="420" height="12" rx="6" fill="#111827"/>
+<g clip-path="url(#auth_clip)">
+<rect x="516.00" y="52" width="359.71" height="12" fill="#22D3EE"/>
+<rect x="875.71" y="52" width="36.17" height="12" fill="#60A5FA"/>
+<rect x="911.89" y="52" width="22.11" height="12" fill="#FBBF24"/>
+<rect x="933.99" y="52" width="2.01" height="12" fill="#64748B"/>
+</g>
+<circle cx="520" cy="83" r="3.6" fill="#22D3EE"/>
+<text x="529" y="86" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#CBD5E1">Self-authored (3 accounts)</text>
+<text x="716" y="86" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.1" font-weight="700" fill="#F8FAFC">358 (86%)</text>
+<circle cx="738" cy="83" r="3.6" fill="#60A5FA"/>
+<text x="747" y="86" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#CBD5E1">External collaborators</text>
+<text x="934" y="86" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.1" font-weight="700" fill="#F8FAFC">36 (9%)</text>
+<circle cx="520" cy="107" r="3.6" fill="#FBBF24"/>
+<text x="529" y="110" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#CBD5E1">Bot commits</text>
+<text x="716" y="110" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.1" font-weight="700" fill="#F8FAFC">22 (5%)</text>
+<circle cx="738" cy="107" r="3.6" fill="#64748B"/>
+<text x="747" y="110" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#CBD5E1">Unlinked email</text>
+<text x="934" y="110" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.1" font-weight="700" fill="#F8FAFC">2 (0%)</text>
+<text x="516" y="134" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.8" fill="#94A3B8">Committer: 418 direct Git · 0 GitHub web/API</text>
+<rect x="24" y="148" width="912" height="24" rx="6" fill="#131B2E" stroke="#1E293B" stroke-width="0.9"/>
+<text x="36" y="164" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#94A3B8">1/3 accounts indexed by GitHub&#x27;s native graph; 2 return 0 despite linked commits (never replaced with raw commits).</text>
+</svg>

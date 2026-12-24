@@ -1,7 +1,7 @@
-"""Deterministic, pure-vector SVG card generator for GitHub profile README.
+"""Midnight Aurora SVG dashboard generator (pure vector, zero external deps).
 
-All text is XML-escaped and cards use zero external network resources,
-scripts, or embedded images so they render reliably via GitHub's Camo proxy.
+All cards lock cleanly onto a 960px grid (960px full-width, 472px half-width).
+Every text node is XML-escaped and cards contain zero scripts or remote URLs.
 """
 
 from __future__ import annotations
@@ -15,14 +15,16 @@ from .config import THEME
 from .processor import ActivityPoint, UnifiedAnalytics
 
 MONTH_SHORT = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-FONT_FAMILY = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif"
+FONT_SANS = "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif"
 FONT_MONO = "'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace"
 
 
-def _fmt_int(value: Optional[int]) -> str:
-    if value is None:
-        return "N/A"
-    return f"{value:,}"
+def _esc(val: object) -> str:
+    return escape(str(val), quote=True)
+
+
+def _fmt_int(val: Optional[int]) -> str:
+    return "N/A" if val is None else f"{val:,}"
 
 
 def _fmt_bytes(num_bytes: int) -> str:
@@ -33,739 +35,631 @@ def _fmt_bytes(num_bytes: int) -> str:
     return f"{num_bytes} B"
 
 
-def _esc(text: object) -> str:
-    return escape(str(text), quote=True)
-
-
-def _status_badge(status: str, ok_count: int, total_count: int) -> Tuple[str, str, str]:
-    """Return (label, fg_color, bg_color) for header health pill."""
+def _status_pill(status: str, ok_count: int, total_count: int) -> Tuple[str, str, str]:
     if status == "ok":
-        return f"{ok_count}/{total_count} ACCOUNTS SYNCED", THEME["ok"], "#0D281E"
+        return f"{ok_count}/{total_count} SYNCED", THEME["ok"], "#06211B"
     if status == "partial":
-        return f"PARTIAL ({ok_count}/{total_count} OK)", THEME["warning"], "#2D220A"
-    return "DATA UNAVAILABLE", THEME["error"], "#2D1214"
+        return f"PARTIAL {ok_count}/{total_count}", THEME["warning"], "#231A06"
+    return "UNAVAILABLE", THEME["error"], "#260E12"
 
 
-def _svg_shell(width: int, height: int, title: str, body: str, grad_id: str) -> str:
+def _shell(width: int, height: int, title: str, body: str, gid: str) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
         f'viewBox="0 0 {width} {height}" role="img" aria-label="{_esc(title)}">\n'
         f"<title>{_esc(title)}</title>\n"
         "<defs>\n"
-        f'  <linearGradient id="{grad_id}" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        f'  <linearGradient id="{gid}_bar" x1="0%" y1="0%" x2="100%" y2="0%">\n'
         f'    <stop offset="0%" stop-color="{THEME["accent_violet"]}"/>\n'
         f'    <stop offset="50%" stop-color="{THEME["accent_cyan"]}"/>\n'
-        f'    <stop offset="100%" stop-color="{THEME["accent_pink"]}"/>\n'
+        f'    <stop offset="100%" stop-color="{THEME["accent_blue"]}"/>\n'
         "  </linearGradient>\n"
-        f'  <linearGradient id="{grad_id}_area" x1="0%" y1="0%" x2="0%" y2="100%">\n'
-        f'    <stop offset="0%" stop-color="{THEME["accent_cyan"]}" stop-opacity="0.35"/>\n'
-        f'    <stop offset="100%" stop-color="{THEME["accent_violet"]}" stop-opacity="0.02"/>\n'
+        f'  <linearGradient id="{gid}_bg" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        f'    <stop offset="0%" stop-color="#090D18"/>\n'
+        f'    <stop offset="100%" stop-color="{THEME["bg"]}"/>\n'
+        "  </linearGradient>\n"
+        f'  <linearGradient id="{gid}_area" x1="0%" y1="0%" x2="0%" y2="100%">\n'
+        f'    <stop offset="0%" stop-color="{THEME["accent_cyan"]}" stop-opacity="0.32"/>\n'
+        f'    <stop offset="100%" stop-color="{THEME["accent_violet"]}" stop-opacity="0.01"/>\n'
+        "  </linearGradient>\n"
+        f'  <linearGradient id="{gid}_vbar" x1="0%" y1="0%" x2="0%" y2="100%">\n'
+        f'    <stop offset="0%" stop-color="{THEME["accent_cyan"]}"/>\n'
+        f'    <stop offset="100%" stop-color="{THEME["accent_violet"]}"/>\n'
         "  </linearGradient>\n"
         "</defs>\n"
-        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="12" '
-        f'fill="{THEME["bg"]}" stroke="{THEME["border"]}" stroke-width="1.5"/>\n'
-        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="3" rx="1.5" '
-        f'fill="url(#{grad_id})"/>\n'
+        f'<rect x="0.75" y="0.75" width="{width - 1.5}" height="{height - 1.5}" rx="14" '
+        f'fill="url(#{gid}_bg)" stroke="{THEME["border"]}" stroke-width="1.2"/>\n'
+        f'<rect x="16" y="0.75" width="{width - 32}" height="2" rx="1" fill="url(#{gid}_bar)" fill-opacity="0.85"/>\n'
         f"{body}\n"
         "</svg>\n"
     )
 
 
+def render_hero(analytics: UnifiedAnalytics) -> str:
+    """Minimal, premium Midnight Aurora developer hero banner."""
+    w, h = 960, 196
+    pill_txt = f"{analytics.accounts_ok}/{analytics.accounts_total} ACCOUNTS · UNIFIED ENGINE"
+    pw = max(210, int(len(pill_txt) * 6.4) + 30)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+        'role="img" aria-label="Bharath Thommandru — Midnight Aurora Header">\n'
+        "<title>Bharath Thommandru — Founder, Full-Stack Developer</title>\n"
+        "<defs>\n"
+        '  <linearGradient id="hero_bg" x1="0%" y1="0%" x2="100%" y2="100%">\n'
+        '    <stop offset="0%" stop-color="#060812"/>\n'
+        '    <stop offset="55%" stop-color="#0B1020"/>\n'
+        '    <stop offset="100%" stop-color="#070B16"/>\n'
+        "  </linearGradient>\n"
+        '  <radialGradient id="aurora_left" cx="18%" cy="15%" r="55%">\n'
+        '    <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.34"/>\n'
+        '    <stop offset="55%" stop-color="#4338CA" stop-opacity="0.10"/>\n'
+        '    <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>\n'
+        "  </radialGradient>\n"
+        '  <radialGradient id="aurora_right" cx="84%" cy="30%" r="50%">\n'
+        '    <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>\n'
+        '    <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.09"/>\n'
+        '    <stop offset="100%" stop-color="#070A12" stop-opacity="0"/>\n'
+        "  </radialGradient>\n"
+        '  <linearGradient id="name_grad" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        '    <stop offset="0%" stop-color="#F8FAFC"/>\n'
+        '    <stop offset="62%" stop-color="#E2E8F0"/>\n'
+        '    <stop offset="100%" stop-color="#7DD3FC"/>\n'
+        "  </linearGradient>\n"
+        '  <linearGradient id="horizon" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        '    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>\n'
+        '    <stop offset="28%" stop-color="#8B5CF6" stop-opacity="0.85"/>\n'
+        '    <stop offset="55%" stop-color="#22D3EE" stop-opacity="0.95"/>\n'
+        '    <stop offset="78%" stop-color="#60A5FA" stop-opacity="0.7"/>\n'
+        '    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>\n'
+        "  </linearGradient>\n"
+        '  <pattern id="grid_mesh" width="32" height="32" patternUnits="userSpaceOnUse">\n'
+        '    <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.045" stroke-width="1"/>\n'
+        "  </pattern>\n"
+        "</defs>\n"
+        f'<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="16" fill="url(#hero_bg)" stroke="{THEME["border"]}" stroke-width="1.2"/>\n'
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="url(#grid_mesh)"/>\n'
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="url(#aurora_left)"/>\n'
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="16" fill="url(#aurora_right)"/>\n'
+        f'<rect x="{(w - pw) / 2:.1f}" y="30" width="{pw}" height="24" rx="12" fill="#0F172A" fill-opacity="0.8" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>\n'
+        f'<circle cx="{(w - pw) / 2 + 13:.1f}" cy="42" r="3" fill="{THEME["ok"]}"/>\n'
+        f'<text x="{w / 2 + 6:.1f}" y="45.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" letter-spacing="0.9" fill="{THEME["accent_cyan"]}">{_esc(pill_txt)}</text>\n'
+        f'<text x="{w / 2}" y="106" text-anchor="middle" font-family="{FONT_SANS}" font-size="40" font-weight="800" letter-spacing="1.4" fill="url(#name_grad)">BHARATH THOMMANDRU</text>\n'
+        f'<text x="{w / 2}" y="138" text-anchor="middle" font-family="{FONT_SANS}" font-size="14.5" font-weight="500" letter-spacing="0.5" fill="{THEME["text_secondary"]}">Founder  ·  Full-Stack Developer  ·  AI &amp; Automation</text>\n'
+        f'<text x="{w / 2}" y="160" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.5" fill="{THEME["muted"]}">Building practical SaaS platforms, desktop tools &amp; intelligent workflows from India</text>\n'
+        f'<rect x="80" y="{h - 3}" width="{w - 160}" height="2" rx="1" fill="url(#horizon)"/>\n'
+        "</svg>\n"
+    )
+
+
+def render_divider() -> str:
+    """Thin Midnight Aurora gradient section divider."""
+    w, h = 960, 4
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="presentation">\n'
+        "<defs>\n"
+        '  <linearGradient id="div_g" x1="0%" y1="0%" x2="100%" y2="0%">\n'
+        '    <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0"/>\n'
+        '    <stop offset="30%" stop-color="#8B5CF6" stop-opacity="0.7"/>\n'
+        '    <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>\n'
+        '    <stop offset="70%" stop-color="#60A5FA" stop-opacity="0.7"/>\n'
+        '    <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>\n'
+        "  </linearGradient>\n"
+        "</defs>\n"
+        f'<rect x="0" y="1" width="{w}" height="1.8" rx="1" fill="url(#div_g)"/>\n'
+        "</svg>\n"
+    )
+
+
 def render_stats_overview(analytics: UnifiedAnalytics) -> str:
-    """Card 1: KPI Overview across all accounts."""
-    width, height = 900, 212
-    pill_text, pill_fg, pill_bg = _status_badge(
+    """Card A: Main unified overview (7 KPI tiles + intelligence ribbon)."""
+    w, h = 960, 228
+    pill_txt, pill_fg, pill_bg = _status_pill(
         analytics.overall_status, analytics.accounts_ok, analytics.accounts_total
     )
-    pill_w = max(156, int(len(pill_text) * 7.6) + 34)
-    pill_x = width - 24 - pill_w
+    pill_w = max(122, int(len(pill_txt) * 7.2) + 28)
+    pill_x = w - 24 - pill_w
 
-    active_days = analytics.streak.active_days_total if analytics.streak else 0
+    contrib_val = _fmt_int(analytics.contributions_total)
+    contrib_sub = f"{analytics.contributions_indexed_accounts}/{analytics.accounts_total} indexed*"
+
     kpis = [
-        (
-            "TOTAL COMMITS",
-            _fmt_int(analytics.total_commits),
-            f"{active_days} active days",
-            THEME["accent_cyan"],
-            "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8z",
-        ),
-        (
-            "REPOSITORIES",
-            _fmt_int(analytics.total_repos_non_fork),
-            f"{analytics.total_repos_public} pub · {analytics.total_repos_private} priv",
-            THEME["title"],
-            "M4 4h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z",
-        ),
-        (
-            "TOTAL STARS",
-            _fmt_int(analytics.total_stars),
-            "on owned repos",
-            THEME["accent_amber"],
-            "M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z",
-        ),
-        (
-            "TOTAL FORKS",
-            _fmt_int(analytics.total_forks),
-            f"{analytics.total_repos_forks_excluded} forks excl.",
-            THEME["accent_blue"],
-            "M7 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7 7v3a3 3 0 0 0 3 3h4a3 3 0 0 0 3-3V7M12 13v4",
-        ),
-        (
-            "PULL REQUESTS",
-            _fmt_int(analytics.total_prs),
-            f"{analytics.prs_merged} merged · {analytics.prs_open} open",
-            THEME["accent_pink"],
-            "M6 3v18M18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 15V9a3 3 0 0 0-3-3h-3",
-        ),
-        (
-            "ISSUES",
-            _fmt_int(analytics.total_issues),
-            f"{analytics.issues_open} open · {analytics.issues_closed} closed",
-            THEME["accent_green"],
-            "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5v6m0 4h.01",
-        ),
+        ("UNIQUE COMMITS", _fmt_int(analytics.total_commits), f"{analytics.non_default_branch_commits} non-default", THEME["accent_cyan"]),
+        ("CONTRIBUTIONS", contrib_val, contrib_sub, THEME["accent_indigo"]),
+        ("REPOSITORIES", _fmt_int(analytics.total_repos_non_fork), f"{analytics.total_repos_public} pub · {analytics.total_repos_private} priv", THEME["title"]),
+        ("STARS", _fmt_int(analytics.total_stars), "owned repos", THEME["accent_amber"]),
+        ("FORKS", _fmt_int(analytics.total_forks), f"{analytics.total_repos_forks_excluded} forks excl.", THEME["accent_blue"]),
+        ("MERGED PRs", _fmt_int(analytics.prs_merged), f"{analytics.total_prs} total · {analytics.prs_open} open", THEME["accent_pink"]),
+        ("ISSUES", _fmt_int(analytics.total_issues), f"{analytics.issues_open} open · {analytics.issues_closed} closed", THEME["accent_green"]),
     ]
 
     parts: List[str] = [
-        f'<text x="24" y="34" font-family="{FONT_FAMILY}" font-size="14" font-weight="700" '
-        f'letter-spacing="1.2" fill="{THEME["title"]}">UNIFIED GITHUB ANALYTICS</text>',
-        f'<text x="278" y="34" font-family="{FONT_FAMILY}" font-size="11.2" fill="{THEME["muted"]}">'
-        f'Aggregated across {analytics.accounts_total} accounts</text>',
-        f'<rect x="{pill_x}" y="17" width="{pill_w}" height="24" rx="12" fill="{pill_bg}" '
-        f'stroke="{pill_fg}" stroke-opacity="0.4" stroke-width="1"/>',
-        f'<circle cx="{pill_x + 12}" cy="29" r="3.5" fill="{pill_fg}"/>',
-        f'<text x="{pill_x + 22}" y="33" font-family="{FONT_MONO}" font-size="9.5" font-weight="600" '
-        f'fill="{pill_fg}">{_esc(pill_text)}</text>',
+        f'<text x="24" y="34" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="{THEME["title"]}">DEVELOPER INTELLIGENCE OVERVIEW</text>',
+        f'<text x="328" y="34" font-family="{FONT_SANS}" font-size="11" fill="{THEME["muted"]}">Unified across {analytics.accounts_total} GitHub accounts</text>',
+        f'<rect x="{pill_x}" y="17" width="{pill_w}" height="24" rx="12" fill="{pill_bg}" stroke="{pill_fg}" stroke-opacity="0.45" stroke-width="1"/>',
+        f'<circle cx="{pill_x + 12}" cy="29" r="3.2" fill="{pill_fg}"/>',
+        f'<text x="{pill_x + 22}" y="33" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{pill_fg}">{_esc(pill_txt)}</text>',
     ]
 
-    gap = 12
-    card_w = (width - 48 - gap * 5) / 6
-    card_y = 56
-    card_h = 114
+    gap = 10
+    card_w = (w - 48 - gap * 6) / 7
+    cy, ch = 54, 108
 
-    for idx, (label, val, sub, accent, icon_path) in enumerate(kpis):
+    for idx, (label, val, sub, accent) in enumerate(kpis):
         x = 24 + idx * (card_w + gap)
         parts.append(
-            f'<rect x="{x:.1f}" y="{card_y}" width="{card_w:.1f}" height="{card_h}" rx="9" '
+            f'<rect x="{x:.1f}" y="{cy}" width="{card_w:.1f}" height="{ch}" rx="10" '
             f'fill="{THEME["bg_elevated"]}" stroke="{THEME["border"]}" stroke-width="1"/>'
         )
         parts.append(
-            f'<rect x="{x + 12:.1f}" y="{card_y + 12}" width="24" height="24" rx="6" '
-            f'fill="{accent}" fill-opacity="0.14"/>'
+            f'<rect x="{x + 12:.1f}" y="{cy + 13}" width="22" height="3" rx="1.5" fill="{accent}"/>'
         )
         parts.append(
-            f'<g transform="translate({x + 16:.1f},{card_y + 16}) scale(0.67)">'
-            f'<path d="{icon_path}" fill="none" stroke="{accent}" stroke-width="2" '
-            f'stroke-linecap="round" stroke-linejoin="round"/></g>'
+            f'<text x="{x + 12:.1f}" y="{cy + 36}" font-family="{FONT_SANS}" font-size="8.6" '
+            f'font-weight="700" letter-spacing="0.7" fill="{THEME["muted"]}">{_esc(label)}</text>'
         )
         parts.append(
-            f'<text x="{x + 12:.1f}" y="{card_y + 54}" font-family="{FONT_FAMILY}" font-size="9.2" '
-            f'font-weight="600" letter-spacing="0.7" fill="{THEME["muted"]}">{_esc(label)}</text>'
-        )
-        parts.append(
-            f'<text x="{x + 12:.1f}" y="{card_y + 84}" font-family="{FONT_MONO}" font-size="23" '
+            f'<text x="{x + 12:.1f}" y="{cy + 72}" font-family="{FONT_MONO}" font-size="22.5" '
             f'font-weight="700" fill="{THEME["text"]}">{_esc(val)}</text>'
         )
         parts.append(
-            f'<text x="{x + 12:.1f}" y="{card_y + 102}" font-family="{FONT_FAMILY}" font-size="8.6" '
-            f'fill="{THEME["text_secondary"]}" fill-opacity="0.78">{_esc(sub)}</text>'
+            f'<text x="{x + 12:.1f}" y="{cy + 92}" font-family="{FONT_SANS}" font-size="8.6" '
+            f'fill="{THEME["text_secondary"]}" fill-opacity="0.82">{_esc(sub)}</text>'
         )
 
-    footer_left = (
-        f"Owned non-fork repos ({analytics.total_repos_owned} owned · "
-        f"{analytics.total_repos_accessible} accessible) · SHA-deduplicated"
+    # Secondary telemetry ribbon
+    ry = 175
+    parts.append(
+        f'<rect x="24" y="{ry}" width="{w - 48}" height="28" rx="7" fill="{THEME["bg_subtle"]}" '
+        f'stroke="{THEME["border"]}" stroke-width="1"/>'
     )
-    footer_right = (
-        f"Bot PRs excl: {analytics.bot_prs_excluded} · "
-        f"Private details masked · {analytics.timezone_name}"
+    ribbon = (
+        f"Self-authored: {analytics.commits_self_authored:,}  ·  "
+        f"Branches: {analytics.total_branches:,}  ·  "
+        f"Releases: {analytics.total_releases:,}  ·  "
+        f"Watchers: {analytics.total_watchers:,}  ·  "
+        f"PR reviews: {analytics.pr_reviews_total:,}  ·  "
+        f"Bot PRs excl: {analytics.bot_prs_excluded:,}"
     )
     parts.append(
-        f'<text x="24" y="193" font-family="{FONT_FAMILY}" font-size="10" fill="{THEME["subtle"]}">'
-        f"{_esc(footer_left)}</text>"
+        f'<text x="36" y="{ry + 18}" font-family="{FONT_MONO}" font-size="9.3" fill="{THEME["text_secondary"]}">{_esc(ribbon)}</text>'
     )
     parts.append(
-        f'<text x="{width - 24}" y="193" text-anchor="end" font-family="{FONT_FAMILY}" '
-        f'font-size="10" fill="{THEME["subtle"]}">{_esc(footer_right)}</text>'
+        f'<text x="{w - 36}" y="{ry + 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" '
+        f'fill="{THEME["accent_cyan"]}">Updated {_esc(analytics.updated_at_display)}</text>'
     )
 
-    return _svg_shell(width, height, "Unified GitHub Analytics Overview", "\n".join(parts), "grad_overview")
+    note = "*Contributions reflect GitHub's native graph only (never substituted with raw commits). SHA-deduplicated across all branches."
+    parts.append(
+        f'<text x="24" y="218" font-family="{FONT_SANS}" font-size="8.9" fill="{THEME["subtle"]}">{_esc(note)}</text>'
+    )
+    return _shell(w, h, "Unified Developer Intelligence Overview", "\n".join(parts), "ov")
 
 
 def render_heatmap(analytics: UnifiedAnalytics) -> str:
-    """Card 2: Combined 53-week contribution heatmap."""
-    width, height = 900, 206
-    heat_colors = (
-        THEME["heat_0"],
-        THEME["heat_1"],
-        THEME["heat_2"],
-        THEME["heat_3"],
-        THEME["heat_4"],
-    )
+    """Card B: Combined 53-week commit heatmap with Midnight Aurora intensity ramp."""
+    w, h = 960, 214
+    ramps = (THEME["heat_0"], THEME["heat_1"], THEME["heat_2"], THEME["heat_3"], THEME["heat_4"])
 
     parts: List[str] = [
-        f'<text x="24" y="34" font-family="{FONT_FAMILY}" font-size="14" font-weight="700" '
-        f'letter-spacing="1.2" fill="{THEME["title"]}">CONTRIBUTION HEATMAP</text>',
-        f'<text x="248" y="34" font-family="{FONT_FAMILY}" font-size="11.2" fill="{THEME["muted"]}">'
-        f'Combined commits · {analytics.heatmap_start} to {analytics.heatmap_end}</text>',
-        f'<text x="{width - 24}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" '
-        f'font-weight="600" fill="{THEME["accent_cyan"]}">{_fmt_int(analytics.heatmap_total)} commits</text>',
+        f'<text x="24" y="34" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="{THEME["title"]}">COMMIT ACTIVITY HEATMAP</text>',
+        f'<text x="262" y="34" font-family="{FONT_SANS}" font-size="11" fill="{THEME["muted"]}">All branches · SHA-deduplicated · {_esc(analytics.heatmap_start)} → {_esc(analytics.heatmap_end)}</text>',
+        f'<text x="{w - 24}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" font-weight="700" fill="{THEME["accent_cyan"]}">{_fmt_int(analytics.heatmap_total)} commits</text>',
     ]
 
-    grid_x = 58
-    grid_y = 66
-    cell_size = 12.6
-    cell_gap = 2.8
-    step = cell_size + cell_gap
+    gx, gy = 58, 68
+    cs, cg = 13.7, 2.9
+    step = cs + cg
 
-    # Weekday labels (Sunday-indexed rows: Mon=1, Wed=3, Fri=5)
     for row, lbl in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        y = grid_y + row * step + cell_size * 0.78
         parts.append(
-            f'<text x="{grid_x - 8}" y="{y:.1f}" text-anchor="end" font-family="{FONT_FAMILY}" '
-            f'font-size="9.5" fill="{THEME["muted"]}">{lbl}</text>'
+            f'<text x="{gx - 9}" y="{gy + row * step + cs * 0.78:.1f}" text-anchor="end" '
+            f'font-family="{FONT_SANS}" font-size="9.5" fill="{THEME["muted"]}">{lbl}</text>'
         )
 
-    # Month labels placed above first column containing a new month (with collision guard)
-    last_label_x = -40.0
-    prev_month: Optional[int] = None
+    last_lbl_x = -40.0
+    prev_m: Optional[int] = None
     for idx, cell in enumerate(analytics.heatmap_cells):
         col = idx // 7
         row = idx % 7
-        x = grid_x + col * step
-        y = grid_y + row * step
-
+        x = gx + col * step
+        y = gy + row * step
         if row == 0:
             try:
                 m_num = date.fromisoformat(cell.date).month
             except ValueError:
                 m_num = None
-            if m_num is not None and m_num != prev_month and (x - last_label_x) >= 34:
+            if m_num is not None and m_num != prev_m and (x - last_lbl_x) >= 36:
                 parts.append(
-                    f'<text x="{x:.1f}" y="{grid_y - 8}" font-family="{FONT_FAMILY}" '
-                    f'font-size="9.5" fill="{THEME["muted"]}">{MONTH_SHORT[m_num - 1]}</text>'
+                    f'<text x="{x:.1f}" y="{gy - 9}" font-family="{FONT_SANS}" font-size="9.5" '
+                    f'fill="{THEME["muted"]}">{MONTH_SHORT[m_num - 1]}</text>'
                 )
-                last_label_x = x
-                prev_month = m_num
-
-        color = heat_colors[max(0, min(4, cell.level))]
-        label_word = "commit" if cell.count == 1 else "commits"
+                last_lbl_x = x
+                prev_m = m_num
+        fill = ramps[max(0, min(4, cell.level))]
+        word = "commit" if cell.count == 1 else "commits"
         parts.append(
-            f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_size:.1f}" height="{cell_size:.1f}" '
-            f'rx="2.6" fill="{color}"><title>{_esc(cell.date)}: {cell.count} {label_word}</title></rect>'
+            f'<rect x="{x:.1f}" y="{y:.1f}" width="{cs:.1f}" height="{cs:.1f}" rx="3" fill="{fill}">'
+            f"<title>{_esc(cell.date)}: {cell.count} {word}</title></rect>"
         )
 
-    # Footer: streak summary left, legend right
-    streak_txt = ""
-    if analytics.streak:
-        streak_txt = (
-            f"Current streak: {analytics.streak.current_streak}d · "
-            f"Longest streak: {analytics.streak.longest_streak}d · "
-            f"Active days: {analytics.streak.active_days_total}"
-        )
+    footer_left = (
+        f"Native GitHub contributions: {_fmt_int(analytics.contributions_total)} "
+        f"({analytics.contributions_indexed_accounts}/{analytics.accounts_total} accounts indexed, "
+        f"{analytics.contributions_active_days} active days)"
+    )
     parts.append(
-        f'<text x="24" y="188" font-family="{FONT_FAMILY}" font-size="10.2" fill="{THEME["text_secondary"]}">'
-        f"{_esc(streak_txt)}</text>"
+        f'<text x="24" y="196" font-family="{FONT_SANS}" font-size="9.8" fill="{THEME["text_secondary"]}">{_esc(footer_left)}</text>'
     )
 
-    leg_x = width - 24 - (5 * 13 + 72)
-    parts.append(
-        f'<text x="{leg_x}" y="188" font-family="{FONT_FAMILY}" font-size="9.5" fill="{THEME["muted"]}">Less</text>'
-    )
-    for lvl, color in enumerate(heat_colors):
-        lx = leg_x + 28 + lvl * 13
-        parts.append(
-            f'<rect x="{lx}" y="178" width="10" height="10" rx="2" fill="{color}"/>'
-        )
-    parts.append(
-        f'<text x="{leg_x + 28 + 5 * 13 + 4}" y="188" font-family="{FONT_FAMILY}" '
-        f'font-size="9.5" fill="{THEME["muted"]}">More</text>'
-    )
+    lx = w - 24 - (5 * 13 + 74)
+    parts.append(f'<text x="{lx}" y="196" font-family="{FONT_SANS}" font-size="9.5" fill="{THEME["muted"]}">Less</text>')
+    for lvl, col_hex in enumerate(ramps):
+        parts.append(f'<rect x="{lx + 28 + lvl * 13}" y="186" width="10" height="10" rx="2" fill="{col_hex}"/>')
+    parts.append(f'<text x="{lx + 28 + 5 * 13 + 4}" y="196" font-family="{FONT_SANS}" font-size="9.5" fill="{THEME["muted"]}">More</text>')
 
-    return _svg_shell(width, height, "Combined Contribution Heatmap", "\n".join(parts), "grad_heatmap")
+    return _shell(w, h, "Combined Commit Activity Heatmap", "\n".join(parts), "hm")
 
 
-def render_languages(analytics: UnifiedAnalytics) -> str:
-    """Card 3: Combined programming language distribution."""
-    width, height = 440, 326
-    total_bytes = sum(l.bytes for l in analytics.languages)
-
-    parts: List[str] = [
-        f'<text x="22" y="34" font-family="{FONT_FAMILY}" font-size="13.5" font-weight="700" '
-        f'letter-spacing="1.1" fill="{THEME["title"]}">LANGUAGE DISTRIBUTION</text>',
-        f'<text x="{width - 22}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" '
-        f'fill="{THEME["accent_cyan"]}">{_fmt_bytes(total_bytes)}</text>',
+def _panel_frame(x: float, y: float, w: float, h: float, title: str, right: str, accent: str) -> List[str]:
+    return [
+        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="10" fill="{THEME["bg_elevated"]}" stroke="{THEME["border"]}" stroke-width="1"/>',
+        f'<text x="{x + 12:.1f}" y="{y + 21:.1f}" font-family="{FONT_SANS}" font-size="9.6" font-weight="700" letter-spacing="0.8" fill="{THEME["text_secondary"]}">{_esc(title)}</text>',
+        f'<text x="{x + w - 12:.1f}" y="{y + 21:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.4" font-weight="600" fill="{accent}">{_esc(right)}</text>',
     ]
 
-    if not analytics.languages:
-        parts.append(
-            f'<text x="{width / 2}" y="{height / 2}" text-anchor="middle" '
-            f'font-family="{FONT_FAMILY}" font-size="12" fill="{THEME["muted"]}">'
-            "No language data available</text>"
-        )
-        return _svg_shell(width, height, "Combined Programming Languages", "\n".join(parts), "grad_langs")
 
-    # Stacked proportional bar with clip path
-    bar_x, bar_y, bar_w, bar_h = 22, 54, width - 44, 12
-    parts.append(
-        f'<clipPath id="lang_bar_clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" '
-        f'height="{bar_h}" rx="6"/></clipPath>'
-    )
-    parts.append(
-        f'<rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="6" fill="{THEME["track"]}"/>'
-    )
-    parts.append('<g clip-path="url(#lang_bar_clip)">')
-    cursor_x = float(bar_x)
-    for lang in analytics.languages:
-        seg_w = max(1.5, (lang.bytes / total_bytes) * bar_w) if total_bytes > 0 else 0
-        parts.append(
-            f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{seg_w:.2f}" height="{bar_h}" '
-            f'fill="{_esc(lang.color)}"><title>{_esc(lang.name)}: {lang.percentage:.2f}%</title></rect>'
+def _bar_chart_panel(
+    points: List[ActivityPoint],
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    title: str,
+    accent: str,
+    label_indices: Tuple[int, ...],
+    use_vgrad: Optional[str] = None,
+) -> List[str]:
+    total = sum(p.count for p in points)
+    peak = max((p.count for p in points), default=0)
+    els = _panel_frame(x, y, w, h, title, f"{total:,} · pk {peak}", accent)
+    px, py, pw, ph = x + 12, y + 36, w - 24, h - 64
+    base_y = py + ph
+    els.append(f'<line x1="{px:.1f}" y1="{base_y:.1f}" x2="{px + pw:.1f}" y2="{base_y:.1f}" stroke="{THEME["border"]}" stroke-width="1"/>')
+    if not points:
+        return els
+    slot_w = pw / len(points)
+    bar_w = max(2.2, min(38.0, slot_w * 0.64))
+    max_v = max(peak, 1)
+    for idx, p in enumerate(points):
+        bh = (p.count / max_v) * ph if p.count > 0 else 1.5
+        bx = px + idx * slot_w + (slot_w - bar_w) / 2
+        by = base_y - bh
+        fill = (f"url(#{use_vgrad})" if (use_vgrad and p.count > 0) else (accent if p.count > 0 else THEME["track"]))
+        els.append(
+            f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" rx="2.2" fill="{fill}">'
+            f"<title>{_esc(p.key)}: {p.count} commits</title></rect>"
         )
-        cursor_x += seg_w
+        if idx in label_indices:
+            els.append(
+                f'<text x="{bx + bar_w / 2:.1f}" y="{base_y + 15:.1f}" text-anchor="middle" '
+                f'font-family="{FONT_SANS}" font-size="8.2" fill="{THEME["muted"]}">{_esc(p.label)}</text>'
+            )
+    return els
+
+
+def _area_chart_panel(
+    points: List[ActivityPoint],
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    title: str,
+    accent: str,
+    gid: str,
+) -> List[str]:
+    total = sum(p.count for p in points)
+    peak = max((p.count for p in points), default=0)
+    els = _panel_frame(x, y, w, h, title, f"{total:,} · pk {peak}", accent)
+    px, py, pw, ph = x + 12, y + 36, w - 24, h - 64
+    base_y = py + ph
+    els.append(f'<line x1="{px:.1f}" y1="{base_y:.1f}" x2="{px + pw:.1f}" y2="{base_y:.1f}" stroke="{THEME["border"]}" stroke-width="1"/>')
+    if len(points) < 2:
+        return els
+    max_v = max(peak, 1)
+    coords = [
+        (px + (i / (len(points) - 1)) * pw, base_y - (p.count / max_v) * ph, p)
+        for i, p in enumerate(points)
+    ]
+    line_d = " ".join((f"M{cx:.2f},{cy:.2f}" if i == 0 else f"L{cx:.2f},{cy:.2f}") for i, (cx, cy, _) in enumerate(coords))
+    area_d = f"{line_d} L{coords[-1][0]:.2f},{base_y:.2f} L{coords[0][0]:.2f},{base_y:.2f} Z"
+    els.append(f'<path d="{area_d}" fill="url(#{gid}_area)"/>')
+    els.append(f'<path d="{line_d}" fill="none" stroke="{accent}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>')
+    for i, (cx, cy, p) in enumerate(coords):
+        dot_c = THEME["accent_pink"] if (p.count == peak and peak > 0) else accent
+        els.append(
+            f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="2.8" fill="{dot_c}" stroke="{THEME["bg_elevated"]}" stroke-width="1">'
+            f"<title>{_esc(p.key)}: {p.count} commits</title></circle>"
+        )
+        if i in (0, len(coords) - 1):
+            anc = "start" if i == 0 else "end"
+            els.append(f'<text x="{cx:.1f}" y="{base_y + 15:.1f}" text-anchor="{anc}" font-family="{FONT_SANS}" font-size="8.2" fill="{THEME["muted"]}">{_esc(p.label)}</text>')
+    return els
+
+
+def render_activity_timeline(analytics: UnifiedAnalytics) -> str:
+    """Card C: 4-panel timeline — Yearly, Monthly (12m), Weekly (12w), Daily (30d)."""
+    w, h = 960, 276
+    gid = "tl"
+    parts: List[str] = [
+        f'<text x="24" y="34" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" letter-spacing="1.2" fill="{THEME["title"]}">ACTIVITY TIMELINE</text>',
+        f'<text x="192" y="34" font-family="{FONT_SANS}" font-size="11" fill="{THEME["muted"]}">Yearly · Monthly (12m) · Weekly (12w) · Daily (30d) in {_esc(analytics.timezone_name)}</text>',
+    ]
+
+    gap = 12
+    # Width split: Yearly narrow (170), Monthly (260), Weekly (245), Daily (213) -> total = 888 + 36 = 924 -> +24*2? wait 960-48 = 912!
+    # 168 + 256 + 240 + 212 + 36 = 912 exact!
+    pw_y, pw_m, pw_w, pw_d = 168, 256, 240, 212
+    py, ph = 52, 194
+    x0 = 24
+    x1 = x0 + pw_y + gap
+    x2 = x1 + pw_m + gap
+    x3 = x2 + pw_w + gap
+
+    y_pts = analytics.yearly_activity[-5:]
+    parts.extend(_bar_chart_panel(y_pts, x0, py, pw_y, ph, "YEARLY", THEME["accent_blue"], tuple(range(len(y_pts))), use_vgrad=f"{gid}_vbar"))
+    m_pts = analytics.monthly_activity
+    parts.extend(_bar_chart_panel(m_pts, x1, py, pw_m, ph, "MONTHLY (12M)", THEME["title"], (0, 3, 6, 9, len(m_pts) - 1)))
+    parts.extend(_area_chart_panel(analytics.weekly_activity, x2, py, pw_w, ph, "WEEKLY (12W)", THEME["accent_cyan"], gid))
+    d_pts = analytics.daily_activity
+    parts.extend(_bar_chart_panel(d_pts, x3, py, pw_d, ph, "DAILY (30D)", THEME["accent_pink"], (0, len(d_pts) // 2, len(d_pts) - 1)))
+
+    parts.append(
+        f'<text x="24" y="262" font-family="{FONT_SANS}" font-size="9" fill="{THEME["subtle"]}">'
+        f"Commit timestamps bucketed to authored date in {_esc(analytics.timezone_name)} · "
+        f"Repos created by year: "
+        + ", ".join(f"{p.label}: {p.count}" for p in analytics.repos_created_by_year[-4:])
+        + "</text>"
+    )
+    return _shell(w, h, "Activity Timeline", "\n".join(parts), gid)
+
+
+def render_account_breakdown(analytics: UnifiedAnalytics) -> str:
+    """Card D: Privacy-safe 3-account breakdown + combined totals."""
+    w, h = 472, 326
+    parts: List[str] = [
+        f'<text x="22" y="34" font-family="{FONT_SANS}" font-size="13" font-weight="700" letter-spacing="1.1" fill="{THEME["title"]}">ACCOUNT BREAKDOWN</text>',
+        f'<text x="{w - 22}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{THEME["muted"]}">PRIVACY-MASKED</text>',
+    ]
+
+    cols = {"name": 28, "st": 128, "repos": 196, "uniq": 258, "auth": 324, "pr": 388, "contrib": 448}
+    hy = 64
+    for txt, cx, anc in (
+        ("Account", cols["name"], "start"),
+        ("Status", cols["st"], "start"),
+        ("Repos", cols["repos"], "end"),
+        ("Commits", cols["uniq"], "end"),
+        ("Self", cols["auth"], "end"),
+        ("PR/Iss", cols["pr"], "end"),
+        ("Contrib*", cols["contrib"], "end"),
+    ):
+        parts.append(
+            f'<text x="{cx}" y="{hy}" text-anchor="{anc}" font-family="{FONT_SANS}" font-size="9" font-weight="700" fill="{THEME["muted"]}">{txt}</text>'
+        )
+    parts.append(f'<line x1="20" y1="{hy + 8}" x2="{w - 20}" y2="{hy + 8}" stroke="{THEME["border"]}" stroke-width="1"/>')
+
+    for idx, acc in enumerate(analytics.accounts[:3]):
+        ry = 104 + idx * 44
+        st_c = THEME["ok"] if acc.status == "ok" else (THEME["warning"] if acc.status == "partial" else THEME["error"])
+        st_lbl = "OK" if acc.status == "ok" else ("PART" if acc.status == "partial" else "N/A")
+        label = acc.display_label.replace("Main Account", "Main").replace("Secondary Account ", "Secondary ")
+        pr_iss = f"{acc.prs_total}/{acc.issues_total}" if (acc.prs_total is not None and acc.issues_total is not None) else "N/A"
+        if acc.contributions_total is None:
+            c_txt = "N/A"
+            c_col = THEME["warning"]
+        elif acc.contributions_indexed is False:
+            c_txt = "0*"
+            c_col = THEME["muted"]
+        else:
+            c_txt = f"{acc.contributions_total:,}"
+            c_col = THEME["accent_indigo"]
+
+        parts.append(f'<rect x="20" y="{ry - 21}" width="{w - 40}" height="36" rx="8" fill="{THEME["bg_elevated"]}" stroke="{THEME["border"]}" stroke-width="0.9"/>')
+        parts.append(f'<text x="{cols["name"]}" y="{ry + 1}" font-family="{FONT_SANS}" font-size="10.8" font-weight="700" fill="{THEME["text"]}">{_esc(label)}</text>')
+        parts.append(f'<circle cx="{cols["st"] + 4}" cy="{ry - 3}" r="2.8" fill="{st_c}"/>')
+        parts.append(f'<text x="{cols["st"] + 12}" y="{ry + 1}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{st_c}">{st_lbl}</text>')
+        parts.append(f'<text x="{cols["repos"]}" y="{ry + 1}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_secondary"]}">{_fmt_int(acc.owned_non_fork_repos)}</text>')
+        parts.append(f'<text x="{cols["uniq"]}" y="{ry + 1}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="{THEME["accent_cyan"]}">{_fmt_int(acc.commits_total)}</text>')
+        parts.append(f'<text x="{cols["auth"]}" y="{ry + 1}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{THEME["accent_blue"]}">{_fmt_int(acc.commits_self_authored)}</text>')
+        parts.append(f'<text x="{cols["pr"]}" y="{ry + 1}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.6" fill="{THEME["accent_pink"]}">{_esc(pr_iss)}</text>')
+        parts.append(f'<text x="{cols["contrib"]}" y="{ry + 1}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{c_col}">{_esc(c_txt)}</text>')
+
+    # Combined summary row
+    ty = 242
+    parts.append(f'<rect x="20" y="{ty - 21}" width="{w - 40}" height="38" rx="8" fill="{THEME["bg_subtle"]}" stroke="{THEME["border_glow"]}" stroke-width="1"/>')
+    parts.append(f'<text x="{cols["name"]}" y="{ty + 2}" font-family="{FONT_SANS}" font-size="10.8" font-weight="800" fill="{THEME["title"]}">Combined</text>')
+    parts.append(f'<text x="{cols["st"]}" y="{ty + 2}" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{THEME["muted"]}">{analytics.accounts_ok}/{analytics.accounts_total} OK</text>')
+    parts.append(f'<text x="{cols["repos"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="{THEME["text"]}">{analytics.total_repos_non_fork:,}</text>')
+    parts.append(f'<text x="{cols["uniq"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="800" fill="{THEME["accent_cyan"]}">{analytics.total_commits:,}</text>')
+    parts.append(f'<text x="{cols["auth"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="{THEME["accent_blue"]}">{analytics.commits_self_authored:,}</text>')
+    parts.append(f'<text x="{cols["pr"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" font-weight="700" fill="{THEME["accent_pink"]}">{analytics.total_prs}/{analytics.total_issues}</text>')
+    parts.append(f'<text x="{cols["contrib"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" fill="{THEME["accent_indigo"]}">{_fmt_int(analytics.contributions_total)}</text>')
+
+    parts.append(
+        f'<text x="22" y="284" font-family="{FONT_SANS}" font-size="8.6" fill="{THEME["muted"]}">'
+        "Self = commits authored by that account (combined includes cross-account authored).</text>"
+    )
+    parts.append(
+        f'<text x="22" y="300" font-family="{FONT_SANS}" font-size="8.5" fill="{THEME["subtle"]}">'
+        "*0* = GitHub native graph returned 0 (unindexed/suppressed) despite linked commits.</text>"
+    )
+    return _shell(w, h, "Account-Wise Breakdown", "\n".join(parts), "ab")
+
+
+def render_repo_insights(analytics: UnifiedAnalytics) -> str:
+    """Card E: Repository visibility, health chips, and combined language distribution."""
+    w, h = 472, 326
+    total_bytes = sum(l.bytes for l in analytics.languages)
+    parts: List[str] = [
+        f'<text x="22" y="34" font-family="{FONT_SANS}" font-size="13" font-weight="700" letter-spacing="1.1" fill="{THEME["title"]}">REPOSITORY INSIGHTS</text>',
+        f'<text x="{w - 22}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="9.8" fill="{THEME["accent_cyan"]}">{_fmt_bytes(total_bytes)}</text>',
+    ]
+
+    # Public vs Private split bar
+    nf = max(analytics.total_repos_non_fork, 1)
+    pub_w = (analytics.total_repos_public / nf) * (w - 44)
+    parts.append(f'<text x="22" y="56" font-family="{FONT_SANS}" font-size="9.2" fill="{THEME["text_secondary"]}">Public: {analytics.total_repos_public}</text>')
+    parts.append(f'<text x="{w - 22}" y="56" text-anchor="end" font-family="{FONT_SANS}" font-size="9.2" fill="{THEME["title"]}">Private: {analytics.total_repos_private}  (names hidden)</text>')
+    parts.append('<clipPath id="vis_clip"><rect x="22" y="63" width="428" height="8" rx="4"/></clipPath>')
+    parts.append('<g clip-path="url(#vis_clip)">')
+    parts.append(f'<rect x="22" y="63" width="{pub_w:.1f}" height="8" fill="{THEME["accent_cyan"]}"/>')
+    parts.append(f'<rect x="{22 + pub_w:.1f}" y="63" width="{max(0.0, 428 - pub_w):.1f}" height="8" fill="{THEME["accent_violet"]}"/>')
     parts.append("</g>")
 
-    # Detailed rows
-    row_start_y = 90
-    row_step = 26
+    # Compact chips row
+    chips = [
+        ("STARS", analytics.total_stars, THEME["accent_amber"]),
+        ("FORKS", analytics.total_forks, THEME["accent_blue"]),
+        ("WATCH", analytics.total_watchers, THEME["accent_green"]),
+        ("RELEASE", analytics.total_releases, THEME["accent_pink"]),
+        ("BRANCH", analytics.total_branches, THEME["accent_cyan"]),
+    ]
+    cw = (w - 44 - 32) / 5
+    for idx, (lbl, val, col) in enumerate(chips):
+        cx = 22 + idx * (cw + 8)
+        parts.append(f'<rect x="{cx:.1f}" y="82" width="{cw:.1f}" height="38" rx="7" fill="{THEME["bg_elevated"]}" stroke="{THEME["border"]}" stroke-width="0.9"/>')
+        parts.append(f'<text x="{cx + cw / 2:.1f}" y="96" text-anchor="middle" font-family="{FONT_SANS}" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="{THEME["muted"]}">{lbl}</text>')
+        parts.append(f'<text x="{cx + cw / 2:.1f}" y="112" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" font-weight="700" fill="{col}">{val:,}</text>')
+
+    # Language stacked bar
+    parts.append(f'<text x="22" y="142" font-family="{FONT_SANS}" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="{THEME["text_secondary"]}">COMBINED LANGUAGES</text>')
+    bx, by, bw, bh = 22, 150, w - 44, 10
+    parts.append(f'<clipPath id="lang_clip"><rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="5"/></clipPath>')
+    parts.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="5" fill="{THEME["track"]}"/>')
+    if total_bytes > 0:
+        parts.append('<g clip-path="url(#lang_clip)">')
+        cur_x = float(bx)
+        for lang in analytics.languages:
+            sw = max(1.5, (lang.bytes / total_bytes) * bw)
+            parts.append(f'<rect x="{cur_x:.2f}" y="{by}" width="{sw:.2f}" height="{bh}" fill="{_esc(lang.color)}"/>')
+            cur_x += sw
+        parts.append("</g>")
+
+    # 2-column compact legend (up to 8 languages)
     for idx, lang in enumerate(analytics.languages[:8]):
-        ry = row_start_y + idx * row_step
-        parts.append(
-            f'<circle cx="28" cy="{ry - 3}" r="4.5" fill="{_esc(lang.color)}"/>'
-        )
-        parts.append(
-            f'<text x="42" y="{ry}" font-family="{FONT_FAMILY}" font-size="11.5" font-weight="600" '
-            f'fill="{THEME["text"]}">{_esc(lang.name)}</text>'
-        )
-        # Mini horizontal progress track
-        mini_x, mini_w = 160, 155
-        fill_w = max(2.0, (lang.percentage / 100.0) * mini_w)
-        parts.append(
-            f'<rect x="{mini_x}" y="{ry - 7}" width="{mini_w}" height="6" rx="3" fill="{THEME["track"]}"/>'
-        )
-        parts.append(
-            f'<rect x="{mini_x}" y="{ry - 7}" width="{fill_w:.1f}" height="6" rx="3" fill="{_esc(lang.color)}"/>'
-        )
-        parts.append(
-            f'<text x="{width - 22}" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" '
-            f'font-size="10.8" fill="{THEME["text_secondary"]}">{lang.percentage:.1f}%</text>'
-        )
+        col_i = idx % 2
+        row_i = idx // 2
+        lx = 22 + col_i * 222
+        ly = 186 + row_i * 30
+        parts.append(f'<circle cx="{lx + 5}" cy="{ly - 3}" r="4.2" fill="{_esc(lang.color)}"/>')
+        parts.append(f'<text x="{lx + 16}" y="{ly}" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{THEME["text"]}">{_esc(lang.name)}</text>')
+        parts.append(f'<text x="{lx + 206}" y="{ly}" text-anchor="end" font-family="{FONT_MONO}" font-size="10" fill="{THEME["text_secondary"]}">{lang.percentage:.1f}%</text>')
+        # Mini bar underneath
+        parts.append(f'<rect x="{lx + 16}" y="{ly + 6}" width="190" height="4" rx="2" fill="{THEME["track"]}"/>')
+        fw = max(2.0, (lang.percentage / 100.0) * 190)
+        parts.append(f'<rect x="{lx + 16}" y="{ly + 6}" width="{fw:.1f}" height="4" rx="2" fill="{_esc(lang.color)}"/>')
 
     parts.append(
-        f'<text x="22" y="{height - 16}" font-family="{FONT_FAMILY}" font-size="9" fill="{THEME["subtle"]}">'
-        f"Combined byte share · Owned non-fork repos ({analytics.accounts_total} accounts)</text>"
+        f'<text x="22" y="310" font-family="{FONT_SANS}" font-size="8.6" fill="{THEME["subtle"]}">'
+        f"Owned non-fork repos ({analytics.total_repos_owned} owned · {analytics.total_repos_accessible} accessible) · Forks excluded.</text>"
     )
+    return _shell(w, h, "Repository Insights and Language Distribution", "\n".join(parts), "ri")
 
-    return _svg_shell(width, height, "Combined Programming Languages", "\n".join(parts), "grad_langs")
 
-
-def render_streak_and_accounts(analytics: UnifiedAnalytics) -> str:
-    """Card 4: Combined streak stats + masked per-account breakdown."""
-    width, height = 440, 326
+def render_consistency(analytics: UnifiedAnalytics) -> str:
+    """Card F: Engineering consistency (streaks, peaks) + commit authorship transparency."""
+    w, h = 960, 186
     s = analytics.streak
     curr = s.current_streak if s else 0
     longest = s.longest_streak if s else 0
     active_days = s.active_days_total if s else 0
-    curr_range = (
-        f"{s.current_start[5:]} → {s.current_end[5:]}"
-        if (s and s.current_start and s.current_end)
-        else "No active run"
-    )
-    long_range = (
-        f"{s.longest_start[5:]} → {s.longest_end[5:]}"
-        if (s and s.longest_start and s.longest_end)
-        else "—"
-    )
+    peak_yr = f"{s.most_active_year}" if (s and s.most_active_year) else "—"
+    peak_yr_sub = f"{s.most_active_year_count:,} commits" if (s and s.most_active_year) else "no data"
+    peak_mo = f"{s.most_active_month}" if (s and s.most_active_month) else "—"
+    peak_mo_sub = f"{s.most_active_month_count:,} commits" if (s and s.most_active_month) else "no data"
 
     parts: List[str] = [
-        f'<text x="22" y="34" font-family="{FONT_FAMILY}" font-size="13.5" font-weight="700" '
-        f'letter-spacing="1.1" fill="{THEME["title"]}">STREAK &amp; ACCOUNTS</text>',
-        f'<text x="{width - 22}" y="34" text-anchor="end" font-family="{FONT_MONO}" font-size="10" '
-        f'fill="{THEME["muted"]}">{_esc(analytics.timezone_name)}</text>',
+        f'<text x="24" y="33" font-family="{FONT_SANS}" font-size="13.2" font-weight="700" letter-spacing="1.1" fill="{THEME["title"]}">ENGINEERING CONSISTENCY</text>',
+        f'<text x="516" y="33" font-family="{FONT_SANS}" font-size="11.2" font-weight="700" letter-spacing="0.9" fill="{THEME["text_secondary"]}">COMMIT AUTHORSHIP &amp; SCOPE</text>',
     ]
 
-    # Top streak panel (3 tiles)
-    panel_w = (width - 44 - 20) / 3
-    streak_tiles = [
-        ("CURRENT", f"{curr}d", curr_range, THEME["accent_pink"]),
-        ("LONGEST", f"{longest}d", long_range, THEME["accent_cyan"]),
+    # Left half: 5 compact metric tiles (472px total from x=24 to x=496)
+    tiles = [
+        ("CURRENT", f"{curr}d", "streak", THEME["accent_pink"]),
+        ("LONGEST", f"{longest}d", f"{s.longest_start[5:]}→{s.longest_end[5:]}" if (s and s.longest_start and s.longest_end) else "—", THEME["accent_cyan"]),
         ("ACTIVE DAYS", f"{active_days}", "commit days", THEME["accent_green"]),
+        ("PEAK YEAR", peak_yr, peak_yr_sub, THEME["accent_blue"]),
+        ("PEAK MONTH", peak_mo, peak_mo_sub, THEME["title"]),
     ]
-    for idx, (lbl, val, sub, color) in enumerate(streak_tiles):
-        tx = 22 + idx * (panel_w + 10)
-        parts.append(
-            f'<rect x="{tx:.1f}" y="50" width="{panel_w:.1f}" height="80" rx="8" '
-            f'fill="{THEME["bg_elevated"]}" stroke="{color}" stroke-opacity="0.35" stroke-width="1"/>'
-        )
-        parts.append(
-            f'<text x="{tx + panel_w / 2:.1f}" y="68" text-anchor="middle" font-family="{FONT_FAMILY}" '
-            f'font-size="9" font-weight="600" letter-spacing="0.8" fill="{THEME["muted"]}">{lbl}</text>'
-        )
-        parts.append(
-            f'<text x="{tx + panel_w / 2:.1f}" y="99" text-anchor="middle" font-family="{FONT_MONO}" '
-            f'font-size="24" font-weight="700" fill="{color}">{_esc(val)}</text>'
-        )
-        parts.append(
-            f'<text x="{tx + panel_w / 2:.1f}" y="118" text-anchor="middle" font-family="{FONT_FAMILY}" '
-            f'font-size="8.8" fill="{THEME["text_secondary"]}" fill-opacity="0.8">{_esc(sub)}</text>'
-        )
+    tw = (472 - 32) / 5
+    for idx, (lbl, val, sub, accent) in enumerate(tiles):
+        tx = 24 + idx * (tw + 8)
+        fs = 12.6 if idx == 4 else (16.5 if idx == 3 else 20)
+        parts.append(f'<rect x="{tx:.1f}" y="48" width="{tw:.1f}" height="88" rx="9" fill="{THEME["bg_elevated"]}" stroke="{accent}" stroke-opacity="0.3" stroke-width="1"/>')
+        parts.append(f'<text x="{tx + tw / 2:.1f}" y="66" text-anchor="middle" font-family="{FONT_SANS}" font-size="7.8" font-weight="700" letter-spacing="0.6" fill="{THEME["muted"]}">{lbl}</text>')
+        parts.append(f'<text x="{tx + tw / 2:.1f}" y="100" text-anchor="middle" font-family="{FONT_MONO}" font-size="{fs}" font-weight="700" fill="{accent}">{_esc(val)}</text>')
+        parts.append(f'<text x="{tx + tw / 2:.1f}" y="120" text-anchor="middle" font-family="{FONT_SANS}" font-size="8" fill="{THEME["text_secondary"]}">{_esc(sub)}</text>')
 
-    # Account breakdown table
-    parts.append(
-        f'<text x="22" y="156" font-family="{FONT_FAMILY}" font-size="10.2" font-weight="700" '
-        f'letter-spacing="0.9" fill="{THEME["text_secondary"]}">ACCOUNT-WISE BREAKDOWN (MASKED)</text>'
-    )
-    # Column headers
-    col_x = {"label": 30, "status": 144, "repos": 236, "commits": 298, "stars": 352, "pr": 412}
-    hdr_y = 176
-    parts.append(
-        f'<line x1="22" y1="{hdr_y + 6}" x2="{width - 22}" y2="{hdr_y + 6}" stroke="{THEME["border"]}" stroke-width="1"/>'
-    )
-    for txt, x, anchor in (
-        ("Account", col_x["label"], "start"),
-        ("Status", col_x["status"], "start"),
-        ("Repos", col_x["repos"], "end"),
-        ("Commits", col_x["commits"], "end"),
-        ("Stars", col_x["stars"], "end"),
-        ("PR/Iss", col_x["pr"], "end"),
-    ):
-        parts.append(
-            f'<text x="{x}" y="{hdr_y}" text-anchor="{anchor}" font-family="{FONT_FAMILY}" '
-            f'font-size="9.2" font-weight="600" fill="{THEME["muted"]}">{txt}</text>'
-        )
+    # Divider line between left and right halves
+    parts.append(f'<line x1="504" y1="22" x2="504" y2="144" stroke="{THEME["border"]}" stroke-width="1"/>')
 
-    for idx, acc in enumerate(analytics.accounts[:4]):
-        ry = 204 + idx * 34
-        st_color = (
-            THEME["ok"]
-            if acc.status == "ok"
-            else (THEME["warning"] if acc.status == "partial" else THEME["error"])
-        )
-        st_label = "OK" if acc.status == "ok" else ("PARTIAL" if acc.status == "partial" else "N/A")
-        pr_iss = (
-            f"{acc.prs}/{acc.issues}"
-            if (acc.prs is not None and acc.issues is not None)
-            else "N/A"
-        )
-        label_main = acc.display_label.replace("Secondary Account ", "Secondary ").replace("Main Account", "Main")
-        parts.append(
-            f'<rect x="22" y="{ry - 16}" width="{width - 44}" height="28" rx="6" fill="{THEME["bg_elevated"]}"/>'
-        )
-        parts.append(
-            f'<text x="30" y="{ry + 2}" font-family="{FONT_FAMILY}" font-size="10.5" font-weight="600" '
-            f'fill="{THEME["text"]}">{_esc(label_main)}</text>'
-        )
-        parts.append(
-            f'<circle cx="{col_x["status"] + 4}" cy="{ry - 2}" r="3" fill="{st_color}"/>'
-        )
-        parts.append(
-            f'<text x="{col_x["status"] + 12}" y="{ry + 2}" font-family="{FONT_MONO}" font-size="9" '
-            f'font-weight="600" fill="{st_color}">{st_label}</text>'
-        )
-        parts.append(
-            f'<text x="{col_x["repos"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_MONO}" '
-            f'font-size="10.2" fill="{THEME["text_secondary"]}">{_fmt_int(acc.owned_non_fork_repos)}</text>'
-        )
-        parts.append(
-            f'<text x="{col_x["commits"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_MONO}" '
-            f'font-size="10.2" font-weight="700" fill="{THEME["accent_cyan"]}">{_fmt_int(acc.commits)}</text>'
-        )
-        parts.append(
-            f'<text x="{col_x["stars"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_MONO}" '
-            f'font-size="10.2" fill="{THEME["accent_amber"]}">{_fmt_int(acc.stars)}</text>'
-        )
-        parts.append(
-            f'<text x="{col_x["pr"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_MONO}" '
-            f'font-size="10" fill="{THEME["accent_pink"]}">{_esc(pr_iss)}</text>'
-        )
-
-    parts.append(
-        f'<text x="22" y="{height - 16}" font-family="{FONT_FAMILY}" font-size="8.8" fill="{THEME["subtle"]}">'
-        "Streak: consecutive local days with ≥1 unique commit.</text>"
-    )
-
-    return _svg_shell(width, height, "Combined Streak and Account Breakdown", "\n".join(parts), "grad_streak")
-
-
-def _draw_bar_panel(
-    points: List[ActivityPoint],
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    title: str,
-    accent: str,
-    show_every: int = 1,
-) -> List[str]:
-    els: List[str] = []
-    total = sum(p.count for p in points)
-    peak = max((p.count for p in points), default=0)
-
-    els.append(
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="8" '
-        f'fill="{THEME["bg_elevated"]}" stroke="{THEME["border"]}" stroke-width="1"/>'
-    )
-    els.append(
-        f'<text x="{x + 12:.1f}" y="{y + 20:.1f}" font-family="{FONT_FAMILY}" font-size="10" '
-        f'font-weight="700" letter-spacing="0.7" fill="{THEME["text_secondary"]}">{_esc(title)}</text>'
-    )
-    els.append(
-        f'<text x="{x + w - 12:.1f}" y="{y + 20:.1f}" text-anchor="end" font-family="{FONT_MONO}" '
-        f'font-size="10" font-weight="600" fill="{accent}">{total:,} · peak {peak}</text>'
-    )
-
-    plot_x = x + 12
-    plot_y = y + 34
-    plot_w = w - 24
-    plot_h = h - 62
-
-    # Baseline
-    els.append(
-        f'<line x1="{plot_x:.1f}" y1="{plot_y + plot_h:.1f}" x2="{plot_x + plot_w:.1f}" '
-        f'y2="{plot_y + plot_h:.1f}" stroke="{THEME["border"]}" stroke-width="1"/>'
-    )
-
-    if not points:
-        return els
-
-    slot_w = plot_w / len(points)
-    bar_w = max(2.0, slot_w * 0.68)
-    max_val = max(peak, 1)
-
-    for idx, p in enumerate(points):
-        bh = (p.count / max_val) * plot_h if p.count > 0 else 1.5
-        bx = plot_x + idx * slot_w + (slot_w - bar_w) / 2
-        by = plot_y + plot_h - bh
-        fill = accent if p.count > 0 else THEME["track"]
-        opacity = "0.92" if p.count > 0 else "0.8"
-        els.append(
-            f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" '
-            f'rx="2" fill="{fill}" fill-opacity="{opacity}">'
-            f"<title>{_esc(p.label)}: {p.count} commits</title></rect>"
-        )
-        if show_every > 0 and (idx % show_every == 0 or idx == len(points) - 1):
-            els.append(
-                f'<text x="{bx + bar_w / 2:.1f}" y="{plot_y + plot_h + 15:.1f}" '
-                f'text-anchor="middle" font-family="{FONT_FAMILY}" font-size="8.2" '
-                f'fill="{THEME["muted"]}">{_esc(p.label)}</text>'
-            )
-    return els
-
-
-def _draw_area_panel(
-    points: List[ActivityPoint],
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    title: str,
-    accent: str,
-    grad_id: str,
-) -> List[str]:
-    els: List[str] = []
-    total = sum(p.count for p in points)
-    peak = max((p.count for p in points), default=0)
-
-    els.append(
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="8" '
-        f'fill="{THEME["bg_elevated"]}" stroke="{THEME["border"]}" stroke-width="1"/>'
-    )
-    els.append(
-        f'<text x="{x + 12:.1f}" y="{y + 20:.1f}" font-family="{FONT_FAMILY}" font-size="10" '
-        f'font-weight="700" letter-spacing="0.7" fill="{THEME["text_secondary"]}">{_esc(title)}</text>'
-    )
-    els.append(
-        f'<text x="{x + w - 12:.1f}" y="{y + 20:.1f}" text-anchor="end" font-family="{FONT_MONO}" '
-        f'font-size="10" font-weight="600" fill="{accent}">{total:,} · peak {peak}</text>'
-    )
-
-    plot_x = x + 14
-    plot_y = y + 36
-    plot_w = w - 28
-    plot_h = h - 64
-    base_y = plot_y + plot_h
-
-    els.append(
-        f'<line x1="{plot_x:.1f}" y1="{base_y:.1f}" x2="{plot_x + plot_w:.1f}" '
-        f'y2="{base_y:.1f}" stroke="{THEME["border"]}" stroke-width="1"/>'
-    )
-
-    if len(points) < 2:
-        return els
-
-    max_val = max(peak, 1)
-    coords: List[Tuple[float, float, ActivityPoint]] = []
-    for idx, p in enumerate(points):
-        px = plot_x + (idx / (len(points) - 1)) * plot_w
-        py = base_y - (p.count / max_val) * plot_h
-        coords.append((px, py, p))
-
-    line_d = " ".join(
-        (f"M{cx:.2f},{cy:.2f}" if i == 0 else f"L{cx:.2f},{cy:.2f}")
-        for i, (cx, cy, _) in enumerate(coords)
-    )
-    area_d = f"{line_d} L{coords[-1][0]:.2f},{base_y:.2f} L{coords[0][0]:.2f},{base_y:.2f} Z"
-    els.append(f'<path d="{area_d}" fill="url(#{grad_id}_area)"/>')
-    els.append(
-        f'<path d="{line_d}" fill="none" stroke="{accent}" stroke-width="2.2" '
-        f'stroke-linecap="round" stroke-linejoin="round"/>'
-    )
-
-    for idx, (cx, cy, p) in enumerate(coords):
-        dot_color = THEME["accent_pink"] if p.count == peak and peak > 0 else accent
-        els.append(
-            f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="3" fill="{dot_color}" stroke="{THEME["bg_elevated"]}" stroke-width="1">'
-            f"<title>{_esc(p.key)}: {p.count} commits</title></circle>"
-        )
-        if idx in (0, len(coords) // 2, len(coords) - 1):
-            anchor = "start" if idx == 0 else ("end" if idx == len(coords) - 1 else "middle")
-            els.append(
-                f'<text x="{cx:.1f}" y="{base_y + 15:.1f}" text-anchor="{anchor}" '
-                f'font-family="{FONT_FAMILY}" font-size="8.2" fill="{THEME["muted"]}">{_esc(p.label)}</text>'
-            )
-    return els
-
-
-def _draw_yearly_panel(
-    monthly: List[ActivityPoint],
-    yearly: List[ActivityPoint],
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-) -> List[str]:
-    els: List[str] = []
-    total_y = sum(p.count for p in yearly)
-    els.append(
-        f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="8" '
-        f'fill="{THEME["bg_elevated"]}" stroke="{THEME["border"]}" stroke-width="1"/>'
-    )
-    els.append(
-        f'<text x="{x + 12:.1f}" y="{y + 20:.1f}" font-family="{FONT_FAMILY}" font-size="10" '
-        f'font-weight="700" letter-spacing="0.7" fill="{THEME["text_secondary"]}">YEARLY &amp; MONTHLY</text>'
-    )
-    els.append(
-        f'<text x="{x + w - 12:.1f}" y="{y + 20:.1f}" text-anchor="end" font-family="{FONT_MONO}" '
-        f'font-size="10" font-weight="600" fill="{THEME["title"]}">{total_y:,} total</text>'
-    )
-
-    # Monthly bars (top 65%)
-    plot_x = x + 12
-    plot_y = y + 34
-    plot_w = w - 24
-    plot_h = 84
-    base_y = plot_y + plot_h
-    els.append(
-        f'<line x1="{plot_x:.1f}" y1="{base_y:.1f}" x2="{plot_x + plot_w:.1f}" '
-        f'y2="{base_y:.1f}" stroke="{THEME["border"]}" stroke-width="1"/>'
-    )
-    max_m = max((p.count for p in monthly), default=1) or 1
-    slot_w = plot_w / max(len(monthly), 1)
-    bar_w = max(4.0, slot_w * 0.65)
-    for idx, p in enumerate(monthly):
-        bh = (p.count / max_m) * plot_h if p.count > 0 else 1.5
-        bx = plot_x + idx * slot_w + (slot_w - bar_w) / 2
-        by = base_y - bh
-        els.append(
-            f'<rect x="{bx:.2f}" y="{by:.2f}" width="{bar_w:.2f}" height="{bh:.2f}" '
-            f'rx="2" fill="{THEME["title"] if p.count > 0 else THEME["track"]}">'
-            f"<title>{_esc(p.key)}: {p.count} commits</title></rect>"
-        )
-        if idx in (0, 3, 6, 9, len(monthly) - 1):
-            els.append(
-                f'<text x="{bx + bar_w / 2:.1f}" y="{base_y + 13:.1f}" text-anchor="middle" '
-                f'font-family="{FONT_FAMILY}" font-size="8" fill="{THEME["muted"]}">{_esc(p.label)}</text>'
-            )
-
-    # Yearly summary pills (bottom area)
-    pill_y = base_y + 24
-    shown_years = yearly[-4:]
-    pw = (plot_w - max(len(shown_years) - 1, 0) * 6) / max(len(shown_years), 1)
-    for idx, yp in enumerate(shown_years):
-        px = plot_x + idx * (pw + 6)
-        els.append(
-            f'<rect x="{px:.1f}" y="{pill_y:.1f}" width="{pw:.1f}" height="28" rx="6" '
-            f'fill="{THEME["bg"]}" stroke="{THEME["border_accent"]}" stroke-width="1"/>'
-        )
-        els.append(
-            f'<text x="{px + 8:.1f}" y="{pill_y + 18:.1f}" font-family="{FONT_FAMILY}" '
-            f'font-size="9.5" fill="{THEME["muted"]}">{_esc(yp.label)}</text>'
-        )
-        els.append(
-            f'<text x="{px + pw - 8:.1f}" y="{pill_y + 18:.1f}" text-anchor="end" '
-            f'font-family="{FONT_MONO}" font-size="10.5" font-weight="700" '
-            f'fill="{THEME["accent_cyan"]}">{yp.count:,}</text>'
-        )
-    return els
-
-
-def render_activity(analytics: UnifiedAnalytics) -> str:
-    """Card 5: Combined daily, weekly, monthly, and yearly activity."""
-    width, height = 900, 260
-    grad_id = "grad_activity"
-    parts: List[str] = [
-        f'<text x="24" y="34" font-family="{FONT_FAMILY}" font-size="14" font-weight="700" '
-        f'letter-spacing="1.2" fill="{THEME["title"]}">ACTIVITY TRENDS</text>',
-        f'<text x="190" y="34" font-family="{FONT_FAMILY}" font-size="11.2" fill="{THEME["muted"]}">'
-        f"Daily (30d) · Weekly (12w) · Yearly &amp; Monthly ({_esc(analytics.timezone_name)})</text>",
+    # Right half: Segmented authorship bar (x=516, width=420)
+    rx, rw = 516, 420
+    tot = max(analytics.total_commits, 1)
+    segs = [
+        ("Self-authored (3 accounts)", analytics.commits_self_authored, THEME["accent_cyan"]),
+        ("External collaborators", analytics.commits_external_human, THEME["accent_blue"]),
+        ("Bot commits", analytics.commits_bot, THEME["accent_amber"]),
+        ("Unlinked email", analytics.commits_unlinked, THEME["subtle"]),
     ]
+    parts.append(f'<clipPath id="auth_clip"><rect x="{rx}" y="52" width="{rw}" height="12" rx="6"/></clipPath>')
+    parts.append(f'<rect x="{rx}" y="52" width="{rw}" height="12" rx="6" fill="{THEME["track"]}"/>')
+    parts.append('<g clip-path="url(#auth_clip)">')
+    cx = float(rx)
+    for _, cnt, col in segs:
+        if cnt <= 0:
+            continue
+        sw = max(2.0, (cnt / tot) * rw)
+        parts.append(f'<rect x="{cx:.2f}" y="52" width="{sw:.2f}" height="12" fill="{col}"/>')
+        cx += sw
+    parts.append("</g>")
 
-    gap = 12
-    panel_w = (width - 48 - gap * 2) / 3
-    panel_y = 50
-    panel_h = 186
-
-    parts.extend(
-        _draw_bar_panel(
-            analytics.daily_activity,
-            24,
-            panel_y,
-            panel_w,
-            panel_h,
-            "DAILY (30D)",
-            THEME["accent_pink"],
-            show_every=10,
-        )
-    )
-    parts.extend(
-        _draw_area_panel(
-            analytics.weekly_activity,
-            24 + panel_w + gap,
-            panel_y,
-            panel_w,
-            panel_h,
-            "WEEKLY (12W)",
-            THEME["accent_cyan"],
-            grad_id,
-        )
-    )
-    parts.extend(
-        _draw_yearly_panel(
-            analytics.monthly_activity,
-            analytics.yearly_activity,
-            24 + (panel_w + gap) * 2,
-            panel_y,
-            panel_w,
-            panel_h,
-        )
-    )
+    for idx, (lbl, cnt, col) in enumerate(segs):
+        col_i = idx % 2
+        row_i = idx // 2
+        lx = rx + col_i * 218
+        ly = 86 + row_i * 24
+        pct = (cnt / tot) * 100.0 if analytics.total_commits > 0 else 0.0
+        parts.append(f'<circle cx="{lx + 4}" cy="{ly - 3}" r="3.6" fill="{col}"/>')
+        parts.append(f'<text x="{lx + 13}" y="{ly}" font-family="{FONT_SANS}" font-size="9.2" fill="{THEME["text_secondary"]}">{_esc(lbl)}</text>')
+        parts.append(f'<text x="{lx + 200}" y="{ly}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.1" font-weight="700" fill="{THEME["text"]}">{cnt} ({pct:.0f}%)</text>')
 
     parts.append(
-        f'<text x="24" y="{height - 10}" font-family="{FONT_FAMILY}" font-size="9.5" fill="{THEME["subtle"]}">'
-        "Deduplicated commits attributed to author date in configured timezone · "
-        f"Ref date: {_esc(analytics.reference_date)}</text>"
+        f'<text x="{rx}" y="134" font-family="{FONT_MONO}" font-size="8.8" fill="{THEME["muted"]}">'
+        f"Committer: {analytics.commits_direct_committed} direct Git · {analytics.commits_web_flow_committed} GitHub web/API</text>"
     )
 
-    return _svg_shell(width, height, "Daily, Weekly and Yearly Activity", "\n".join(parts), grad_id)
+    # Bottom transparency strip
+    parts.append(
+        f'<rect x="24" y="148" width="{w - 48}" height="24" rx="6" fill="{THEME["bg_subtle"]}" stroke="{THEME["border"]}" stroke-width="0.9"/>'
+    )
+    parts.append(
+        f'<text x="36" y="164" font-family="{FONT_SANS}" font-size="8.8" fill="{THEME["muted"]}">'
+        f"{_esc(analytics.contributions_note)}</text>"
+    )
+    return _shell(w, h, "Engineering Consistency and Authorship Scope", "\n".join(parts), "co")
 
 
 def generate_all_svgs(analytics: UnifiedAnalytics) -> Dict[str, str]:
-    """Return mapping of SVG filename -> deterministic SVG XML string."""
+    """Generate the complete cohesive Midnight Aurora SVG asset suite."""
     return {
+        "hero.svg": render_hero(analytics),
+        "divider.svg": render_divider(),
         "stats-overview.svg": render_stats_overview(analytics),
         "heatmap.svg": render_heatmap(analytics),
-        "languages.svg": render_languages(analytics),
-        "streak-accounts.svg": render_streak_and_accounts(analytics),
-        "activity.svg": render_activity(analytics),
+        "activity-timeline.svg": render_activity_timeline(analytics),
+        "account-breakdown.svg": render_account_breakdown(analytics),
+        "repo-insights.svg": render_repo_insights(analytics),
+        "consistency.svg": render_consistency(analytics),
     }
 
 
