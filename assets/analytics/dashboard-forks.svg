@@ -1,46 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="174" viewBox="0 0 920 174" role="img" aria-label="Fork History and Contributions">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="176" viewBox="0 0 920 176" role="img" aria-label="Fork History and Contributions">
 <title>Fork History and Contributions</title>
 <defs>
-  <linearGradient id="ed_fk_accent" x1="0%" y1="0%" x2="100%" y2="0%">
-    <stop offset="0%" stop-color="#D47A59" stop-opacity="0.9"/>
-    <stop offset="55%" stop-color="#8FA684" stop-opacity="0.8"/>
-    <stop offset="100%" stop-color="#CAA464" stop-opacity="0.5"/>
+  <linearGradient id="ed_fk_accent" x1="0%" y1="0%" x2="200%" y2="0%">
+    <stop offset="0%" stop-color="#E07E5C"/>
+    <stop offset="35%" stop-color="#DEB162"/>
+    <stop offset="68%" stop-color="#8AB580"/>
+    <stop offset="100%" stop-color="#E07E5C"/>
+    <animate attributeName="x1" values="0%;-100%;0%" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="x2" values="200%;100%;200%" dur="10s" repeatCount="indefinite"/>
   </linearGradient>
   <linearGradient id="ed_fk_area" x1="0%" y1="0%" x2="0%" y2="100%">
-    <stop offset="0%" stop-color="#8FA684" stop-opacity="0.30"/>
-    <stop offset="100%" stop-color="#8FA684" stop-opacity="0.01"/>
+    <stop offset="0%" stop-color="#8AB580" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#8AB580" stop-opacity="0.01"/>
   </linearGradient>
   <linearGradient id="ed_fk_vbar" x1="0%" y1="0%" x2="0%" y2="100%">
-    <stop offset="0%" stop-color="#D47A59"/>
-    <stop offset="100%" stop-color="#CAA464" stop-opacity="0.72"/>
+    <stop offset="0%" stop-color="#E07E5C"/>
+    <stop offset="100%" stop-color="#DEB162" stop-opacity="0.78"/>
   </linearGradient>
 </defs>
-<rect x="0.75" y="0.75" width="918.5" height="172.5" rx="14" fill="#141311" stroke="#312D27" stroke-width="1.3"/>
-<rect x="24" y="0.75" width="872" height="2.2" rx="1.1" fill="url(#ed_fk_accent)"/>
-<text x="24" y="30" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif" font-size="13.8" font-weight="700" letter-spacing="0.3" fill="#F4F0E7">Fork History &amp; Contributions</text>
-<text x="896" y="30" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="9" fill="#726A5D">2 forked repos · 30 branches · 4 releases</text>
-<rect x="24" y="46" width="428" height="108" rx="12" fill="#1B1916" stroke="#CAA464" stroke-opacity="0.42" stroke-width="1"/>
-<text x="42" y="69" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="700" letter-spacing="0.8" fill="#CAA464">INHERITED UPSTREAM COMMITS</text>
-<rect x="304" y="57" width="132" height="18" rx="9" fill="#282014" stroke="#CAA464" stroke-opacity="0.4" stroke-width="0.9"/>
-<text x="370" y="69" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="7.4" font-weight="700" fill="#CAA464">NOT PERSONAL WORK</text>
-<text x="42" y="113" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="800" fill="#F4F0E7">90,632</text>
-<text x="210" y="94" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700" fill="#CAA464">90,629</text>
-<text x="274" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#9A9182">Main upstream fork</text>
-<text x="210" y="114" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="10.2" font-weight="700" fill="#CAA464">3</text>
-<text x="274" y="114" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#9A9182">Other upstream fork</text>
-<text x="42" y="139" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="8.6" fill="#726A5D">Inherited from parent repos — excluded from personal commit totals.</text>
-<rect x="468" y="46" width="428" height="108" rx="12" fill="#1B1916" stroke="#4B4339" stroke-width="1"/>
-<text x="486" y="69" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="8.6" font-weight="700" letter-spacing="0.8" fill="#D47A59">PERSONAL WORK &amp; COLLECTION TOTALS</text>
-<circle cx="490" cy="90.5" r="3" fill="#8FA684"/>
-<text x="501" y="94" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#8FA684">7</text>
-<text x="550" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#CFC8BA">My genuine commits inside the fork</text>
-<text x="878" y="94" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="8.3" fill="#9A9182">already in 374</text>
-<circle cx="490" cy="114.5" r="3" fill="#D47A59"/>
-<text x="501" y="118" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#D47A59">374</text>
-<text x="550" y="118" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#CFC8BA">My unique authored commits</text>
-<text x="878" y="118" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="8.3" fill="#9A9182">all 3 accounts</text>
-<circle cx="490" cy="138.5" r="3" fill="#7F9EB6"/>
-<text x="501" y="142" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="12.5" font-weight="800" fill="#7F9EB6">440</text>
-<text x="550" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#CFC8BA">All-branch unique commit SHAs</text>
-<text x="878" y="142" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', Consolas, 'Liberation Mono', monospace" font-size="8.3" fill="#9A9182">collected total</text>
+<rect x="0.75" y="0.75" width="918.5" height="174.5" rx="14" fill="#151412" stroke="#332F29" stroke-width="1.3"/>
+<rect x="24" y="0.75" width="872" height="2.6" rx="1.3" fill="url(#ed_fk_accent)"/>
+<text x="24" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="800" fill="#F5F1E8">Fork History &amp; Contributions</text>
+<text x="896" y="31" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" fill="#A39988">2 forked repos · 30 branches · 4 releases</text>
+<rect x="24" y="48" width="428" height="108" rx="12" fill="#1C1A17" stroke="#DEB162" stroke-opacity="0.48" stroke-width="1"/>
+<text x="42" y="71" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="8.9" font-weight="700" letter-spacing="0.7" fill="#DEB162">INHERITED UPSTREAM COMMITS</text>
+<rect x="304" y="59" width="132" height="18" rx="9" fill="#2A2114" stroke="#DEB162" stroke-opacity="0.42" stroke-width="0.9"/>
+<text x="370" y="71" text-anchor="middle" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="7.5" font-weight="700" fill="#DEB162">NOT PERSONAL WORK</text>
+<text x="42" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="800" fill="#F5F1E8">90,632</text>
+<text x="210" y="96" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#DEB162">90,629</text>
+<text x="274" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" fill="#A39988">Main upstream fork</text>
+<text x="210" y="117" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.8" font-weight="700" fill="#DEB162">3</text>
+<text x="274" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.2" fill="#A39988">Other upstream fork</text>
+<text x="42" y="141" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#786F61">Inherited from parent repos — excluded from personal commit totals.</text>
+<rect x="468" y="48" width="428" height="108" rx="12" fill="#1C1A17" stroke="#4E463C" stroke-width="1"/>
+<text x="486" y="71" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="8.9" font-weight="700" letter-spacing="0.7" fill="#E07E5C">PERSONAL WORK &amp; COLLECTION TOTALS</text>
+<circle cx="490" cy="92.5" r="3.2" fill="#8AB580"/>
+<text x="501" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" fill="#8AB580">7</text>
+<text x="550" y="96" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.3" fill="#D5CEC0">My genuine commits inside the fork</text>
+<text x="878" y="96" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#A39988">already in 374</text>
+<circle cx="490" cy="116.5" r="3.2" fill="#E07E5C"/>
+<text x="501" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" fill="#E07E5C">374</text>
+<text x="550" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.3" fill="#D5CEC0">My unique authored commits</text>
+<text x="878" y="120" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#A39988">all 3 accounts</text>
+<circle cx="490" cy="140.5" r="3.2" fill="#73A2C7"/>
+<text x="501" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="800" fill="#73A2C7">441</text>
+<text x="550" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.3" fill="#D5CEC0">All-branch unique commit SHAs</text>
+<text x="878" y="144" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.2" fill="#A39988">collected total</text>
 </svg>
