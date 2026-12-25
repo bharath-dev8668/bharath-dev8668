@@ -1,122 +1,102 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:09001F,25:32106B,55:5B21B6,80:087EBD,100:00D4FF&text=BHARATH%20THOMMANDRU&fontSize=43&fontColor=FFFFFF&fontAlignY=38&desc=FOUNDER%20%7C%20FULL-STACK%20DEVELOPER%20%7C%20BUILDER&descSize=15&descAlignY=58&animation=fadeIn" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/hero-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/hero-light.svg?v=1" />
+    <img src="./assets/portfolio/hero-dark.svg?v=1" width="100%" alt="Bharath Thommandru — Independent Software Founder and Full-Stack Developer" />
+  </picture>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2500&pause=900&color=00D4FF&center=true&vCenter=true&width=750&lines=I+turn+ideas+into+working+products.;Building+SaaS+%7C+AI+%7C+Automation.;Full-Stack+Development+%7C+Software+Engineering.;Learn.+Build.+Ship.+Repeat." alt="Typing introduction"/>
+  <br/><br/>
+
+  <a href="https://bharaththommandru.is-a.dev/"><b>Portfolio</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/bharath-thommandru"><b>LinkedIn</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="mailto:bharathtommandru1@gmail.com"><b>Email</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/bharath-dev8668"><b>GitHub</b></a>
+
+</div>
 
 <br/>
 
-<a href="https://bharaththommandru.is-a.dev/"><img src="https://img.shields.io/badge/PORTFOLIO-7C3AED?style=for-the-badge&logo=vercel&logoColor=white"/></a>
-<a href="https://www.linkedin.com/in/bharath-thommandru"><img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-<a href="mailto:bharathtommandru1@gmail.com"><img src="https://img.shields.io/badge/EMAIL-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-<a href="https://github.com/bharath-dev8668"><img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
+  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+</picture>
 
-</div>
+<br/>
 
----
+## About Me
 
-<h2 align="center">⚡ THE PERSON BEHIND THE CODE</h2>
+<img align="right" width="300" src="./assets/analytics/profile-summary.svg?v=1" alt="Unified GitHub Stats across 3 Accounts" />
 
-<img align="right" width="300" src="./assets/analytics/profile-summary.svg" alt="Unified GitHub Stats across 3 Accounts" />
+I'm **Bharath Thommandru**, an independent software founder and full-stack developer from India.
 
-I'm **Bharath Thommandru**, a Computer Science Engineering student, independent software founder, and full-stack developer from India.
+I build software that solves practical problems — from SaaS platforms and web applications to local-first Windows desktop tools and AI-powered automation workflows. I learn best by building, experimenting, and shipping real products.
 
-I enjoy building software that solves practical problems — from SaaS platforms and web applications to Windows desktop tools and AI-powered workflows.
-
-I believe the best way to learn software engineering is to build, experiment, solve real problems, and keep improving.
-
-- 🚀 Founder & Lead Developer of **CVFolioX**
-- 💻 Founder & Developer of **ClipoTxt**
-- 🧠 Exploring AI integrations and intelligent automation
-- ⚙️ Interested in backend architecture and full-stack systems
-- 🎓 B.Tech Computer Science & Engineering
-- 🌱 Continuously improving Python, Java and DSA
+- **Founder & Lead Developer** of [CVFolioX](https://www.cvfoliox.in/)
+- **Founder & Developer** of [ClipoTxt](https://clipotxt.pages.dev/)
+- Focused on **full-stack architecture**, **AI integrations**, and **workflow automation**
+- Continuously sharpening **Python**, **Java**, and **Data Structures & Algorithms**
 
 <br clear="right"/>
 
-<h2 align="center">🧭 MY DEVELOPMENT JOURNEY</h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
+  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+</picture>
+
+<br/>
+
+## Animated Technology Stack
 
 <div align="center">
-
-| Area | Focus |
-|:---:|:---|
-| 🎓 Education | B.Tech CSE · 2023–2027 |
-| 🚀 Product Building | SaaS, desktop applications and web platforms |
-| 🧩 Engineering | Full-stack development, APIs and databases |
-| 🤖 Exploration | AI integrations, OCR and automation |
-| 📚 Continuous Learning | Python, Java, DSA and software engineering |
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/tech-orbit-dark.svg?v=1" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/tech-orbit-light.svg?v=1" />
+    <img src="./assets/portfolio/tech-orbit-dark.svg?v=1" width="100%" alt="Animated Technology Stack Orbit — Languages, Frontend, Backend, AI and Tooling" />
+  </picture>
 </div>
 
----
+<br/>
 
-<h2 align="center">🚀 PRODUCTS & PROJECTS</h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
+  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+</picture>
 
-<div align="center">
+<br/>
 
-<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:7C3AED,50:06B6D4,100:EC4899" width="100%"/>
-
-</div>
+## Featured Projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-<h3 align="center">🌐 CVFolioX</h3>
+### [CVFolioX](https://www.cvfoliox.in/) &nbsp;<sub>`Founder & Lead Developer`</sub>
 
-<div align="center">
+AI-powered resume and portfolio platform transforming resumes into customizable React portfolio websites.
 
-<a href="https://www.cvfoliox.in/">
-<img src="https://img.shields.io/badge/EXPLORE-CVFOLIOX-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white"/>
-</a>
-
-</div>
-
-**Founder & Lead Developer**
-
-An AI-powered resume and portfolio platform that helps users transform their resumes into professional portfolio websites.
-
-**Highlights**
-
-- ATS-friendly resume builder
-- Resume parsing and processing
-- Portfolio generation
-- Customizable React-based themes
-- Personalized portfolio URLs
+- ATS-friendly resume builder & parsing
+- Customizable themes & personalized URLs
 - Downloadable portfolio source code
-
-**Technology**
 
 `React` `Vite` `Node.js` `Express` `Supabase`
 
 </td>
 <td width="50%" valign="top">
 
-<h3 align="center">📋 ClipoTxt</h3>
+### [ClipoTxt](https://clipotxt.pages.dev/) &nbsp;<sub>`Founder & Developer`</sub>
 
-<div align="center">
+Local-first Windows application turning screenshots into structured Markdown text with local OCR.
 
-<a href="https://clipotxt.pages.dev/">
-<img src="https://img.shields.io/badge/EXPLORE-CLIPOTXT-06B6D4?style=for-the-badge&logo=windows&logoColor=white"/>
-</a>
-
-</div>
-
-**Founder & Developer**
-
-A local-first Windows application that turns screenshots into structured text using OCR.
-
-**Highlights**
-
-- Automatic screenshot detection
-- Local OCR processing
-- RapidOCR and ONNX Runtime
-- Structured Markdown output
-- Clipboard automation
-- Local capture history
-- Search and export functionality
-
-**Technology**
+- Automatic screenshot detection & local OCR
+- Structured Markdown & clipboard automation
+- Local capture history, search & export
 
 `Python` `PySide6` `RapidOCR` `ONNX Runtime`
 
@@ -125,57 +105,26 @@ A local-first Windows application that turns screenshots into structured text us
 <tr>
 <td width="50%" valign="top">
 
-<h3 align="center">🎓 JNTUK Smart Calculator</h3>
+### [JNTUK Smart Calculator](https://jntuk-smartcalc.vercel.app/)
 
-<div align="center">
+Academic performance platform designed for JNTUK students.
 
-<a href="https://jntuk-smartcalc.vercel.app/">
-<img src="https://img.shields.io/badge/EXPLORE-SMARTCALC-16A34A?style=for-the-badge&logo=googlechrome&logoColor=white"/>
-</a>
-
-</div>
-
-An academic performance platform designed for JNTUK students.
-
-**Highlights**
-
-- Regulation-based SGPA and CGPA
-- Academic performance dashboard
-- Backlog tracking
-- Credit completion analysis
-- OCR-based marks memo analysis
-- PDF report generation
-- Semester-wise progress visualization
-
-**Technology**
+- Regulation-based SGPA/CGPA & credit tracking
+- Backlog tracking & semester progress views
+- OCR marks memo analysis & PDF reports
 
 `Java` `Spring Boot` `PostgreSQL` `React` `JWT`
 
 </td>
 <td width="50%" valign="top">
 
-<h3 align="center">🤖 KORDEX AI</h3>
+### [KORDEX AI](https://kordex-ai.vercel.app/)
 
-<div align="center">
+AI-powered developer assistant for coding and problem-solving workflows.
 
-<a href="https://kordex-ai.vercel.app/">
-<img src="https://img.shields.io/badge/EXPLORE-KORDEX%20AI-EC4899?style=for-the-badge&logo=openai&logoColor=white"/>
-</a>
-
-</div>
-
-An AI-powered developer assistant built to support coding and problem-solving workflows.
-
-**Highlights**
-
-- AI coding assistance
-- Code explanations
-- Debugging and error analysis
-- Code optimization
-- PDF document understanding
-- Image analysis
-
-**Technology**
+- Code explanations, debugging & optimization
+- Error analysis across developer tasks
+- PDF document understanding & image analysis
 
 `Next.js` `React` `TypeScript` `Groq API`
 
@@ -184,143 +133,32 @@ An AI-powered developer assistant built to support coding and problem-solving wo
 <tr>
 <td width="50%" valign="top">
 
-<h3 align="center">🏗️ FindTheBuilders</h3>
-
-<div align="center">
-
-<a href="https://findthebuilders.pages.dev/">
-<img src="https://img.shields.io/badge/EXPLORE-FINDTHEBUILDERS-F59E0B?style=for-the-badge&logo=googlechrome&logoColor=white"/>
-</a>
-
-</div>
+### [FindTheBuilders](https://findthebuilders.pages.dev/)
 
 A web project focused on connecting people with builders.
 
 </td>
 <td width="50%" valign="top">
 
-<h3 align="center">🏎️ F1 Portfolio</h3>
+### [F1 Portfolio](https://f1portifolioweb.vercel.app/)
 
-<div align="center">
-
-<a href="https://f1portifolioweb.vercel.app/">
-<img src="https://img.shields.io/badge/EXPLORE-F1%20PORTFOLIO-EF4444?style=for-the-badge&logo=formula1&logoColor=white"/>
-</a>
-
-</div>
-
-An independent cinematic Formula 1 driver portfolio concept featuring immersive visuals, interactive motion and a racing-inspired interface.
+Independent cinematic Formula 1 driver portfolio concept featuring interactive motion and a racing-inspired interface.
 
 </td>
 </tr>
 </table>
 
----
+<br/>
 
-<h2 align="center">💻 TECHNOLOGY UNIVERSE</h2>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
+  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+</picture>
 
-<h3 align="center">Languages</h3>
+<br/>
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,java,c,cpp,javascript,typescript&theme=dark" />
-
-</div>
-
-<h3 align="center">Frontend Development</h3>
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=react,nextjs,html,css,tailwind&theme=dark" />
-
-</div>
-
-<h3 align="center">Backend Development</h3>
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=nodejs,express,spring,fastapi&theme=dark" />
-
-</div>
-
-<h3 align="center">Databases & Infrastructure</h3>
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=postgres,supabase,docker,git,github,vercel&theme=dark" />
-
-</div>
-
-<h3 align="center">AI & Automation</h3>
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/AI%20Integrations-7C3AED?style=for-the-badge&logo=openai&logoColor=white"/>
-<img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white"/>
-<img src="https://img.shields.io/badge/REST%20APIs-0891B2?style=for-the-badge&logo=fastapi&logoColor=white"/>
-
-</div>
-
----
-
-<h2 align="center">🧠 ENGINEERING INTERESTS</h2>
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/FULL--STACK%20DEVELOPMENT-7C3AED?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/SOFTWARE%20ENGINEERING-2563EB?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/AI%20INTEGRATION-0891B2?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/WORKFLOW%20AUTOMATION-DB2777?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/DESKTOP%20APPLICATIONS-16A34A?style=for-the-badge"/>
-<img src="https://img.shields.io/badge/DATA%20STRUCTURES%20%26%20ALGORITHMS-F59E0B?style=for-the-badge"/>
-
-</div>
-
----
-
-<h2 align="center">🎓 EDUCATION & EXPERIENCE</h2>
-
-### Sai Tirumala NVR Engineering College
-
-**Bachelor of Technology — Computer Science and Engineering**
-
-`August 2023 – May 2027`
-
-Currently developing practical skills in software engineering, programming, full-stack development and AI-powered applications.
-
-### SL IT Solutions
-
-**Python Full Stack Development Intern**
-
-`May 2026 – June 2026`
-
-Completed a Python Full Stack Development Internship with practical exposure to:
-
-- Python programming
-- Frontend and backend development
-- REST API development and integration
-- Database management
-- Git and version control
-- Debugging and problem-solving
-
-<kbd>Excellent Performance Rating</kbd>
-
----
-
-<h2 align="center">🏅 CERTIFICATIONS</h2>
-
-<div align="center">
-
-| Certification | Organization | Date |
-|:---|:---|:---:|
-| Artificial Intelligence Mastery | Beep Learning | June 2026 |
-| n8n Course: No Code AI Agent Builder | Simplilearn | June 2026 |
-
-</div>
-
----
-
-<h2 align="center">📊 GITHUB ANALYTICS</h2>
+## Unified GitHub Analytics
 
 <!-- UNIFIED-ANALYTICS:START -->
 
@@ -346,70 +184,42 @@ Completed a Python Full Stack Development Internship with practical exposure to:
 
 <!-- UNIFIED-ANALYTICS:END -->
 
----
+<br/>
 
-<h2 align="center">🎬 BEYOND SOFTWARE</h2>
-
-<div align="center">
-
-<table>
-<tr>
-<td align="center" width="50%">
-
-<h3>⚔️ Concept Clarity</h3>
-
-Programming concepts, Python comparisons and bite-sized learning content.
-
-<a href="https://www.instagram.com/conc.eptclarity/">
-<img src="https://img.shields.io/badge/FOLLOW%20ON%20INSTAGRAM-E1306C?style=for-the-badge&logo=instagram&logoColor=white"/>
-</a>
-
-</td>
-<td align="center" width="50%">
-
-<h3>🎥 Setup Simplified</h3>
-
-Exploring GitHub repositories, AI tools and practical technology tutorials.
-
-<a href="https://www.youtube.com/@setupsimplified-01">
-<img src="https://img.shields.io/badge/SUBSCRIBE%20ON%20YOUTUBE-FF0000?style=for-the-badge&logo=youtube&logoColor=white"/>
-</a>
-
-</td>
-</tr>
-</table>
-
-</div>
-
----
-
-<h2 align="center">🤝 LET'S CONNECT</h2>
-
-<div align="center">
-
-Whether it's software engineering, building products, AI integrations, or sharing ideas, I'm always interested in meaningful conversations and opportunities to learn.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
+  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+</picture>
 
 <br/>
 
-<a href="https://bharaththommandru.is-a.dev/">
-<img src="https://img.shields.io/badge/WEBSITE-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white"/>
-</a>
-<a href="https://github.com/bharath-dev8668">
-<img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-<a href="https://www.linkedin.com/in/bharath-thommandru">
-<img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
-</a>
-<a href="mailto:bharathtommandru1@gmail.com">
-<img src="https://img.shields.io/badge/EMAIL-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
-</a>
+## Connect & Elsewhere
+
+<div align="center">
+
+Whether it's software engineering, building products, AI integrations, or sharing ideas, I'm always open to thoughtful conversations.
+
+<br/>
+
+<a href="https://bharaththommandru.is-a.dev/"><b>Portfolio</b></a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="https://github.com/bharath-dev8668"><b>GitHub</b></a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="https://www.linkedin.com/in/bharath-thommandru"><b>LinkedIn</b></a>
+&nbsp;&nbsp;·&nbsp;&nbsp;
+<a href="mailto:bharathtommandru1@gmail.com"><b>Email</b></a>
+
+<br/>
+
+<sub>Also sharing dev content on <a href="https://www.instagram.com/conc.eptclarity/">Concept Clarity (Instagram)</a> and <a href="https://www.youtube.com/@setupsimplified-01">Setup Simplified (YouTube)</a>.</sub>
 
 <br/><br/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D4FF,35:087EBD,70:5B21B6,100:09001F&height=160&section=footer&animation=fadeIn" width="100%"/>
-
-<h3>⚡ LEARN · BUILD · SHIP · REPEAT</h3>
-
-<sub>Designed and built by Bharath Thommandru</sub>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/footer-dark.svg?v=1" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/footer-light.svg?v=1" />
+  <img src="./assets/portfolio/footer-dark.svg?v=1" width="100%" alt="Learn Build Ship Repeat — Designed and built by Bharath Thommandru" />
+</picture>
 
 </div>
