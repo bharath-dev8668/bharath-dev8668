@@ -24,7 +24,7 @@
 <rect x="20" y="0.75" width="880" height="2.4" rx="1.2" fill="url(#bento_act_accent)"/>
 <text x="24" y="30" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="800" letter-spacing="1.2" fill="#9D84FF">CONTRIBUTION HEATMAP</text>
 <text x="206" y="30" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#8B98A9">2025-12-21 → 2026-12-25</text>
-<text x="896" y="30" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="700" fill="#26E3F0">434 unique commits</text>
+<text x="896" y="30" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="700" fill="#26E3F0">437 unique commits</text>
 <text x="48" y="82.0" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#8B98A9">Mon</text>
 <text x="48" y="113.6" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#8B98A9">Wed</text>
 <text x="48" y="145.2" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#8B98A9">Fri</text>
@@ -410,7 +410,7 @@
 <rect x="877.6" y="87.6" width="13.1" height="13.1" rx="2.8" fill="#2B1E5C"><title>2026-12-22: 1 commit</title></rect>
 <rect x="877.6" y="103.4" width="13.1" height="13.1" rx="2.8" fill="#161E2C"><title>2026-12-23: 0 commits</title></rect>
 <rect x="877.6" y="119.2" width="13.1" height="13.1" rx="2.8" fill="#5B34C9"><title>2026-12-24: 10 commits</title></rect>
-<rect x="877.6" y="135.0" width="13.1" height="13.1" rx="2.8" fill="#2B1E5C"><title>2026-12-25: 1 commit</title></rect>
+<rect x="877.6" y="135.0" width="13.1" height="13.1" rx="2.8" fill="#2B1E5C"><title>2026-12-25: 4 commits</title></rect>
 <text x="775" y="177" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.5" fill="#5B6878">Less</text>
 <rect x="799" y="169" width="9" height="9" rx="2" fill="#161E2C"/>
 <rect x="810" y="169" width="9" height="9" rx="2" fill="#2B1E5C"/>
@@ -421,7 +421,7 @@
 <text x="56" y="177" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.8" fill="#8B98A9">Peak: Sep 2026 (98)  ·  91 active days</text>
 <rect x="24" y="188" width="456" height="84" rx="10" fill="#111824" stroke="#1F2A3C" stroke-width="1"/>
 <text x="36" y="205" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="700" letter-spacing="0.8" fill="#8B98A9">MONTHLY (12M)</text>
-<text x="468" y="205" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.8" font-weight="700" fill="#9D84FF">434 · pk 98</text>
+<text x="468" y="205" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.8" font-weight="700" fill="#9D84FF">437 · pk 98</text>
 <rect x="42.84" y="252.50" width="22.32" height="1.50" rx="2.5" fill="#161E2C"><title>2026-01: 0</title></rect>
 <text x="54.0" y="266" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.6" fill="#5B6878">Jan</text>
 <rect x="78.84" y="249.51" width="22.32" height="4.49" rx="2.5" fill="url(#bento_act_vbar)"><title>2026-02: 11</title></rect>
@@ -439,14 +439,14 @@
 <rect x="366.84" y="228.29" width="22.32" height="25.71" rx="2.5" fill="url(#bento_act_vbar)"><title>2026-10: 63</title></rect>
 <rect x="402.84" y="231.96" width="22.32" height="22.04" rx="2.5" fill="url(#bento_act_vbar)"><title>2026-11: 54</title></rect>
 <text x="414.0" y="266" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.6" fill="#5B6878">Nov</text>
-<rect x="438.84" y="248.69" width="22.32" height="5.31" rx="2.5" fill="url(#bento_act_vbar)"><title>2026-12: 13</title></rect>
+<rect x="438.84" y="247.47" width="22.32" height="6.53" rx="2.5" fill="url(#bento_act_vbar)"><title>2026-12: 16</title></rect>
 <text x="450.0" y="266" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.6" fill="#5B6878">Dec</text>
 <rect x="496" y="188" width="400" height="84" rx="10" fill="#111824" stroke="#1F2A3C" stroke-width="1"/>
 <text x="508" y="205" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.8" font-weight="700" letter-spacing="0.8" fill="#8B98A9">WEEKLY (12W)  &amp;  YEARLY</text>
-<text x="884" y="205" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.8" font-weight="700" fill="#26E3F0">2026: 434</text>
+<text x="884" y="205" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="8.8" font-weight="700" fill="#26E3F0">2026: 437</text>
 <line x1="510" y1="253" x2="882" y2="253" stroke="#1F2A3C" stroke-width="1"/>
-<path d="M510.00,246.67 L543.82,215.00 L577.64,244.86 L611.45,242.14 L645.27,238.52 L679.09,243.95 L712.91,244.86 L746.73,246.67 L780.55,253.00 L814.36,252.10 L848.18,253.00 L882.00,242.14 L882.00,253.00 L510.00,253.00 Z" fill="url(#bento_act_area)"/>
-<path d="M510.00,246.67 L543.82,215.00 L577.64,244.86 L611.45,242.14 L645.27,238.52 L679.09,243.95 L712.91,244.86 L746.73,246.67 L780.55,253.00 L814.36,252.10 L848.18,253.00 L882.00,242.14" fill="none" stroke="#26E3F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510.00,246.67 L543.82,215.00 L577.64,244.86 L611.45,242.14 L645.27,238.52 L679.09,243.95 L712.91,244.86 L746.73,246.67 L780.55,253.00 L814.36,252.10 L848.18,253.00 L882.00,239.43 L882.00,253.00 L510.00,253.00 Z" fill="url(#bento_act_area)"/>
+<path d="M510.00,246.67 L543.82,215.00 L577.64,244.86 L611.45,242.14 L645.27,238.52 L679.09,243.95 L712.91,244.86 L746.73,246.67 L780.55,253.00 L814.36,252.10 L848.18,253.00 L882.00,239.43" fill="none" stroke="#26E3F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="510.00" cy="246.67" r="2.5" fill="#26E3F0"><title>2026-W41: 7</title></circle>
 <circle cx="543.82" cy="215.00" r="2.5" fill="#F472B6"><title>2026-W42: 42</title></circle>
 <circle cx="577.64" cy="244.86" r="2.5" fill="#26E3F0"><title>2026-W43: 9</title></circle>
@@ -458,7 +458,7 @@
 <circle cx="780.55" cy="253.00" r="2.5" fill="#26E3F0"><title>2026-W49: 0</title></circle>
 <circle cx="814.36" cy="252.10" r="2.5" fill="#26E3F0"><title>2026-W50: 1</title></circle>
 <circle cx="848.18" cy="253.00" r="2.5" fill="#26E3F0"><title>2026-W51: 0</title></circle>
-<circle cx="882.00" cy="242.14" r="2.5" fill="#26E3F0"><title>2026-W52: 12</title></circle>
+<circle cx="882.00" cy="239.43" r="2.5" fill="#26E3F0"><title>2026-W52: 15</title></circle>
 <text x="510" y="265" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.6" fill="#5B6878">Oct 5</text>
 <text x="882" y="265" text-anchor="end" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="7.6" fill="#5B6878">Dec 21</text>
 </svg>
