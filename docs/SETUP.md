@@ -51,6 +51,7 @@ Every run executes both an **in-memory** and **post-write** privacy scan (`analy
 
 | File | Size | Purpose |
 |---|---|---|
+| `assets/analytics/profile-summary.svg` | `300 × 228` | Compact top summary card (same collector single source of truth) |
 | `assets/analytics/dashboard-overview.svg` | `920 × 248` | Hero metrics (My Unique Commits vs Native Contributions) & 6 KPI tiles |
 | `assets/analytics/dashboard-forks.svg` | `920 × 174` | Dedicated Fork History & Contributions (inherited upstream vs personal work) |
 | `assets/analytics/dashboard-activity.svg` | `920 × 286` | 53-week commit heatmap + monthly (12m) & weekly (12w) / yearly trends |

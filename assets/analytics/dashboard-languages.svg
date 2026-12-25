@@ -25,31 +25,31 @@
 <text x="20" y="31" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="11.8" font-weight="800" letter-spacing="1.2" fill="#9D84FF">LANGUAGES &amp; CODEBASE</text>
 <text x="432" y="31" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.2" fill="#26E3F0">11.9 MB</text>
 <circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#161E2C" stroke-width="17"/>
-<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#3178c6" stroke-width="17" stroke-dasharray="158.68 376.99" stroke-dashoffset="-0.00" transform="rotate(-90 104.0 136.0)"><title>TypeScript: 42.5%</title></circle>
-<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#f1e05a" stroke-width="17" stroke-dasharray="123.88 376.99" stroke-dashoffset="-160.18" transform="rotate(-90 104.0 136.0)"><title>JavaScript: 33.3%</title></circle>
-<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#3572A5" stroke-width="17" stroke-dasharray="34.99 376.99" stroke-dashoffset="-285.56" transform="rotate(-90 104.0 136.0)"><title>Python: 9.7%</title></circle>
-<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#e34c26" stroke-width="17" stroke-dasharray="24.13 376.99" stroke-dashoffset="-322.05" transform="rotate(-90 104.0 136.0)"><title>HTML: 6.8%</title></circle>
-<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#663399" stroke-width="17" stroke-dasharray="14.47 376.99" stroke-dashoffset="-347.68" transform="rotate(-90 104.0 136.0)"><title>CSS: 4.2%</title></circle>
-<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#44a51c" stroke-width="17" stroke-dasharray="4.34 376.99" stroke-dashoffset="-363.65" transform="rotate(-90 104.0 136.0)"><title>QML: 1.6%</title></circle>
-<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#336790" stroke-width="17" stroke-dasharray="1.21 376.99" stroke-dashoffset="-369.49" transform="rotate(-90 104.0 136.0)"><title>PLpgSQL: 0.7%</title></circle>
-<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#64748B" stroke-width="17" stroke-dasharray="3.30 376.99" stroke-dashoffset="-372.19" transform="rotate(-90 104.0 136.0)"><title>Other: 1.3%</title></circle>
+<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#3178c6" stroke-width="17" stroke-dasharray="158.09 376.99" stroke-dashoffset="-0.00" transform="rotate(-90 104.0 136.0)"><title>TypeScript: 42.3%</title></circle>
+<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#f1e05a" stroke-width="17" stroke-dasharray="123.42 376.99" stroke-dashoffset="-159.59" transform="rotate(-90 104.0 136.0)"><title>JavaScript: 33.1%</title></circle>
+<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#3572A5" stroke-width="17" stroke-dasharray="36.24 376.99" stroke-dashoffset="-284.51" transform="rotate(-90 104.0 136.0)"><title>Python: 10.0%</title></circle>
+<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#e34c26" stroke-width="17" stroke-dasharray="24.04 376.99" stroke-dashoffset="-322.25" transform="rotate(-90 104.0 136.0)"><title>HTML: 6.8%</title></circle>
+<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#663399" stroke-width="17" stroke-dasharray="14.41 376.99" stroke-dashoffset="-347.79" transform="rotate(-90 104.0 136.0)"><title>CSS: 4.2%</title></circle>
+<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#44a51c" stroke-width="17" stroke-dasharray="4.32 376.99" stroke-dashoffset="-363.70" transform="rotate(-90 104.0 136.0)"><title>QML: 1.5%</title></circle>
+<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#336790" stroke-width="17" stroke-dasharray="1.20 376.99" stroke-dashoffset="-369.51" transform="rotate(-90 104.0 136.0)"><title>PLpgSQL: 0.7%</title></circle>
+<circle cx="104.0" cy="136.0" r="60.0" fill="none" stroke="#64748B" stroke-width="17" stroke-dasharray="3.28 376.99" stroke-dashoffset="-372.21" transform="rotate(-90 104.0 136.0)"><title>Other: 1.3%</title></circle>
 <text x="104.0" y="132.0" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="15.5" font-weight="800" fill="#F0F6FC">8</text>
 <text x="104.0" y="150.0" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.6" font-weight="600" fill="#8B98A9">languages</text>
 <circle cx="200" cy="59" r="3.8" fill="#3178c6"/>
 <text x="211" y="62" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#F0F6FC">TypeScript</text>
-<text x="430" y="62" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">42.5%</text>
+<text x="430" y="62" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">42.3%</text>
 <rect x="211" y="66" width="215" height="3.2" rx="1.6" fill="#161E2C"/>
-<rect x="211" y="66" width="91.4" height="3.2" rx="1.6" fill="#3178c6"/>
+<rect x="211" y="66" width="91.0" height="3.2" rx="1.6" fill="#3178c6"/>
 <circle cx="200" cy="82" r="3.8" fill="#f1e05a"/>
 <text x="211" y="85" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#F0F6FC">JavaScript</text>
-<text x="430" y="85" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">33.3%</text>
+<text x="430" y="85" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">33.1%</text>
 <rect x="211" y="89" width="215" height="3.2" rx="1.6" fill="#161E2C"/>
-<rect x="211" y="89" width="71.5" height="3.2" rx="1.6" fill="#f1e05a"/>
+<rect x="211" y="89" width="71.3" height="3.2" rx="1.6" fill="#f1e05a"/>
 <circle cx="200" cy="105" r="3.8" fill="#3572A5"/>
 <text x="211" y="108" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#F0F6FC">Python</text>
-<text x="430" y="108" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">9.7%</text>
+<text x="430" y="108" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">10.0%</text>
 <rect x="211" y="112" width="215" height="3.2" rx="1.6" fill="#161E2C"/>
-<rect x="211" y="112" width="20.8" height="3.2" rx="1.6" fill="#3572A5"/>
+<rect x="211" y="112" width="21.5" height="3.2" rx="1.6" fill="#3572A5"/>
 <circle cx="200" cy="128" r="3.8" fill="#e34c26"/>
 <text x="211" y="131" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#F0F6FC">HTML</text>
 <text x="430" y="131" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">6.8%</text>
@@ -62,7 +62,7 @@
 <rect x="211" y="158" width="9.1" height="3.2" rx="1.6" fill="#663399"/>
 <circle cx="200" cy="174" r="3.8" fill="#44a51c"/>
 <text x="211" y="177" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" fill="#F0F6FC">QML</text>
-<text x="430" y="177" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">1.6%</text>
+<text x="430" y="177" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.5" fill="#C9D1D9">1.5%</text>
 <rect x="211" y="181" width="215" height="3.2" rx="1.6" fill="#161E2C"/>
 <rect x="211" y="181" width="3.3" height="3.2" rx="1.6" fill="#44a51c"/>
 <circle cx="200" cy="197" r="3.8" fill="#336790"/>

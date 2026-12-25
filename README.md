@@ -11,17 +11,13 @@
 <a href="mailto:bharathtommandru1@gmail.com"><img src="https://img.shields.io/badge/EMAIL-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
 <a href="https://github.com/bharath-dev8668"><img src="https://img.shields.io/badge/GITHUB-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
 
-<br/><br/>
-
-<img src="https://komarev.com/ghpvc/?username=bharath-dev8668&label=PROFILE%20VIEWS&color=7C3AED&style=for-the-badge" alt="Profile views"/>
-
 </div>
 
 ---
 
 <h2 align="center">⚡ THE PERSON BEHIND THE CODE</h2>
 
-<img align="right" width="290" src="https://github-readme-stats.vercel.app/api?username=bharath-dev8668&show_icons=true&hide_border=true&bg_color=0D1117&title_color=A78BFA&text_color=C9D1D9&icon_color=38BDF8&rank_icon=github" />
+<img align="right" width="300" src="./assets/analytics/profile-summary.svg" alt="Unified GitHub Stats across 3 Accounts" />
 
 I'm **Bharath Thommandru**, a Computer Science Engineering student, independent software founder, and full-stack developer from India.
 

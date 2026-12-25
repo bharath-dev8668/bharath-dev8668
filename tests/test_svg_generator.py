@@ -110,6 +110,7 @@ class TestSVGGenerator(unittest.TestCase):
 
         svgs = generate_all_svgs(analytics)
         expected = {
+            "profile-summary.svg",
             "dashboard-overview.svg",
             "dashboard-forks.svg",
             "dashboard-activity.svg",
@@ -136,6 +137,14 @@ class TestSVGGenerator(unittest.TestCase):
         self.assertIn("0*", svgs["dashboard-accounts.svg"])
         self.assertIn("Python", svgs["dashboard-languages.svg"])
         self.assertIn("TypeScript", svgs["dashboard-languages.svg"])
+        # Single source of truth: top profile-summary card must match exact combined totals
+        summary_svg = svgs["profile-summary.svg"]
+        self.assertIn("UNIFIED STATS", summary_svg)
+        self.assertIn(f">{analytics.commits_self_authored:,}<", summary_svg)
+        self.assertIn(f">{analytics.total_repos_non_fork:,}<", summary_svg)
+        self.assertIn(f">{analytics.total_stars:,}<", summary_svg)
+        self.assertIn(f">{analytics.total_prs:,}<", summary_svg)
+        self.assertIn(f">{analytics.prs_merged:,}<", summary_svg)
 
 
 if __name__ == "__main__":

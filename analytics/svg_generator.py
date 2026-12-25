@@ -445,9 +445,56 @@ def render_languages(analytics: UnifiedAnalytics) -> str:
     return _shell(w, h, "Programming Language Distribution", "\n".join(parts), "bento_lang")
 
 
+def render_profile_summary(analytics: UnifiedAnalytics) -> str:
+    """Compact right-floating card (300×228) for THE PERSON BEHIND THE CODE.
+
+    Generated directly from the exact same `UnifiedAnalytics` payload as the
+    main GitHub Analytics dashboard (single source of truth).
+    """
+    w, h = 300, 228
+    gid = "bento_sum"
+    is_ok = analytics.overall_status == "ok"
+    pill_txt = f"{analytics.accounts_ok}/{analytics.accounts_total} OK" if is_ok else (
+        f"{analytics.accounts_ok}/{analytics.accounts_total}" if analytics.overall_status == "partial" else "N/A"
+    )
+    pill_fg = PAL["mint"] if is_ok else (PAL["amber"] if analytics.overall_status == "partial" else PAL["err"])
+    pill_bg = "#08241C" if is_ok else ("#261B06" if analytics.overall_status == "partial" else "#2A1014")
+
+    parts: List[str] = [
+        f'<text x="18" y="29" font-family="{FONT_SANS}" font-size="11" font-weight="800" letter-spacing="1.1" fill="{PAL["iris"]}">UNIFIED STATS</text>',
+        f'<rect x="{w - 18 - 54}" y="15" width="54" height="19" rx="9.5" fill="{pill_bg}" stroke="{pill_fg}" stroke-opacity="0.4" stroke-width="1"/>',
+        f'<circle cx="{w - 18 - 44}" cy="24.5" r="2.5" fill="{pill_fg}"/>',
+        f'<text x="{w - 18 - 37}" y="27.8" font-family="{FONT_MONO}" font-size="8.2" font-weight="700" fill="{pill_fg}">{_esc(pill_txt)}</text>',
+        f'<line x1="18" y1="42" x2="{w - 18}" y2="42" stroke="{PAL["border"]}" stroke-width="1"/>',
+    ]
+
+    rows = [
+        ("Unique Authored Commits", _fmt(analytics.commits_self_authored), PAL["cyan"]),
+        ("Owned Repositories", _fmt(analytics.total_repos_non_fork), PAL["iris"]),
+        ("Total Stars Earned", _fmt(analytics.total_stars), PAL["amber"]),
+        ("Pull Requests", _fmt(analytics.total_prs), PAL["sky"]),
+        ("Merged PRs", _fmt(analytics.prs_merged), PAL["rose"]),
+        ("Issues", _fmt(analytics.total_issues), PAL["mint"]),
+    ]
+
+    for idx, (label, val, col) in enumerate(rows):
+        ry = 64 + idx * 24
+        parts.append(f'<circle cx="22" cy="{ry - 3.5}" r="2.6" fill="{col}"/>')
+        parts.append(f'<text x="32" y="{ry}" font-family="{FONT_SANS}" font-size="10.2" fill="{PAL["text_2"]}">{_esc(label)}</text>')
+        parts.append(f'<text x="{w - 18}" y="{ry}" text-anchor="end" font-family="{FONT_MONO}" font-size="11.2" font-weight="800" fill="{col}">{_esc(val)}</text>')
+
+    parts.append(f'<line x1="18" y1="201" x2="{w - 18}" y2="201" stroke="{PAL["border"]}" stroke-width="1"/>')
+    parts.append(
+        f'<text x="18" y="216" font-family="{FONT_SANS}" font-size="8.2" fill="{PAL["subtle"]}">'
+        f"Combined across {analytics.accounts_total} accounts · Private hidden</text>"
+    )
+    return _shell(w, h, "Unified GitHub Stats Summary", "\n".join(parts), gid)
+
+
 def generate_all_svgs(analytics: UnifiedAnalytics) -> Dict[str, str]:
-    """Generate the 5 cohesive Bento analytics SVG cards."""
+    """Generate the 5 Bento dashboard cards plus compact top profile summary card."""
     return {
+        "profile-summary.svg": render_profile_summary(analytics),
         "dashboard-overview.svg": render_overview(analytics),
         "dashboard-forks.svg": render_forks(analytics),
         "dashboard-activity.svg": render_activity(analytics),
