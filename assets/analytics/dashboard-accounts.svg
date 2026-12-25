@@ -35,7 +35,7 @@
 <circle cx="31" cy="90" r="3" fill="#34D399"/>
 <text x="41" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.5" font-weight="700" fill="#F0F6FC">Main</text>
 <text x="168" y="94" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.8" fill="#C9D1D9">11</text>
-<text x="236" y="94" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#26E3F0">124</text>
+<text x="236" y="94" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#26E3F0">125</text>
 <text x="304" y="94" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" fill="#9D84FF">103</text>
 <text x="366" y="94" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.4" fill="#F472B6">0/1</text>
 <text x="426" y="94" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="600" fill="#56B4FF">95</text>
@@ -58,8 +58,8 @@
 <rect x="20" y="199" width="412" height="36" rx="9" fill="#141D2D" stroke="#34306B" stroke-width="1"/>
 <text x="30" y="221" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="10.6" font-weight="800" fill="#26E3F0">Combined</text>
 <text x="168" y="221" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10" font-weight="700" fill="#F0F6FC">24</text>
-<text x="236" y="221" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.4" font-weight="800" fill="#26E3F0">433</text>
-<text x="304" y="221" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="800" fill="#9D84FF">369</text>
+<text x="236" y="221" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.4" font-weight="800" fill="#26E3F0">434</text>
+<text x="304" y="221" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="800" fill="#9D84FF">370</text>
 <text x="366" y="221" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.6" font-weight="700" fill="#F472B6">4/1</text>
 <text x="426" y="221" text-anchor="end" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" font-weight="800" fill="#56B4FF">95</text>
 <text x="20" y="254" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="8.2" fill="#5B6878">*0 = GitHub graph returned 0 despite linked commits. Combined includes cross-account authorship.</text>
