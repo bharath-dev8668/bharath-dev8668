@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="356" viewBox="0 0 1120 356" role="img" aria-label="Bharath Thommandru — Independent Software Founder and Full-Stack Developer">
+  <title>Bharath Thommandru — Founder, Full-Stack Developer &amp; Builder</title>
+  <style><![CDATA[
+    .hero_dark-orb1 {
+      animation: hero_dark-breathe 11s ease-in-out infinite;
+      transform-origin: 210px 95px;
+    }
+    .hero_dark-orb2 {
+      animation: hero_dark-breathe 14s ease-in-out infinite reverse;
+      transform-origin: 940px 265px;
+    }
+    .hero_dark-pulse {
+      animation: hero_dark-pulse 3.2s ease-in-out infinite;
+    }
+    .hero_dark-cursor {
+      animation: hero_dark-blink 1.25s steps(1, end) infinite;
+    }
+    .hero_dark-sheen {
+      animation: hero_dark-sweep 10s ease-in-out infinite;
+    }
+    .hero_dark-role {
+      opacity: 0;
+      animation: hero_dark-cycle 16s ease-in-out infinite;
+    }
+    .hero_dark-r1 { opacity: 1; animation-delay: 0s; }
+    .hero_dark-r2 { animation-delay: 4s; }
+    .hero_dark-r3 { animation-delay: 8s; }
+    .hero_dark-r4 { animation-delay: 12s; }
+    .hero_dark-float {
+      animation: hero_dark-drift 7s ease-in-out infinite;
+    }
+    .hero_dark-line {
+      animation: hero_dark-reveal 0.8s ease-out both;
+    }
+    @keyframes hero_dark-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    @keyframes hero_dark-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.42; }
+    }
+    @keyframes hero_dark-blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    @keyframes hero_dark-sweep {
+      0% { transform: translateX(-280px); opacity: 0; }
+      18% { opacity: 1; }
+      82% { opacity: 1; }
+      100% { transform: translateX(1260px); opacity: 0; }
+    }
+    @keyframes hero_dark-cycle {
+      0% { opacity: 0; transform: translateY(5px); }
+      5% { opacity: 1; transform: translateY(0); }
+      22% { opacity: 1; transform: translateY(0); }
+      27% { opacity: 0; transform: translateY(-5px); }
+      100% { opacity: 0; transform: translateY(-5px); }
+    }
+    @keyframes hero_dark-drift {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes hero_dark-reveal {
+      from { opacity: 0.15; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero_dark-orb1, .hero_dark-orb2, .hero_dark-pulse, .hero_dark-cursor, .hero_dark-sheen,
+      .hero_dark-float, .hero_dark-line { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .hero_dark-r1 { animation: none !important; opacity: 1 !important; transform: none !important; }
+      .hero_dark-r2, .hero_dark-r3, .hero_dark-r4 { animation: none !important; opacity: 0 !important; }
+    }
+  ]]></style>
+
+  <defs>
+    <linearGradient id="hero_dark-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1117"/>
+      <stop offset="100%" stop-color="#141822"/>
+    </linearGradient>
+    <radialGradient id="hero_dark-g1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B8A9F5" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B8A9F5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="hero_dark-g2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6FD0D9" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#6FD0D9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hero_dark-name" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#F2EFE9"/>
+      <stop offset="28%" stop-color="#B8A9F5"/>
+      <stop offset="52%" stop-color="#6FD0D9"/>
+      <stop offset="76%" stop-color="#8CBDF2"/>
+      <stop offset="100%" stop-color="#F2EFE9"/>
+      <animate attributeName="x1" values="0%;-100%;0%" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="200%;100%;200%" dur="12s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="hero_dark-horizon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8A9F5" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#B8A9F5" stop-opacity="0.7"/>
+      <stop offset="52%" stop-color="#6FD0D9" stop-opacity="0.85"/>
+      <stop offset="74%" stop-color="#8CBDF2" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#83D9BE" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hero_dark-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6FD0D9" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#B8A9F5" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#8CBDF2" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hero_dark-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#A5B4FC" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <clipPath id="hero_dark-frame">
+      <rect x="1" y="1" width="1118" height="354" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main card canvas -->
+  <rect x="0.75" y="0.75" width="1118.5" height="354.5" rx="18" fill="url(#hero_dark-bg)" stroke="#262D3F" stroke-width="1.3"/>
+
+  <g clip-path="url(#hero_dark-frame)">
+    <rect x="0" y="0" width="1120" height="356" fill="url(#hero_dark-grid)"/>
+    <ellipse class="hero_dark-orb1" cx="210" cy="95" rx="310" ry="220" fill="url(#hero_dark-g1)"/>
+    <ellipse class="hero_dark-orb2" cx="930" cy="265" rx="330" ry="215" fill="url(#hero_dark-g2)"/>
+    <!-- Subtle diagonal ambient light sweep -->
+    <polygon class="hero_dark-sheen" points="0,0 220,0 140,356 -80,356" fill="url(#hero_dark-sheen-grad)"/>
+    <!-- Subtle bottom aurora hairline -->
+    <rect x="64" y="353" width="992" height="2.2" rx="1.1" fill="url(#hero_dark-horizon)"/>
+  </g>
+
+  <!-- Left column: identity & cycling headlines -->
+  <g transform="translate(52, 48)">
+    <!-- Subtle status pill -->
+    <rect x="0" y="0" width="218" height="27" rx="13.5" fill="#152320" stroke="#83D9BE" stroke-opacity="0.38" stroke-width="1"/>
+    <circle class="hero_dark-pulse" cx="15" cy="13.5" r="3.5" fill="#83D9BE"/>
+    <text x="27" y="17.5" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="9.8" font-weight="600" letter-spacing="0.8" fill="#83D9BE">BUILDING PRACTICAL SOFTWARE</text>
+
+    <!-- Terminal prompt -->
+    <text x="2" y="64" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12.5" fill="#8E96A8">
+      <tspan fill="#6FD0D9">$</tspan> whoami <tspan fill="#B8A9F5">--role</tspan> founder
+    </text>
+
+    <!-- Main shimmering gradient name -->
+    <text x="0" y="118" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="47" font-weight="800" letter-spacing="-0.6" fill="url(#hero_dark-name)">Bharath Thommandru</text>
+
+    <!-- Cycling calm role headlines (generous height for descenders) -->
+    <g transform="translate(2, 152)">
+      <text class="hero_dark-role hero_dark-r1" x="0" y="0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="500" fill="#C5CAD6">Independent Software Founder &amp; Full-Stack Developer</text>
+      <text class="hero_dark-role hero_dark-r2" x="0" y="0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="500" fill="#C5CAD6">Building SaaS Platforms, Web Apps &amp; Desktop Tools</text>
+      <text class="hero_dark-role hero_dark-r3" x="0" y="0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="500" fill="#C5CAD6">AI Integrations, Local OCR &amp; Workflow Automation</text>
+      <text class="hero_dark-role hero_dark-r4" x="0" y="0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="500" fill="#C5CAD6">Learn · Build · Ship · Repeat</text>
+    </g>
+
+    <!-- Concise value line -->
+    <text x="2" y="190" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" fill="#8E96A8">I enjoy turning ideas into clean, working products that solve everyday problems.</text>
+
+    <!-- Calm metadata pills -->
+    <g transform="translate(0, 218)">
+      <rect x="0" y="0" width="84" height="28" rx="8" fill="#161A25" stroke="#262D3F" stroke-width="1"/>
+      <text x="42" y="18" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" fill="#C5CAD6">India</text>
+
+      <rect x="96" y="0" width="110" height="28" rx="8" fill="#161A25" stroke="#262D3F" stroke-width="1"/>
+      <text x="151" y="18" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" fill="#B8A9F5">CVFolioX</text>
+
+      <rect x="218" y="0" width="102" height="28" rx="8" fill="#161A25" stroke="#262D3F" stroke-width="1"/>
+      <text x="269" y="18" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" fill="#6FD0D9">ClipoTxt</text>
+
+      <rect x="332" y="0" width="142" height="28" rx="8" fill="#161A25" stroke="#262D3F" stroke-width="1"/>
+      <text x="403" y="18" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.2" fill="#8CBDF2">Full-Stack · AI</text>
+    </g>
+  </g>
+
+  <!-- Right column: gentle floating minimal editor card -->
+  <g class="hero_dark-float">
+    <g transform="translate(658, 52)">
+      <rect x="0" y="0" width="410" height="252" rx="14" fill="#161A25" fill-opacity="0.96" stroke="#262D3F" stroke-width="1.2"/>
+      <!-- Header bar -->
+      <rect x="0" y="0" width="410" height="36" rx="14" fill="#1B2030"/>
+      <rect x="0" y="22" width="410" height="14" fill="#1B2030"/>
+      <line x1="0" y1="36" x2="410" y2="36" stroke="#262D3F" stroke-width="1"/>
+      <circle cx="20" cy="18" r="4.8" fill="#D98A8C"/>
+      <circle cx="36" cy="18" r="4.8" fill="#D9C38A"/>
+      <circle cx="52" cy="18" r="4.8" fill="#83D9BE"/>
+      <text x="205" y="22" text-anchor="middle" font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="10.5" fill="#8E96A8">profile.py</text>
+
+      <!-- Clean, strictly factual code snippet -->
+      <g font-family="'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace" font-size="12">
+        <text class="hero_dark-line" x="22" y="68" fill="#6D7689"># real stack, real products</text>
+        <text class="hero_dark-line" x="22" y="92" fill="#C5CAD6" style="animation-delay:0.15s">
+          <tspan fill="#B8A9F5">developer</tspan> = {
+        </text>
+        <text class="hero_dark-line" x="38" y="116" fill="#C5CAD6" style="animation-delay:0.3s">
+          <tspan fill="#8CBDF2">"name"</tspan>: <tspan fill="#83D9BE">"Bharath Thommandru"</tspan>,
+        </text>
+        <text class="hero_dark-line" x="38" y="140" fill="#C5CAD6" style="animation-delay:0.45s">
+          <tspan fill="#8CBDF2">"focus"</tspan>: [<tspan fill="#83D9BE">"SaaS"</tspan>, <tspan fill="#83D9BE">"AI"</tspan>, <tspan fill="#83D9BE">"Automation"</tspan>],
+        </text>
+        <text class="hero_dark-line" x="38" y="164" fill="#C5CAD6" style="animation-delay:0.6s">
+          <tspan fill="#8CBDF2">"products"</tspan>: [<tspan fill="#83D9BE">"CVFolioX"</tspan>, <tspan fill="#83D9BE">"ClipoTxt"</tspan>],
+        </text>
+        <text class="hero_dark-line" x="38" y="188" fill="#C5CAD6" style="animation-delay:0.75s">
+          <tspan fill="#8CBDF2">"stack"</tspan>: [<tspan fill="#83D9BE">"Python"</tspan>, <tspan fill="#83D9BE">"TypeScript"</tspan>, <tspan fill="#83D9BE">"Java"</tspan>],
+        </text>
+        <text class="hero_dark-line" x="22" y="212" fill="#C5CAD6" style="animation-delay:0.9s">}</text>
+        <text class="hero_dark-line" x="22" y="236" fill="#8E96A8" style="animation-delay:1.05s">
+          <tspan fill="#6FD0D9">&gt;&gt;&gt;</tspan> shipping_ideas()<tspan class="hero_dark-cursor" fill="#6FD0D9"> _</tspan>
+        </text>
+      </g>
+    </g>
+  </g>
+</svg>
