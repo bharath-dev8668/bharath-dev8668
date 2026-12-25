@@ -1,102 +1,125 @@
 <div align="center">
 
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/hero-dark.svg?v=1" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/hero-light.svg?v=1" />
-    <img src="./assets/portfolio/hero-dark.svg?v=1" width="100%" alt="Bharath Thommandru — Independent Software Founder and Full-Stack Developer" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/hero-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/hero-light.svg?v=2" />
+    <img src="./assets/portfolio/hero-dark.svg?v=2" width="100%" alt="Bharath Thommandru — Independent Software Developer" />
   </picture>
 
   <br/><br/>
 
-  <a href="https://bharaththommandru.is-a.dev/"><b>Portfolio</b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/bharath-thommandru"><b>LinkedIn</b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="mailto:bharathtommandru1@gmail.com"><b>Email</b></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://github.com/bharath-dev8668"><b>GitHub</b></a>
+  <a href="https://bharaththommandru.is-a.dev/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-portfolio-dark.svg?v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-portfolio-light.svg?v=2" />
+      <img src="./assets/portfolio/btn-portfolio-dark.svg?v=2" height="36" alt="Portfolio" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://github.com/bharath-dev8668">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-github-dark.svg?v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-github-light.svg?v=2" />
+      <img src="./assets/portfolio/btn-github-dark.svg?v=2" height="36" alt="GitHub" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/bharath-thommandru">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-linkedin-dark.svg?v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-linkedin-light.svg?v=2" />
+      <img src="./assets/portfolio/btn-linkedin-dark.svg?v=2" height="36" alt="LinkedIn" />
+    </picture>
+  </a>
+  &nbsp;
+  <a href="mailto:bharathtommandru1@gmail.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-email-dark.svg?v=2" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-email-light.svg?v=2" />
+      <img src="./assets/portfolio/btn-email-dark.svg?v=2" height="36" alt="Email" />
+    </picture>
+  </a>
 
 </div>
 
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
-  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=2" />
+  <img src="./assets/portfolio/divider-dark.svg?v=2" width="100%" alt="" />
 </picture>
 
 <br/>
 
-## About Me
+## About
 
-<img align="right" width="300" src="./assets/analytics/profile-summary.svg?v=1" alt="Unified GitHub Stats across 3 Accounts" />
+<img align="right" width="300" src="./assets/analytics/profile-summary.svg?v=2" alt="GitHub Stats across 3 Accounts" />
 
-I'm **Bharath Thommandru**, an independent software founder and full-stack developer from India.
+I'm **Bharath Thommandru**, an independent developer from India.
 
-I build software that solves practical problems — from SaaS platforms and web applications to local-first Windows desktop tools and AI-powered automation workflows. I learn best by building, experimenting, and shipping real products.
+I like building software people can open and use right away — web apps, desktop utilities, and small tools that take care of repetitive tasks. Most of what I know comes from shipping projects and fixing what breaks.
 
-- **Founder & Lead Developer** of [CVFolioX](https://www.cvfoliox.in/)
-- **Founder & Developer** of [ClipoTxt](https://clipotxt.pages.dev/)
-- Focused on **full-stack architecture**, **AI integrations**, and **workflow automation**
-- Continuously sharpening **Python**, **Java**, and **Data Structures & Algorithms**
+- Built [CVFolioX](https://www.cvfoliox.in/) and [ClipoTxt](https://clipotxt.pages.dev/)
+- Usually working across **TypeScript**, **React**, **Python**, and **Java**
+- Currently spending more time on **backend design** and **Data Structures & Algorithms**
 
 <br clear="right"/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
-  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=2" />
+  <img src="./assets/portfolio/divider-dark.svg?v=2" width="100%" alt="" />
 </picture>
 
 <br/>
 
-## Animated Technology Stack
+## Tools &amp; Stack
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/tech-orbit-dark.svg?v=1" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/tech-orbit-light.svg?v=1" />
-    <img src="./assets/portfolio/tech-orbit-dark.svg?v=1" width="100%" alt="Animated Technology Stack Orbit — Languages, Frontend, Backend, AI and Tooling" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/tech-orbit-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/tech-orbit-light.svg?v=2" />
+    <img src="./assets/portfolio/tech-orbit-dark.svg?v=2" width="100%" alt="Tools and Technology Stack — Languages, Frontend, Backend, Data and Desktop Tools" />
   </picture>
 </div>
 
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
-  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=2" />
+  <img src="./assets/portfolio/divider-dark.svg?v=2" width="100%" alt="" />
 </picture>
 
 <br/>
 
-## Featured Projects
+## Selected Projects
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### [CVFolioX](https://www.cvfoliox.in/) &nbsp;<sub>`Founder & Lead Developer`</sub>
+### [CVFolioX](https://www.cvfoliox.in/)
 
-AI-powered resume and portfolio platform transforming resumes into customizable React portfolio websites.
+Turns a resume into a customizable React portfolio website.
 
-- ATS-friendly resume builder & parsing
-- Customizable themes & personalized URLs
-- Downloadable portfolio source code
+- Resume parser and ATS-friendly builder
+- Theme options and personal URLs
+- Downloadable React source code
 
 `React` `Vite` `Node.js` `Express` `Supabase`
 
 </td>
 <td width="50%" valign="top">
 
-### [ClipoTxt](https://clipotxt.pages.dev/) &nbsp;<sub>`Founder & Developer`</sub>
+### [ClipoTxt](https://clipotxt.pages.dev/)
 
-Local-first Windows application turning screenshots into structured Markdown text with local OCR.
+Windows desktop utility that converts screenshots into clean Markdown using offline OCR.
 
-- Automatic screenshot detection & local OCR
-- Structured Markdown & clipboard automation
-- Local capture history, search & export
+- Watches screenshots and extracts text locally
+- Copies formatted Markdown straight to the clipboard
+- Local capture history with search and export
 
 `Python` `PySide6` `RapidOCR` `ONNX Runtime`
 
@@ -107,11 +130,11 @@ Local-first Windows application turning screenshots into structured Markdown tex
 
 ### [JNTUK Smart Calculator](https://jntuk-smartcalc.vercel.app/)
 
-Academic performance platform designed for JNTUK students.
+Academic tracker built for JNTUK students.
 
-- Regulation-based SGPA/CGPA & credit tracking
-- Backlog tracking & semester progress views
-- OCR marks memo analysis & PDF reports
+- Regulation-based SGPA, CGPA, and credit calculation
+- Backlog and semester progress tracking
+- Marks memo OCR reading and PDF report export
 
 `Java` `Spring Boot` `PostgreSQL` `React` `JWT`
 
@@ -120,11 +143,11 @@ Academic performance platform designed for JNTUK students.
 
 ### [KORDEX AI](https://kordex-ai.vercel.app/)
 
-AI-powered developer assistant for coding and problem-solving workflows.
+Coding assistant built for everyday debugging and reading technical files.
 
-- Code explanations, debugging & optimization
-- Error analysis across developer tasks
-- PDF document understanding & image analysis
+- Code explanations, debugging, and refactoring help
+- Error analysis across common dev tasks
+- PDF document and image reading
 
 `Next.js` `React` `TypeScript` `Groq API`
 
@@ -135,14 +158,14 @@ AI-powered developer assistant for coding and problem-solving workflows.
 
 ### [FindTheBuilders](https://findthebuilders.pages.dev/)
 
-A web project focused on connecting people with builders.
+A web directory for discovering and connecting with people who build software.
 
 </td>
 <td width="50%" valign="top">
 
 ### [F1 Portfolio](https://f1portifolioweb.vercel.app/)
 
-Independent cinematic Formula 1 driver portfolio concept featuring interactive motion and a racing-inspired interface.
+A Formula 1 driver portfolio concept exploring smooth motion and editorial racing visuals.
 
 </td>
 </tr>
@@ -151,20 +174,20 @@ Independent cinematic Formula 1 driver portfolio concept featuring interactive m
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
-  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=2" />
+  <img src="./assets/portfolio/divider-dark.svg?v=2" width="100%" alt="" />
 </picture>
 
 <br/>
 
-## Unified GitHub Analytics
+## GitHub Activity
 
 <!-- UNIFIED-ANALYTICS:START -->
 
 <div align="center">
 
-<img width="100%" src="./assets/analytics/dashboard-overview.svg" alt="Unified GitHub Analytics Overview" />
+<img width="100%" src="./assets/analytics/dashboard-overview.svg" alt="GitHub Activity Overview" />
 
 <br/>
 
@@ -187,39 +210,77 @@ Independent cinematic Formula 1 driver portfolio concept featuring interactive m
 <br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=1" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=1" />
-  <img src="./assets/portfolio/divider-dark.svg?v=1" width="100%" alt="" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/divider-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/divider-light.svg?v=2" />
+  <img src="./assets/portfolio/divider-dark.svg?v=2" width="100%" alt="" />
 </picture>
 
 <br/>
 
-## Connect & Elsewhere
+## Elsewhere
 
 <div align="center">
 
-Whether it's software engineering, building products, AI integrations, or sharing ideas, I'm always open to thoughtful conversations.
+Always glad to talk about software engineering, product ideas, or interesting tools.
 
 <br/>
 
-<a href="https://bharaththommandru.is-a.dev/"><b>Portfolio</b></a>
-&nbsp;&nbsp;·&nbsp;&nbsp;
-<a href="https://github.com/bharath-dev8668"><b>GitHub</b></a>
-&nbsp;&nbsp;·&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/bharath-thommandru"><b>LinkedIn</b></a>
-&nbsp;&nbsp;·&nbsp;&nbsp;
-<a href="mailto:bharathtommandru1@gmail.com"><b>Email</b></a>
+<a href="https://bharaththommandru.is-a.dev/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-portfolio-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-portfolio-light.svg?v=2" />
+    <img src="./assets/portfolio/btn-portfolio-dark.svg?v=2" height="36" alt="Portfolio" />
+  </picture>
+</a>
+&nbsp;
+<a href="https://github.com/bharath-dev8668">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-github-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-github-light.svg?v=2" />
+    <img src="./assets/portfolio/btn-github-dark.svg?v=2" height="36" alt="GitHub" />
+  </picture>
+</a>
+&nbsp;
+<a href="https://www.linkedin.com/in/bharath-thommandru">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-linkedin-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-linkedin-light.svg?v=2" />
+    <img src="./assets/portfolio/btn-linkedin-dark.svg?v=2" height="36" alt="LinkedIn" />
+  </picture>
+</a>
+&nbsp;
+<a href="mailto:bharathtommandru1@gmail.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-email-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-email-light.svg?v=2" />
+    <img src="./assets/portfolio/btn-email-dark.svg?v=2" height="36" alt="Email" />
+  </picture>
+</a>
 
-<br/>
+<br/><br/>
 
-<sub>Also sharing dev content on <a href="https://www.instagram.com/conc.eptclarity/">Concept Clarity (Instagram)</a> and <a href="https://www.youtube.com/@setupsimplified-01">Setup Simplified (YouTube)</a>.</sub>
+<a href="https://www.instagram.com/conc.eptclarity/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-instagram-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-instagram-light.svg?v=2" />
+    <img src="./assets/portfolio/btn-instagram-dark.svg?v=2" height="36" alt="Concept Clarity on Instagram" />
+  </picture>
+</a>
+&nbsp;
+<a href="https://www.youtube.com/@setupsimplified-01">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/btn-youtube-dark.svg?v=2" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/btn-youtube-light.svg?v=2" />
+    <img src="./assets/portfolio/btn-youtube-dark.svg?v=2" height="36" alt="Setup Simplified on YouTube" />
+  </picture>
+</a>
 
 <br/><br/>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/footer-dark.svg?v=1" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/footer-light.svg?v=1" />
-  <img src="./assets/portfolio/footer-dark.svg?v=1" width="100%" alt="Learn Build Ship Repeat — Designed and built by Bharath Thommandru" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/portfolio/footer-dark.svg?v=2" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/portfolio/footer-light.svg?v=2" />
+  <img src="./assets/portfolio/footer-dark.svg?v=2" width="100%" alt="Learn, build, ship, repeat — Bharath Thommandru" />
 </picture>
 
 </div>
