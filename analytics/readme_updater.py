@@ -28,7 +28,7 @@ def build_readme_block(analytics: UnifiedAnalytics) -> str:
         "",
         '<div align="center">',
         "",
-        '<img width="100%" src="./assets/analytics/dashboard-overview.svg" alt="Unified GitHub Analytics Overview" />',
+        '<img width="100%" src="./assets/analytics/dashboard-overview.svg" alt="GitHub Activity Overview" />',
         "",
         "<br/>",
         "",

@@ -1,19 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="14" viewBox="0 0 1120 14" role="presentation">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="18" viewBox="0 0 1120 18" role="presentation">
   <defs>
-    <linearGradient id="div_light-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6C56C9" stop-opacity="0"/>
-      <stop offset="28%" stop-color="#6C56C9" stop-opacity="0.45"/>
-      <stop offset="50%" stop-color="#168794" stop-opacity="0.72"/>
-      <stop offset="72%" stop-color="#2E6DB4" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#1E8766" stop-opacity="0"/>
+    <linearGradient id="dv_light-rule-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DDD6C8" stop-opacity="0"/>
+      <stop offset="38%" stop-color="#C5BBA9" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#4E6E46" stop-opacity="0.72"/>
     </linearGradient>
-    <radialGradient id="div_light-bead" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#168794" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#6C56C9" stop-opacity="0"/>
+    <linearGradient id="dv_light-rule-r" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B55838" stop-opacity="0.72"/>
+      <stop offset="62%" stop-color="#C5BBA9" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#DDD6C8" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="dv_light-glint" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#B55838" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#B55838" stop-opacity="0"/>
     </radialGradient>
+    <clipPath id="dv_light-sides">
+      <rect x="24" y="0" width="520.0" height="18"/>
+      <rect x="576.0" y="0" width="520.0" height="18"/>
+    </clipPath>
   </defs>
-  <rect x="40" y="6" width="1040" height="1.6" rx="0.8" fill="url(#div_light-line)"/>
-  <ellipse cx="140" cy="6.8" rx="44" ry="3.2" fill="url(#div_light-bead)">
-    <animate attributeName="cx" values="120;1000;120" dur="14s" repeatCount="indefinite"/>
-  </ellipse>
+  <g clip-path="url(#dv_light-sides)">
+    <rect x="24" y="8.4" width="520.0" height="1.2" fill="url(#dv_light-rule-l)"/>
+    <rect x="576.0" y="8.4" width="520.0" height="1.2" fill="url(#dv_light-rule-r)"/>
+    <ellipse cx="180" cy="9" rx="34" ry="2.2" fill="url(#dv_light-glint)">
+      <animate attributeName="cx" values="120;1000;120" dur="18s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+  <polygon points="560.0,4.2 564.8,9 560.0,13.8 555.2,9" fill="#B55838"/>
 </svg>

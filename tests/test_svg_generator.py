@@ -139,7 +139,9 @@ class TestSVGGenerator(unittest.TestCase):
         self.assertIn("TypeScript", svgs["dashboard-languages.svg"])
         # Single source of truth: top profile-summary card must match exact combined totals
         summary_svg = svgs["profile-summary.svg"]
-        self.assertIn("UNIFIED STATS", summary_svg)
+        self.assertIn("GITHUB STATS", summary_svg)
+        self.assertNotIn("UNIFIED", summary_svg.upper())
+        self.assertNotIn("UNIFIED", svgs["dashboard-overview.svg"].upper())
         self.assertIn(f">{analytics.commits_self_authored:,}<", summary_svg)
         self.assertIn(f">{analytics.total_repos_non_fork:,}<", summary_svg)
         self.assertIn(f">{analytics.total_stars:,}<", summary_svg)
