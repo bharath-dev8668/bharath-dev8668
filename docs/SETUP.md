@@ -1,6 +1,6 @@
 # Multi-Account GitHub Analytics — Setup & Methodology (v2)
 
-Aggregates development activity across **three GitHub accounts** (1 public main + 2 private secondary accounts) into privacy-safe, pure-vector SVG cards styled in a warm charcoal editorial theme and embedded in `README.md`.
+Aggregates development activity across **three GitHub accounts** (1 public main + 2 private secondary accounts) into privacy-safe, pure-vector SVG cards styled in a GitHub Obsidian `#0D1117` telemetry theme and embedded in `README.md`.
 
 Zero external servers, databases, or third-party stats proxies are required — runs entirely on Python's standard library inside GitHub Actions.
 

@@ -1,33 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="18" viewBox="0 0 880 18" role="presentation">
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="20" viewBox="0 0 920 20" role="presentation">
   <defs>
     <linearGradient id="dv_dark-rl" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#34302A" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#4E473D" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#8AB580" stop-opacity="0.85"/>
+      <stop offset="0%" stop-color="#263042" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#364660" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.9"/>
     </linearGradient>
     <linearGradient id="dv_dark-rr" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E07E5C" stop-opacity="0.85"/>
-      <stop offset="55%" stop-color="#4E473D" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#34302A" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#364660" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#263042" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="dv_dark-beam" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#DEB162" stop-opacity="0.95"/>
-      <stop offset="45%" stop-color="#E07E5C" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#E07E5C" stop-opacity="0"/>
+    <radialGradient id="dv_dark-pulse-sky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dv_dark-pulse-em" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="dv_dark-sides">
-      <rect x="16" y="0" width="408.0" height="18"/>
-      <rect x="456.0" y="0" width="408.0" height="18"/>
+      <rect x="12" y="0" width="430.0" height="20"/>
+      <rect x="478.0" y="0" width="430.0" height="20"/>
     </clipPath>
   </defs>
   <g clip-path="url(#dv_dark-sides)">
-    <rect x="16" y="8.2" width="408.0" height="1.6" fill="url(#dv_dark-rl)"/>
-    <rect x="456.0" y="8.2" width="408.0" height="1.6" fill="url(#dv_dark-rr)"/>
-    <ellipse cx="140" cy="9" rx="54" ry="2.8" fill="url(#dv_dark-beam)">
-      <animate attributeName="cx" values="60;820;60" dur="6.5s" repeatCount="indefinite"/>
+    <rect x="12" y="9.2" width="430.0" height="1.6" fill="url(#dv_dark-rl)"/>
+    <rect x="478.0" y="9.2" width="430.0" height="1.6" fill="url(#dv_dark-rr)"/>
+    <ellipse cx="100" cy="10" rx="46" ry="3.2" fill="url(#dv_dark-pulse-sky)">
+      <animate attributeName="cx" values="40;880;40" dur="5s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="820" cy="10" rx="42" ry="3" fill="url(#dv_dark-pulse-em)">
+      <animate attributeName="cx" values="880;40;880" dur="5s" repeatCount="indefinite"/>
     </ellipse>
   </g>
-  <polygon points="440.0,4 445.0,9 440.0,14 435.0,9" fill="#E07E5C">
-    <animate attributeName="opacity" values="1;0.45;1" dur="3.2s" repeatCount="indefinite"/>
+  <polygon points="460.0,4.5 465.5,10 460.0,15.5 454.5,10" fill="#38BDF8">
+    <animateTransform attributeName="transform" type="rotate" from="0 460.0 10" to="360 460.0 10" dur="6s" repeatCount="indefinite"/>
   </polygon>
 </svg>

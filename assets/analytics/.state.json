@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "state_hash": "2ffcdc621dfbb9dd29625055848c3db4ad006abe7597be3d2d982a64aca97fee",
+  "state_hash": "94ed02da552520a6db0ffdf967e0fad0fd58ee6f431a5303c442a07dff4ce93d",
   "overall_status": "ok",
   "reference_date": "2026-12-28",
-  "updated_at": "2026-12-28 20:36 IST",
+  "updated_at": "2026-12-28 20:29 IST",
   "timezone": "Asia/Kolkata",
   "accounts_ok": 3,
   "accounts_total": 3,
@@ -42,7 +42,7 @@
     "public": 12,
     "private": 12,
     "forks_excluded": 2,
-    "accessible": 29,
+    "accessible": 30,
     "stars": 4,
     "forks": 0,
     "watchers": 0,
@@ -100,7 +100,7 @@
     },
     {
       "slot": "secondary_a",
-      "label": "Secondary A",
+      "label": "Secondary Account A",
       "status": "ok",
       "repos": 10,
       "public_repos": 1,
@@ -117,7 +117,7 @@
     },
     {
       "slot": "secondary_b",
-      "label": "Secondary B",
+      "label": "Secondary Account B",
       "status": "ok",
       "repos": 3,
       "public_repos": 1,

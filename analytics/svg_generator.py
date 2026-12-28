@@ -1,7 +1,8 @@
-"""Mobile-friendly Bento SVG dashboard generator for the README analytics section.
+"""GitHub Obsidian & Ice Telemetry animated SVG dashboard generator.
 
-Clean normal system typography, warm charcoal/ivory/sage/terracotta/ochre/slate palette,
-full-width responsive cards (920px wide) so every metric stays sharp on both desktop and phones.
+Uses #0D1117 GitHub dark base with Ice Sky (#38BDF8), Signal Emerald (#10B981),
+Amber (#F59E0B), and Platinum typography, including a live SMIL path-tracing
+contribution runner gliding across the 3-account heatmap.
 """
 
 from __future__ import annotations
@@ -31,30 +32,30 @@ GITHUB_MARK_PATH = (
 )
 
 PAL = {
-    "bg": "#151412",
-    "card": "#1C1A17",
-    "card_alt": "#24211D",
-    "border": "#332F29",
-    "border_hi": "#4E463C",
-    "terracotta": "#E07E5C",
-    "sage": "#8AB580",
-    "ochre": "#DEB162",
-    "slate": "#73A2C7",
-    "clay": "#D48C8C",
-    "text": "#F5F1E8",
-    "text_2": "#D5CEC0",
-    "muted": "#A39988",
-    "subtle": "#786F61",
-    "track": "#26231E",
-    "h0": "#23201C",
-    "h1": "#354531",
-    "h2": "#54734C",
-    "h3": "#86AC7B",
-    "h4": "#E07E5C",
-    "err": "#E0756B",
-    "ok_bg": "#1A2518",
-    "warn_bg": "#2A2114",
-    "err_bg": "#2C1816",
+    "bg": "#0D1117",
+    "card": "#131922",
+    "card_alt": "#18202C",
+    "border": "#243042",
+    "border_hi": "#34465F",
+    "sky": "#38BDF8",
+    "emerald": "#10B981",
+    "amber": "#F59E0B",
+    "ice": "#7DD3FC",
+    "rose": "#F472B6",
+    "text": "#F0F6FC",
+    "text_2": "#C9D1D9",
+    "muted": "#8B949E",
+    "subtle": "#6E7681",
+    "track": "#1B2330",
+    "h0": "#161B22",
+    "h1": "#0E4429",
+    "h2": "#006D32",
+    "h3": "#26A641",
+    "h4": "#39D353",
+    "err": "#F87171",
+    "ok_bg": "#0D231B",
+    "warn_bg": "#261B07",
+    "err_bg": "#2B1215",
 }
 
 
@@ -86,20 +87,20 @@ def _shell(w: int, h: int, title: str, body: str, gid: str) -> str:
         f"<title>{_esc(title)}</title>\n"
         "<defs>\n"
         f'  <linearGradient id="{gid}_accent" x1="0%" y1="0%" x2="200%" y2="0%">\n'
-        f'    <stop offset="0%" stop-color="{PAL["terracotta"]}"/>\n'
-        f'    <stop offset="35%" stop-color="{PAL["ochre"]}"/>\n'
-        f'    <stop offset="68%" stop-color="{PAL["sage"]}"/>\n'
-        f'    <stop offset="100%" stop-color="{PAL["terracotta"]}"/>\n'
-        '    <animate attributeName="x1" values="0%;-100%;0%" dur="10s" repeatCount="indefinite"/>\n'
-        '    <animate attributeName="x2" values="200%;100%;200%" dur="10s" repeatCount="indefinite"/>\n'
+        f'    <stop offset="0%" stop-color="{PAL["sky"]}"/>\n'
+        f'    <stop offset="40%" stop-color="{PAL["emerald"]}"/>\n'
+        f'    <stop offset="75%" stop-color="{PAL["sky"]}"/>\n'
+        f'    <stop offset="100%" stop-color="{PAL["sky"]}"/>\n'
+        '    <animate attributeName="x1" values="0%;-100%;0%" dur="6s" repeatCount="indefinite"/>\n'
+        '    <animate attributeName="x2" values="200%;100%;200%" dur="6s" repeatCount="indefinite"/>\n'
         "  </linearGradient>\n"
         f'  <linearGradient id="{gid}_area" x1="0%" y1="0%" x2="0%" y2="100%">\n'
-        f'    <stop offset="0%" stop-color="{PAL["sage"]}" stop-opacity="0.32"/>\n'
-        f'    <stop offset="100%" stop-color="{PAL["sage"]}" stop-opacity="0.01"/>\n'
+        f'    <stop offset="0%" stop-color="{PAL["sky"]}" stop-opacity="0.32"/>\n'
+        f'    <stop offset="100%" stop-color="{PAL["emerald"]}" stop-opacity="0.01"/>\n'
         "  </linearGradient>\n"
         f'  <linearGradient id="{gid}_vbar" x1="0%" y1="0%" x2="0%" y2="100%">\n'
-        f'    <stop offset="0%" stop-color="{PAL["terracotta"]}"/>\n'
-        f'    <stop offset="100%" stop-color="{PAL["ochre"]}" stop-opacity="0.78"/>\n'
+        f'    <stop offset="0%" stop-color="{PAL["sky"]}"/>\n'
+        f'    <stop offset="100%" stop-color="{PAL["emerald"]}" stop-opacity="0.82"/>\n'
         "  </linearGradient>\n"
         "</defs>\n"
         f'<rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="14" '
@@ -113,12 +114,12 @@ def _shell(w: int, h: int, title: str, body: str, gid: str) -> str:
 def render_overview(analytics: UnifiedAnalytics) -> str:
     """Card 1 (920×252): Prominent hero metrics + 6 crisp KPI tiles."""
     w, h = 920, 252
-    gid = "ed_ov"
+    gid = "tel_ov"
 
     if analytics.overall_status == "ok":
-        pill_txt, pill_fg, pill_bg = f"{analytics.accounts_ok}/{analytics.accounts_total} SYNCED", PAL["sage"], PAL["ok_bg"]
+        pill_txt, pill_fg, pill_bg = f"{analytics.accounts_ok}/{analytics.accounts_total} SYNCED", PAL["emerald"], PAL["ok_bg"]
     elif analytics.overall_status == "partial":
-        pill_txt, pill_fg, pill_bg = f"PARTIAL {analytics.accounts_ok}/{analytics.accounts_total}", PAL["ochre"], PAL["warn_bg"]
+        pill_txt, pill_fg, pill_bg = f"PARTIAL {analytics.accounts_ok}/{analytics.accounts_total}", PAL["amber"], PAL["warn_bg"]
     else:
         pill_txt, pill_fg, pill_bg = "UNAVAILABLE", PAL["err"], PAL["err_bg"]
 
@@ -127,19 +128,19 @@ def render_overview(analytics: UnifiedAnalytics) -> str:
         _gh_icon(24, 18, 17, PAL["text"]),
         f'<text x="49" y="32" font-family="{FONT_SANS}" font-size="15.5" font-weight="800" fill="{PAL["text"]}">Activity Overview</text>',
         f'<rect x="196" y="17" width="{pw}" height="21" rx="10.5" fill="{pill_bg}" stroke="{pill_fg}" stroke-opacity="0.45" stroke-width="1"/>',
-        f'<circle cx="208" cy="27.5" r="3" fill="{pill_fg}"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/></circle>',
+        f'<circle cx="208" cy="27.5" r="3" fill="{pill_fg}"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>',
         f'<text x="217" y="31" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{pill_fg}">{_esc(pill_txt)}</text>',
         f'<text x="{w - 24}" y="31" text-anchor="end" font-family="{FONT_SANS}" font-size="10.5" fill="{PAL["muted"]}">Updated {_esc(analytics.updated_at_display)}</text>',
     ]
 
     hy, hh, hw = 52, 94, 428
     parts.append(f'<rect x="24" y="{hy}" width="{hw}" height="{hh}" rx="12" fill="{PAL["card"]}" stroke="{PAL["border_hi"]}" stroke-width="1"/>')
-    parts.append(f'<text x="42" y="{hy + 25}" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="0.8" fill="{PAL["terracotta"]}">MY UNIQUE COMMITS</text>')
+    parts.append(f'<text x="42" y="{hy + 25}" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="0.8" fill="{PAL["sky"]}">MY UNIQUE COMMITS</text>')
     parts.append(f'<text x="42" y="{hy + 68}" font-family="{FONT_SANS}" font-size="40" font-weight="800" fill="{PAL["text"]}">{_fmt(analytics.commits_self_authored)}</text>')
 
     non_fork_own = max(0, analytics.commits_self_authored - analytics.fork_self_authored_commits)
     fork_own_txt = f"+{analytics.fork_self_authored_commits} in forks" if analytics.fork_self_authored_commits > 0 else "0 in forks"
-    parts.append(f'<text x="192" y="{hy + 41}" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{PAL["text_2"]}">{non_fork_own:,} non-fork · {fork_own_txt}</text>')
+    parts.append(f'<text x="192" y="{hy + 41}" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{PAL["text_2"]}">{non_fork_own:,} in own repos · {fork_own_txt}</text>')
     other_txt = f"Contributors: {analytics.commits_external_human:,}  ·  Bots: {analytics.commits_bot:,}  ·  Unlinked: {analytics.commits_unlinked:,}"
     parts.append(f'<text x="192" y="{hy + 58}" font-family="{FONT_SANS}" font-size="9.5" fill="{PAL["muted"]}">{_esc(other_txt)}</text>')
 
@@ -150,9 +151,9 @@ def render_overview(analytics: UnifiedAnalytics) -> str:
     parts.append(f'<g clip-path="url(#{gid}_ownclip)">')
     cx = float(bx)
     for cnt, col in (
-        (analytics.commits_self_authored, PAL["terracotta"]),
-        (analytics.commits_external_human, PAL["sage"]),
-        (analytics.commits_bot, PAL["ochre"]),
+        (analytics.commits_self_authored, PAL["sky"]),
+        (analytics.commits_external_human, PAL["emerald"]),
+        (analytics.commits_bot, PAL["amber"]),
         (analytics.commits_unlinked, PAL["subtle"]),
     ):
         if cnt <= 0:
@@ -164,10 +165,10 @@ def render_overview(analytics: UnifiedAnalytics) -> str:
 
     rx = 24 + hw + 16
     parts.append(f'<rect x="{rx}" y="{hy}" width="{hw}" height="{hh}" rx="12" fill="{PAL["card"]}" stroke="{PAL["border"]}" stroke-width="1"/>')
-    parts.append(f'<text x="{rx + 18}" y="{hy + 25}" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="0.8" fill="{PAL["sage"]}">GITHUB CONTRIBUTIONS</text>')
+    parts.append(f'<text x="{rx + 18}" y="{hy + 25}" font-family="{FONT_MONO}" font-size="9.4" font-weight="700" letter-spacing="0.8" fill="{PAL["emerald"]}">GITHUB CONTRIBUTIONS</text>')
     parts.append(f'<rect x="{rx + hw - 134}" y="{hy + 12}" width="116" height="19" rx="9.5" fill="{PAL["card_alt"]}" stroke="{PAL["border"]}" stroke-width="1"/>')
-    parts.append(f'<text x="{rx + hw - 76}" y="{hy + 24.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.9" font-weight="700" fill="{PAL["slate"]}">NATIVE GRAPH ONLY</text>')
-    parts.append(f'<text x="{rx + 18}" y="{hy + 68}" font-family="{FONT_SANS}" font-size="40" font-weight="800" fill="{PAL["slate"]}">{_fmt(analytics.contributions_total)}</text>')
+    parts.append(f'<text x="{rx + hw - 76}" y="{hy + 24.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.9" font-weight="700" fill="{PAL["ice"]}">NATIVE GRAPH ONLY</text>')
+    parts.append(f'<text x="{rx + 18}" y="{hy + 68}" font-family="{FONT_SANS}" font-size="40" font-weight="800" fill="{PAL["emerald"]}">{_fmt(analytics.contributions_total)}</text>')
 
     idx_txt = f"{analytics.contributions_indexed_accounts}/{analytics.accounts_total} accounts indexed"
     parts.append(f'<text x="{rx + 132}" y="{hy + 44}" font-family="{FONT_SANS}" font-size="10.8" font-weight="600" fill="{PAL["text_2"]}">{_esc(idx_txt)}</text>')
@@ -179,16 +180,16 @@ def render_overview(analytics: UnifiedAnalytics) -> str:
     parts.append(f'<text x="{rx + 132}" y="{hy + 61}" font-family="{FONT_SANS}" font-size="9.5" fill="{PAL["muted"]}">{_esc(sup_txt)}</text>')
     idx_ratio = analytics.contributions_indexed_accounts / max(analytics.accounts_total, 1)
     parts.append(f'<rect x="{rx + 132}" y="{hy + 69}" width="276" height="6" rx="3" fill="{PAL["track"]}"/>')
-    parts.append(f'<rect x="{rx + 132}" y="{hy + 69}" width="{max(6.0, 276 * idx_ratio):.1f}" height="6" rx="3" fill="{PAL["slate"]}"/>')
+    parts.append(f'<rect x="{rx + 132}" y="{hy + 69}" width="{max(6.0, 276 * idx_ratio):.1f}" height="6" rx="3" fill="{PAL["emerald"]}"/>')
 
     s = analytics.streak
     kpis = [
-        ("ALL-BRANCH SHAs", _fmt(analytics.total_commits), f"{analytics.non_default_branch_commits} non-default", PAL["terracotta"]),
-        ("REPOSITORIES", _fmt(analytics.total_repos_non_fork), f"{analytics.total_repos_public} pub · {analytics.total_repos_private} priv", PAL["sage"]),
-        ("STARS / FORKS", f"{analytics.total_stars} / {analytics.total_forks}", f"{analytics.total_watchers} watchers", PAL["ochre"]),
-        ("PRs / MERGED", f"{analytics.total_prs} / {analytics.prs_merged}", f"{analytics.prs_open} open · {analytics.bot_prs_excluded} bot excl", PAL["clay"]),
-        ("ISSUES", _fmt(analytics.total_issues), f"{analytics.issues_open} open · {analytics.issues_closed} closed", PAL["sage"]),
-        ("STREAK / ACTIVE", f"{s.current_streak if s else 0}d / {s.active_days_total if s else 0}d", f"best {s.longest_streak if s else 0}d", PAL["slate"]),
+        ("ALL COMMIT SHAs", _fmt(analytics.total_commits), f"{analytics.non_default_branch_commits} non-default", PAL["sky"]),
+        ("REPOSITORIES", _fmt(analytics.total_repos_non_fork), f"{analytics.total_repos_public} pub · {analytics.total_repos_private} priv", PAL["emerald"]),
+        ("STARS / FORKS", f"{analytics.total_stars} / {analytics.total_forks}", f"{analytics.total_watchers} watchers", PAL["amber"]),
+        ("PULL REQUESTS", f"{analytics.total_prs} / {analytics.prs_merged}", f"{analytics.prs_merged} merged · {analytics.bot_prs_excluded} bot excl", PAL["ice"]),
+        ("ISSUES", _fmt(analytics.total_issues), f"{analytics.issues_open} open · {analytics.issues_closed} closed", PAL["emerald"]),
+        ("STREAK / ACTIVE", f"{s.current_streak if s else 0}d / {s.active_days_total if s else 0}d", f"best {s.longest_streak if s else 0}d", PAL["sky"]),
     ]
     ty, th, gap = 160, 74, 10
     tw = (w - 48 - gap * 5) / 6
@@ -196,7 +197,7 @@ def render_overview(analytics: UnifiedAnalytics) -> str:
         tx = 24 + idx * (tw + gap)
         parts.append(f'<rect x="{tx:.1f}" y="{ty}" width="{tw:.1f}" height="{th}" rx="10" fill="{PAL["card"]}" stroke="{PAL["border"]}" stroke-width="1"/>')
         parts.append(f'<circle cx="{tx + 14:.1f}" cy="{ty + 17}" r="2.8" fill="{acc}"/>')
-        parts.append(f'<text x="{tx + 22:.1f}" y="{ty + 20.5}" font-family="{FONT_MONO}" font-size="7.8" font-weight="700" fill="{PAL["muted"]}">{_esc(lbl)}</text>')
+        parts.append(f'<text x="{tx + 22:.1f}" y="{ty + 20.5}" font-family="{FONT_MONO}" font-size="7.6" font-weight="700" fill="{PAL["muted"]}">{_esc(lbl)}</text>')
         parts.append(f'<text x="{tx + 12:.1f}" y="{ty + 47}" font-family="{FONT_SANS}" font-size="19" font-weight="800" fill="{PAL["text"]}">{_esc(val)}</text>')
         parts.append(f'<text x="{tx + 12:.1f}" y="{ty + 64}" font-family="{FONT_SANS}" font-size="8.8" fill="{PAL["muted"]}">{_esc(sub)}</text>')
 
@@ -206,17 +207,17 @@ def render_overview(analytics: UnifiedAnalytics) -> str:
 def render_forks(analytics: UnifiedAnalytics) -> str:
     """Card 2 (920×176): Dedicated Fork History & Contributions card."""
     w, h = 920, 176
-    gid = "ed_fk"
+    gid = "tel_fk"
     parts: List[str] = [
         f'<text x="24" y="31" font-family="{FONT_SANS}" font-size="15" font-weight="800" fill="{PAL["text"]}">Fork History &amp; Contributions</text>',
         f'<text x="{w - 24}" y="31" text-anchor="end" font-family="{FONT_SANS}" font-size="10.2" fill="{PAL["muted"]}">{analytics.total_repos_forks_excluded} forked repos · {analytics.total_branches} branches · {analytics.total_releases} releases</text>',
     ]
 
     by, bh, bw = 48, 108, 428
-    parts.append(f'<rect x="24" y="{by}" width="{bw}" height="{bh}" rx="12" fill="{PAL["card"]}" stroke="{PAL["ochre"]}" stroke-opacity="0.48" stroke-width="1"/>')
-    parts.append(f'<text x="42" y="{by + 23}" font-family="{FONT_MONO}" font-size="8.9" font-weight="700" letter-spacing="0.7" fill="{PAL["ochre"]}">INHERITED UPSTREAM COMMITS</text>')
-    parts.append(f'<rect x="{24 + bw - 148}" y="{by + 11}" width="132" height="18" rx="9" fill="{PAL["warn_bg"]}" stroke="{PAL["ochre"]}" stroke-opacity="0.42" stroke-width="0.9"/>')
-    parts.append(f'<text x="{24 + bw - 82}" y="{by + 23}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.5" font-weight="700" fill="{PAL["ochre"]}">NOT PERSONAL WORK</text>')
+    parts.append(f'<rect x="24" y="{by}" width="{bw}" height="{bh}" rx="12" fill="{PAL["card"]}" stroke="{PAL["amber"]}" stroke-opacity="0.48" stroke-width="1"/>')
+    parts.append(f'<text x="42" y="{by + 23}" font-family="{FONT_MONO}" font-size="8.9" font-weight="700" letter-spacing="0.7" fill="{PAL["amber"]}">INHERITED UPSTREAM COMMITS</text>')
+    parts.append(f'<rect x="{24 + bw - 148}" y="{by + 11}" width="132" height="18" rx="9" fill="{PAL["warn_bg"]}" stroke="{PAL["amber"]}" stroke-opacity="0.45" stroke-width="0.9"/>')
+    parts.append(f'<text x="{24 + bw - 82}" y="{by + 23}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.5" font-weight="700" fill="{PAL["amber"]}">NOT PERSONAL WORK</text>')
 
     parts.append(f'<text x="42" y="{by + 68}" font-family="{FONT_SANS}" font-size="36" font-weight="800" fill="{PAL["text"]}">{analytics.upstream_fork_commits_excluded:,}</text>')
 
@@ -225,7 +226,7 @@ def render_forks(analytics: UnifiedAnalytics) -> str:
     for idx, cnt in enumerate(up_list[:2]):
         ry = by + 48 + idx * 21
         lbl = labels[idx] if idx < len(labels) else f"Fork #{idx + 1}"
-        parts.append(f'<text x="210" y="{ry}" font-family="{FONT_MONO}" font-size="10.8" font-weight="700" fill="{PAL["ochre"]}">{cnt:,}</text>')
+        parts.append(f'<text x="210" y="{ry}" font-family="{FONT_MONO}" font-size="10.8" font-weight="700" fill="{PAL["amber"]}">{cnt:,}</text>')
         parts.append(f'<text x="274" y="{ry}" font-family="{FONT_SANS}" font-size="10.2" fill="{PAL["muted"]}">{lbl}</text>')
 
     parts.append(
@@ -235,12 +236,12 @@ def render_forks(analytics: UnifiedAnalytics) -> str:
 
     rx = 24 + bw + 16
     parts.append(f'<rect x="{rx}" y="{by}" width="{bw}" height="{bh}" rx="12" fill="{PAL["card"]}" stroke="{PAL["border_hi"]}" stroke-width="1"/>')
-    parts.append(f'<text x="{rx + 18}" y="{by + 23}" font-family="{FONT_MONO}" font-size="8.9" font-weight="700" letter-spacing="0.7" fill="{PAL["terracotta"]}">PERSONAL WORK &amp; COLLECTION TOTALS</text>')
+    parts.append(f'<text x="{rx + 18}" y="{by + 23}" font-family="{FONT_MONO}" font-size="8.9" font-weight="700" letter-spacing="0.7" fill="{PAL["sky"]}">PERSONAL WORK &amp; COLLECTION TOTALS</text>')
 
     rows = [
-        (f"{analytics.fork_self_authored_commits:,}", "My genuine commits inside the fork", f"already in {analytics.commits_self_authored:,}", PAL["sage"]),
-        (f"{analytics.commits_self_authored:,}", "My unique authored commits", "all 3 accounts", PAL["terracotta"]),
-        (f"{analytics.total_commits:,}", "All-branch unique commit SHAs", "collected total", PAL["slate"]),
+        (f"{analytics.fork_self_authored_commits:,}", "My commits inside the fork", f"already in {analytics.commits_self_authored:,}", PAL["emerald"]),
+        (f"{analytics.commits_self_authored:,}", "My unique authored commits", "all 3 accounts", PAL["sky"]),
+        (f"{analytics.total_commits:,}", "All-branch unique commit SHAs", "collected total", PAL["ice"]),
     ]
     for idx, (num, label, tag, col) in enumerate(rows):
         ry = by + 48 + idx * 24
@@ -253,15 +254,15 @@ def render_forks(analytics: UnifiedAnalytics) -> str:
 
 
 def render_activity(analytics: UnifiedAnalytics) -> str:
-    """Card 3 (920×290): 53-week commit heatmap + Monthly (12m) & Weekly/Yearly trend."""
+    """Card 3 (920×290): 53-week commit heatmap WITH live SMIL contribution runner + charts."""
     w, h = 920, 290
-    gid = "ed_act"
+    gid = "tel_act"
     ramps = (PAL["h0"], PAL["h1"], PAL["h2"], PAL["h3"], PAL["h4"])
 
     parts: List[str] = [
         f'<text x="24" y="31" font-family="{FONT_SANS}" font-size="15" font-weight="800" fill="{PAL["text"]}">Commit Activity</text>',
         f'<text x="152" y="31" font-family="{FONT_MONO}" font-size="9.8" fill="{PAL["muted"]}">{_esc(analytics.heatmap_start)} → {_esc(analytics.heatmap_end)}</text>',
-        f'<text x="{w - 24}" y="31" text-anchor="end" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="{PAL["terracotta"]}">{_fmt(analytics.heatmap_total)} unique commits</text>',
+        f'<text x="{w - 24}" y="31" text-anchor="end" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="{PAL["sky"]}">{_fmt(analytics.heatmap_total)} unique commits</text>',
     ]
 
     gx, gy, cs, cg = 56, 56, 13.1, 2.7
@@ -271,6 +272,7 @@ def render_activity(analytics: UnifiedAnalytics) -> str:
 
     last_x = -40.0
     prev_m: Optional[int] = None
+    max_col = max((idx // 7 for idx in range(len(analytics.heatmap_cells))), default=52)
     for idx, cell in enumerate(analytics.heatmap_cells):
         col = idx // 7
         row = idx % 7
@@ -289,6 +291,27 @@ def render_activity(analytics: UnifiedAnalytics) -> str:
         word = "commit" if cell.count == 1 else "commits"
         parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cs:.1f}" height="{cs:.1f}" rx="2.8" fill="{color}"><title>{_esc(cell.date)}: {cell.count} {word}</title></rect>')
 
+    # Serpentine telemetry runner / snake gliding across the 53x7 heatmap grid!
+    snake_pts = []
+    for c in range(max_col + 1):
+        cx_c = gx + c * step + cs / 2
+        y_top = gy + cs / 2
+        y_bot = gy + 6 * step + cs / 2
+        if c % 2 == 0:
+            snake_pts.extend([(cx_c, y_top), (cx_c, y_bot)])
+        else:
+            snake_pts.extend([(cx_c, y_bot), (cx_c, y_top)])
+    if snake_pts:
+        path_d = " ".join((f"M{px_:.1f},{py_:.1f}" if i == 0 else f"L{px_:.1f},{py_:.1f}") for i, (px_, py_) in enumerate(snake_pts))
+        # Subtle glowing trace head + 2 trailing segments using SMIL animateMotion!
+        parts.append(f'<path d="{path_d}" fill="none" stroke="{PAL["sky"]}" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="3 4"/>')
+        for lag, rad, col_s, op_s in ((0.0, 5.2, PAL["sky"], "0.95"), (0.3, 4.2, PAL["emerald"], "0.72"), (0.6, 3.2, PAL["h4"], "0.45")):
+            parts.append(
+                f'<circle r="{rad}" fill="{col_s}" fill-opacity="{op_s}">'
+                f'<animateMotion dur="28s" begin="{lag}s" repeatCount="indefinite" path="{path_d}"/>'
+                "</circle>"
+            )
+
     lx = w - 24 - (5 * 11 + 66)
     parts.append(f'<text x="{lx}" y="177" font-family="{FONT_SANS}" font-size="8.8" fill="{PAL["subtle"]}">Less</text>')
     for lvl, col_hex in enumerate(ramps):
@@ -302,8 +325,8 @@ def render_activity(analytics: UnifiedAnalytics) -> str:
     m_pts = analytics.monthly_activity
     m_max = max((p.count for p in m_pts), default=1) or 1
     parts.append(f'<rect x="24" y="{by_y}" width="456" height="{bh}" rx="10" fill="{PAL["card"]}" stroke="{PAL["border"]}" stroke-width="1"/>')
-    parts.append(f'<text x="36" y="{by_y + 18}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{PAL["muted"]}">MONTHLY (12M)</text>')
-    parts.append(f'<text x="468" y="{by_y + 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" fill="{PAL["terracotta"]}">{sum(p.count for p in m_pts):,} · pk {m_max}</text>')
+    parts.append(f'<text x="36" y="{by_y + 18}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{PAL["muted"]}">MONTHLY (12 MONTHS)</text>')
+    parts.append(f'<text x="468" y="{by_y + 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" fill="{PAL["sky"]}">{sum(p.count for p in m_pts):,} total · peak {m_max}</text>')
     mpx, mpy, mpw, mph = 36, by_y + 27, 432, 40
     slot_w = mpw / max(len(m_pts), 1)
     bar_w = max(8.0, slot_w * 0.62)
@@ -320,9 +343,9 @@ def render_activity(analytics: UnifiedAnalytics) -> str:
     w_pts = analytics.weekly_activity
     w_max = max((p.count for p in w_pts), default=1) or 1
     parts.append(f'<rect x="{wx}" y="{by_y}" width="{ww}" height="{bh}" rx="10" fill="{PAL["card"]}" stroke="{PAL["border"]}" stroke-width="1"/>')
-    parts.append(f'<text x="{wx + 12}" y="{by_y + 18}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{PAL["muted"]}">WEEKLY (12W) &amp; YEARLY</text>')
+    parts.append(f'<text x="{wx + 12}" y="{by_y + 18}" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="{PAL["muted"]}">WEEKLY (12 WEEKS) &amp; YEARLY</text>')
     yr_str = "  ·  ".join(f"{p.label}: {p.count:,}" for p in analytics.yearly_activity[-3:])
-    parts.append(f'<text x="{wx + ww - 12}" y="{by_y + 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" fill="{PAL["sage"]}">{_esc(yr_str)}</text>')
+    parts.append(f'<text x="{wx + ww - 12}" y="{by_y + 18}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" fill="{PAL["emerald"]}">{_esc(yr_str)}</text>')
 
     wpx, wpy, wpw, wph = wx + 14, by_y + 28, ww - 28, 38
     base_y = wpy + wph
@@ -332,9 +355,11 @@ def render_activity(analytics: UnifiedAnalytics) -> str:
         line_d = " ".join((f"M{cx:.2f},{cy:.2f}" if i == 0 else f"L{cx:.2f},{cy:.2f}") for i, (cx, cy, _) in enumerate(coords))
         area_d = f"{line_d} L{coords[-1][0]:.2f},{base_y:.2f} L{coords[0][0]:.2f},{base_y:.2f} Z"
         parts.append(f'<path d="{area_d}" fill="url(#{gid}_area)"/>')
-        parts.append(f'<path d="{line_d}" fill="none" stroke="{PAL["sage"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
+        parts.append(f'<path d="{line_d}" fill="none" stroke="{PAL["sky"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>')
+        # Traveling signal pulse along the weekly trend line!
+        parts.append(f'<circle r="4.2" fill="{PAL["emerald"]}" fill-opacity="0.9"><animateMotion dur="6s" repeatCount="indefinite" path="{line_d}"/></circle>')
         for cx, cy, p in coords:
-            dc = PAL["terracotta"] if (p.count == w_max and w_max > 0) else PAL["sage"]
+            dc = PAL["amber"] if (p.count == w_max and w_max > 0) else PAL["sky"]
             parts.append(f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="2.7" fill="{dc}"><title>{_esc(p.key)}: {p.count}</title></circle>')
         parts.append(f'<text x="{wpx}" y="{base_y + 13}" font-family="{FONT_SANS}" font-size="8.2" fill="{PAL["subtle"]}">{_esc(w_pts[0].label)}</text>')
         parts.append(f'<text x="{wpx + wpw}" y="{base_y + 13}" text-anchor="end" font-family="{FONT_SANS}" font-size="8.2" fill="{PAL["subtle"]}">{_esc(w_pts[-1].label)}</text>')
@@ -347,18 +372,18 @@ def render_accounts(analytics: UnifiedAnalytics) -> str:
     w, h = 920, 238
     parts: List[str] = [
         f'<text x="24" y="31" font-family="{FONT_SANS}" font-size="15" font-weight="800" fill="{PAL["text"]}">Accounts Breakdown</text>',
-        f'<text x="{w - 24}" y="31" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{PAL["muted"]}">SECONDARY HANDLES MASKED</text>',
+        f'<text x="{w - 24}" y="31" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{PAL["muted"]}">SECONDARY HANDLES MASKED FOR PRIVACY</text>',
     ]
 
-    cols = {"lbl": 40, "repos": 310, "pub": 420, "uniq": 530, "self": 650, "pr": 765, "contrib": 878}
+    cols = {"lbl": 40, "repos": 296, "pub": 412, "uniq": 530, "self": 650, "pr": 768, "contrib": 878}
     hy = 58
     for txt, cx, anc in (
         ("Account", cols["lbl"], "start"),
         ("Repos", cols["repos"], "end"),
-        ("Pub / Priv", cols["pub"], "end"),
+        ("Public / Private", cols["pub"], "end"),
         ("Unique SHAs", cols["uniq"], "end"),
-        ("Authored", cols["self"], "end"),
-        ("PR / Iss", cols["pr"], "end"),
+        ("My Commits", cols["self"], "end"),
+        ("PRs / Issues", cols["pr"], "end"),
         ("Contrib*", cols["contrib"], "end"),
     ):
         parts.append(f'<text x="{cx}" y="{hy}" text-anchor="{anc}" font-family="{FONT_SANS}" font-size="10.2" font-weight="700" fill="{PAL["muted"]}">{txt}</text>')
@@ -366,17 +391,17 @@ def render_accounts(analytics: UnifiedAnalytics) -> str:
 
     for idx, acc in enumerate(analytics.accounts[:3]):
         ry = 94 + idx * 36
-        dot_c = PAL["sage"] if acc.status == "ok" else (PAL["ochre"] if acc.status == "partial" else PAL["err"])
+        dot_c = PAL["emerald"] if acc.status == "ok" else (PAL["amber"] if acc.status == "partial" else PAL["err"])
         lbl = acc.display_label.replace("Main Account", "Main").replace("Secondary Account ", "Secondary ")
         repo_s = f"{acc.owned_non_fork_repos}" if acc.owned_non_fork_repos is not None else "N/A"
         pp_s = f"{acc.public_repos} / {acc.private_repos}" if (acc.public_repos is not None and acc.private_repos is not None) else "N/A"
         pr_s = f"{acc.prs_total} / {acc.issues_total}" if (acc.prs_total is not None and acc.issues_total is not None) else "N/A"
         if acc.contributions_total is None:
-            ct, cc = "N/A", PAL["ochre"]
+            ct, cc = "N/A", PAL["amber"]
         elif acc.contributions_indexed is False:
             ct, cc = "0*", PAL["subtle"]
         else:
-            ct, cc = f"{acc.contributions_total:,}", PAL["slate"]
+            ct, cc = f"{acc.contributions_total:,}", PAL["emerald"]
 
         parts.append(f'<rect x="24" y="{ry - 18}" width="{w - 48}" height="30" rx="8" fill="{PAL["card"]}" stroke="{PAL["border"]}" stroke-width="0.9"/>')
         parts.append(f'<circle cx="38" cy="{ry - 3}" r="3.4" fill="{dot_c}"/>')
@@ -384,22 +409,22 @@ def render_accounts(analytics: UnifiedAnalytics) -> str:
         parts.append(f'<text x="{cols["repos"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12" font-weight="600" fill="{PAL["text_2"]}">{_esc(repo_s)}</text>')
         parts.append(f'<text x="{cols["pub"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="11.2" fill="{PAL["muted"]}">{_esc(pp_s)}</text>')
         parts.append(f'<text x="{cols["uniq"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.2" font-weight="700" fill="{PAL["text"]}">{_fmt(acc.commits_total)}</text>')
-        parts.append(f'<text x="{cols["self"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.2" font-weight="700" fill="{PAL["terracotta"]}">{_fmt(acc.commits_self_authored)}</text>')
-        parts.append(f'<text x="{cols["pr"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="11.6" font-weight="600" fill="{PAL["clay"]}">{_esc(pr_s)}</text>')
+        parts.append(f'<text x="{cols["self"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.2" font-weight="700" fill="{PAL["sky"]}">{_fmt(acc.commits_self_authored)}</text>')
+        parts.append(f'<text x="{cols["pr"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="11.6" font-weight="600" fill="{PAL["ice"]}">{_esc(pr_s)}</text>')
         parts.append(f'<text x="{cols["contrib"]}" y="{ry + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.2" font-weight="700" fill="{cc}">{_esc(ct)}</text>')
 
     ty = 202
     parts.append(f'<rect x="24" y="{ty - 19}" width="{w - 48}" height="32" rx="9" fill="{PAL["card_alt"]}" stroke="{PAL["border_hi"]}" stroke-width="1"/>')
-    parts.append(f'<text x="38" y="{ty + 2}" font-family="{FONT_SANS}" font-size="12.6" font-weight="800" fill="{PAL["terracotta"]}">Combined</text>')
+    parts.append(f'<text x="38" y="{ty + 2}" font-family="{FONT_SANS}" font-size="12.6" font-weight="800" fill="{PAL["sky"]}">Combined</text>')
     parts.append(f'<text x="{cols["repos"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.4" font-weight="800" fill="{PAL["text"]}">{analytics.total_repos_non_fork:,}</text>')
     parts.append(f'<text x="{cols["pub"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="11.4" font-weight="600" fill="{PAL["text_2"]}">{analytics.total_repos_public} / {analytics.total_repos_private}</text>')
     parts.append(f'<text x="{cols["uniq"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.6" font-weight="800" fill="{PAL["text"]}">{analytics.total_commits:,}</text>')
-    parts.append(f'<text x="{cols["self"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.6" font-weight="800" fill="{PAL["terracotta"]}">{analytics.commits_self_authored:,}</text>')
-    parts.append(f'<text x="{cols["pr"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12" font-weight="700" fill="{PAL["clay"]}">{analytics.total_prs} / {analytics.total_issues}</text>')
-    parts.append(f'<text x="{cols["contrib"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.6" font-weight="800" fill="{PAL["slate"]}">{_fmt(analytics.contributions_total)}</text>')
+    parts.append(f'<text x="{cols["self"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.6" font-weight="800" fill="{PAL["sky"]}">{analytics.commits_self_authored:,}</text>')
+    parts.append(f'<text x="{cols["pr"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12" font-weight="700" fill="{PAL["ice"]}">{analytics.total_prs} / {analytics.total_issues}</text>')
+    parts.append(f'<text x="{cols["contrib"]}" y="{ty + 2}" text-anchor="end" font-family="{FONT_SANS}" font-size="12.6" font-weight="800" fill="{PAL["emerald"]}">{_fmt(analytics.contributions_total)}</text>')
 
     parts.append(f'<text x="24" y="229" font-family="{FONT_SANS}" font-size="9.2" fill="{PAL["subtle"]}">*0 = GitHub graph returned 0 despite linked commits. Combined includes cross-account authorship.</text>')
-    return _shell(w, h, "Account Breakdown", "\n".join(parts), "ed_acc")
+    return _shell(w, h, "Account Breakdown", "\n".join(parts), "tel_acc")
 
 
 def render_languages(analytics: UnifiedAnalytics) -> str:
@@ -408,7 +433,7 @@ def render_languages(analytics: UnifiedAnalytics) -> str:
     total_bytes = sum(l.bytes for l in analytics.languages)
     parts: List[str] = [
         f'<text x="24" y="31" font-family="{FONT_SANS}" font-size="15" font-weight="800" fill="{PAL["text"]}">Languages &amp; Codebase</text>',
-        f'<text x="{w - 24}" y="31" text-anchor="end" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{PAL["sage"]}">{_fmt_bytes(total_bytes)} · {analytics.total_repos_public} pub · {analytics.total_repos_private} priv (names hidden)</text>',
+        f'<text x="{w - 24}" y="31" text-anchor="end" font-family="{FONT_SANS}" font-size="11.2" font-weight="600" fill="{PAL["emerald"]}">{_fmt_bytes(total_bytes)} · {analytics.total_repos_public} public · {analytics.total_repos_private} private (names hidden)</text>',
     ]
 
     cx, cy, r = 112.0, 120.0, 56.0
@@ -429,7 +454,6 @@ def render_languages(analytics: UnifiedAnalytics) -> str:
     parts.append(f'<text x="{cx}" y="{cy - 3}" text-anchor="middle" font-family="{FONT_SANS}" font-size="20" font-weight="800" fill="{PAL["text"]}">{len(analytics.languages)}</text>')
     parts.append(f'<text x="{cx}" y="{cy + 16}" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.5" fill="{PAL["muted"]}">languages</text>')
 
-    # Clean 2-column horizontal bar grid for maximum mobile readability
     for idx, lang in enumerate(analytics.languages[:8]):
         col = idx // 4
         row = idx % 4
@@ -443,37 +467,37 @@ def render_languages(analytics: UnifiedAnalytics) -> str:
         fw = max(3.0, (lang.percentage / 100.0) * (bw - 16))
         parts.append(f'<rect x="{lx + 16}" y="{ly + 6}" width="{fw:.1f}" height="5" rx="2.5" fill="{_esc(lang.color)}"/>')
 
-    return _shell(w, h, "Programming Language Distribution", "\n".join(parts), "ed_lang")
+    return _shell(w, h, "Programming Language Distribution", "\n".join(parts), "tel_lang")
 
 
 def render_profile_summary(analytics: UnifiedAnalytics) -> str:
-    """Compact horizontal summary strip (640×126) that looks great centered on desktop AND mobile."""
+    """Compact horizontal summary strip (640×126)."""
     w, h = 640, 126
-    gid = "ed_sum"
+    gid = "tel_sum"
     is_ok = analytics.overall_status == "ok"
     pill_txt = f"{analytics.accounts_ok}/{analytics.accounts_total} OK" if is_ok else (
         f"{analytics.accounts_ok}/{analytics.accounts_total}" if analytics.overall_status == "partial" else "N/A"
     )
-    pill_fg = PAL["sage"] if is_ok else (PAL["ochre"] if analytics.overall_status == "partial" else PAL["err"])
+    pill_fg = PAL["emerald"] if is_ok else (PAL["amber"] if analytics.overall_status == "partial" else PAL["err"])
     pill_bg = PAL["ok_bg"] if is_ok else (PAL["warn_bg"] if analytics.overall_status == "partial" else PAL["err_bg"])
 
     parts: List[str] = [
         _gh_icon(20, 16, 15, PAL["text"]),
         f'<text x="42" y="28.5" font-family="{FONT_SANS}" font-size="12.5" font-weight="800" fill="{PAL["text"]}">GITHUB STATS</text>',
-        f'<text x="148" y="28" font-family="{FONT_SANS}" font-size="10.2" fill="{PAL["muted"]}">Across {analytics.accounts_total} accounts · private repos hidden</text>',
+        f'<text x="148" y="28" font-family="{FONT_SANS}" font-size="10.2" fill="{PAL["muted"]}">{analytics.accounts_total} accounts · private repos masked</text>',
         f'<rect x="{w - 20 - 60}" y="14" width="60" height="20" rx="10" fill="{pill_bg}" stroke="{pill_fg}" stroke-opacity="0.45" stroke-width="1"/>',
-        f'<circle cx="{w - 20 - 48}" cy="24" r="2.8" fill="{pill_fg}"><animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/></circle>',
+        f'<circle cx="{w - 20 - 48}" cy="24" r="2.8" fill="{pill_fg}"><animate attributeName="opacity" values="1;0.25;1" dur="1.8s" repeatCount="indefinite"/></circle>',
         f'<text x="{w - 20 - 40}" y="27.5" font-family="{FONT_MONO}" font-size="8.6" font-weight="700" fill="{pill_fg}">{_esc(pill_txt)}</text>',
         f'<line x1="20" y1="42" x2="{w - 20}" y2="42" stroke="{PAL["border"]}" stroke-width="1"/>',
     ]
 
     tiles = [
-        ("Commits", _fmt(analytics.commits_self_authored), PAL["terracotta"]),
-        ("Repos", _fmt(analytics.total_repos_non_fork), PAL["sage"]),
-        ("Stars", _fmt(analytics.total_stars), PAL["ochre"]),
-        ("PRs", _fmt(analytics.total_prs), PAL["slate"]),
-        ("Merged", _fmt(analytics.prs_merged), PAL["clay"]),
-        ("Issues", _fmt(analytics.total_issues), PAL["sage"]),
+        ("Commits", _fmt(analytics.commits_self_authored), PAL["sky"]),
+        ("Repos", _fmt(analytics.total_repos_non_fork), PAL["emerald"]),
+        ("Stars", _fmt(analytics.total_stars), PAL["amber"]),
+        ("PRs", _fmt(analytics.total_prs), PAL["ice"]),
+        ("Merged", _fmt(analytics.prs_merged), PAL["sky"]),
+        ("Issues", _fmt(analytics.total_issues), PAL["emerald"]),
     ]
     cw = (w - 40) / 6
     for idx, (lbl, val, col) in enumerate(tiles):
